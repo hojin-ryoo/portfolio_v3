@@ -1,121 +1,270 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  /* Moon Haze (03/20) exact palette stops */
+  --moon-slate: #3A404E;     /* 0%   - Deep Slate Blue */
+  --moon-stone: #A19E99;     /* 25%  - Warm Stone Gray */
+  --moon-haze: #E2D8C7;      /* 50%  - Luminous Moon Parchment */
+  --moon-mist: #747883;      /* 75%  - Cool Mist Slate */
+  --moon-midnight: #222836;  /* 100% - Midnight Ink Slate */
+
+  /* Semantic tokens */
+  --background: #222836;
+  --foreground: #F4F0E8;
+  --muted-foreground: #C2BEB6;
+  --subtle-foreground: #8F94A0;
+
+  /* Reference 5-stop gradient token */
+  --gradient-moon-haze: linear-gradient(
+    180deg,
+    #3A404E 0%,
+    #A19E99 25%,
+    #E2D8C7 50%,
+    #747883 75%,
+    #222836 100%
+  );
+
+  /* Liquid Glass default dark-surface tint */
+  --glass-tint: #222836;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-moon-slate: var(--moon-slate);
+  --color-moon-stone: var(--moon-stone);
+  --color-moon-haze: var(--moon-haze);
+  --color-moon-mist: var(--moon-mist);
+  --color-moon-midnight: var(--moon-midnight);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-outfit);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
+  background-color: var(--moon-midnight);
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--moon-midnight);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Code block styling */
+::selection {
+  background-color: rgba(226, 216, 199, 0.28);
+  color: #F4F0E8;
+}
+
+/* Calm readable surfaces for long-form content (case studies, blog posts, timelines) */
+.moon-surface {
+  background: linear-gradient(
+    160deg,
+    rgba(58, 64, 78, 0.56) 0%,
+    rgba(34, 40, 54, 0.78) 100%
+  );
+  border: 1px solid rgba(226, 216, 199, 0.14);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  box-shadow:
+    inset 0 1px 0 rgba(226, 216, 199, 0.12),
+    0 20px 50px -24px rgba(10, 13, 20, 0.65);
+}
+
+.moon-surface-hover {
+  transition: border-color 220ms ease, transform 220ms ease, background 220ms ease, box-shadow 220ms ease;
+}
+
+.moon-surface-hover:hover {
+  border-color: rgba(226, 216, 199, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(226, 216, 199, 0.22),
+    0 24px 60px -20px rgba(10, 13, 20, 0.75);
+}
+
+/* Moon Haze display text shimmer (subtle, editorial, never loud) */
+.moon-text-gradient {
+  background: linear-gradient(
+    135deg,
+    #F7F3EC 0%,
+    #E2D8C7 48%,
+    #A19E99 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Code blocks inside MDX / Markdown */
 pre {
-  @apply rounded-lg p-4 overflow-x-auto bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800;
+  border-radius: 0.875rem;
+  padding: 1.15rem 1.25rem;
+  overflow-x: auto;
+  background: rgba(20, 24, 34, 0.85);
+  border: 1px solid rgba(226, 216, 199, 0.14);
+  margin: 1.5rem 0;
 }
 
 code {
-  @apply rounded px-1.5 py-0.5 text-sm font-mono bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-50;
+  border-radius: 0.375rem;
+  padding: 0.15rem 0.4rem;
+  font-size: 0.875em;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  background: rgba(226, 216, 199, 0.1);
+  color: #E2D8C7;
 }
 
 pre code {
-  @apply p-0 bg-transparent text-inherit;
+  padding: 0;
+  background: transparent;
+  color: #F4F0E8;
 }
 
-/* Prose styling improvements */
+/* Editorial prose styling calibrated for Moon Haze dark reading surfaces */
 .prose {
-  @apply text-base leading-7;
+  font-size: 1.025rem;
+  line-height: 1.8;
+  color: #D9D4CB;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  font-family: var(--font-outfit), var(--font-geist-sans), sans-serif;
+  color: #F4F0E8;
+  letter-spacing: -0.02em;
 }
 
 .prose h1 {
-  @apply text-3xl font-bold mt-8 mb-4;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-top: 2.25rem;
+  margin-bottom: 1rem;
 }
 
 .prose h2 {
-  @apply text-2xl font-semibold mt-6 mb-3;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid rgba(226, 216, 199, 0.12);
 }
 
 .prose h3 {
-  @apply text-xl font-semibold mt-4 mb-2;
+  font-size: 1.225rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.65rem;
 }
 
 .prose p {
-  @apply mb-4;
+  margin-bottom: 1.15rem;
+}
+
+.prose strong {
+  color: #F4F0E8;
+  font-weight: 600;
 }
 
 .prose ul,
 .prose ol {
-  @apply mb-4 ml-6;
+  margin-bottom: 1.15rem;
+  margin-left: 1.5rem;
+}
+
+.prose ul {
+  list-style-type: disc;
+}
+
+.prose ol {
+  list-style-type: decimal;
 }
 
 .prose li {
-  @apply mb-2;
+  margin-bottom: 0.45rem;
 }
 
 .prose a {
-  @apply underline hover:no-underline;
+  color: #E2D8C7;
+  text-decoration: underline;
+  text-decoration-color: rgba(226, 216, 199, 0.4);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 180ms ease, color 180ms ease;
+}
+
+.prose a:hover {
+  color: #FFFFFF;
+  text-decoration-color: #E2D8C7;
 }
 
 .prose blockquote {
-  @apply border-l-4 border-zinc-300 pl-4 italic my-4 dark:border-zinc-700;
+  border-left: 3px solid rgba(226, 216, 199, 0.45);
+  background: rgba(58, 64, 78, 0.3);
+  border-radius: 0 0.75rem 0.75rem 0;
+  padding: 0.85rem 1.2rem;
+  font-style: italic;
+  color: #E2D8C7;
+  margin: 1.5rem 0;
 }
 
 .prose hr {
-  @apply my-8 border-zinc-200 dark:border-zinc-800;
+  margin: 2rem 0;
+  border-color: rgba(226, 216, 199, 0.14);
+}
+
+.prose img {
+  border-radius: 1rem;
+  border: 1px solid rgba(226, 216, 199, 0.16);
+  margin: 1.5rem 0;
+  max-width: 100%;
+  height: auto;
 }
 
 .prose table {
-  @apply w-full my-4;
+  width: 100%;
+  margin: 1.5rem 0;
+  border-collapse: collapse;
 }
 
 .prose th,
 .prose td {
-  @apply border border-zinc-200 px-4 py-2 dark:border-zinc-800;
+  border: 1px solid rgba(226, 216, 199, 0.14);
+  padding: 0.65rem 0.9rem;
+  text-align: left;
 }
 
 .prose th {
-  @apply font-semibold bg-zinc-100 dark:bg-zinc-900;
+  font-weight: 600;
+  color: #F4F0E8;
+  background: rgba(58, 64, 78, 0.45);
 }
 
-/* Gradient animation */
-@keyframes gradient {
-  0% {
-    background-position: 0% center;
-  }
-  50% {
-    background-position: 100% center;
-  }
-  100% {
-    background-position: 0% center;
-  }
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
 
-.animate-gradient {
-  animation: gradient 3s ease infinite;
+::-webkit-scrollbar-track {
+  background: #1C212D;
 }
 
-/* Hide scrollbar for scroll container */
-.scroll-container::-webkit-scrollbar {
-  display: none;
+::-webkit-scrollbar-thumb {
+  background: rgba(161, 158, 153, 0.3);
+  border-radius: 999px;
 }
 
-.scroll-container {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(226, 216, 199, 0.45);
 }

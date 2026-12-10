@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Navigation from "./Navigation";
 import Footer from "./Footer";
+import MoonHazeBackdrop from "./moon-haze-backdrop";
 
 export default function LayoutClient({
   children,
@@ -13,16 +14,15 @@ export default function LayoutClient({
   const pathname = usePathname();
 
   useEffect(() => {
-    // Reset scroll position to top on route change
     window.scrollTo(0, 0);
   }, [pathname]);
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="relative flex min-h-screen flex-col">
+      <MoonHazeBackdrop />
       <Navigation />
-      <main className="flex-1">{children}</main>
+      <main className="relative z-10 flex-1">{children}</main>
       <Footer />
     </div>
   );
 }
-

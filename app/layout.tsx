@@ -20,11 +20,13 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Hojin Ryoo | AI Engineer",
-  description: "Personal portfolio and blog showcasing projects, thoughts, and experiences.",
+  title: "Hojin Ryoo — Personal Hub & Press Kit | Lead AI Engineer",
+  description:
+    "Personal hub, career dossier, and press kit for Hojin Ryoo — Lead AI Engineer at PwC building production AI systems, agentic workflows, and workshops.",
   openGraph: {
-    title: "Portfolio | AI Engineer",
-    description: "Personal portfolio and blog showcasing projects, thoughts, and experiences.",
+    title: "Hojin Ryoo — Personal Hub & Press Kit",
+    description:
+      "Lead AI Engineer at PwC. Explore selected AI projects, quantified engineering impact, speaking & facilitation highlights, and copy-ready bios.",
     type: "website",
   },
 };
@@ -35,9 +37,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${outfit.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${outfit.variable} antialiased bg-[#222836] text-[#F4F0E8]`}
       >
         <LayoutClient>{children}</LayoutClient>
       </body>
