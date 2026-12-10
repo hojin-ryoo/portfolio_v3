@@ -1,0 +1,110 @@
+---
+title: Personal Hub & Press Kit Redesign — Moon Haze & Liquid Glass
+description: Documenting how I redesigned my personal site into an interview-ready Personal Hub and Press Kit using Next.js 16, React 19, Tailwind CSS v4, WebGL2 Liquid Glass components, and an end-to-end agentic coding workflow with Google Antigravity.
+tags: ["Next.js 16", "React 19", "Tailwind CSS v4", "WebGL2", "Liquid Glass", "Agentic SDLC"]
+githubUrl: "https://github.com/hojin-ryoo/portfolio_v3"
+liveUrl: "https://hojin-ryoo.dev"
+timestamp: 2026-12-09T00:00:00+00:00
+featured: true
+published: true
+filename: moon-haze-personal-hub-redesign
+---
+
+![Hojin Ryoo — Moon Haze Personal Hub & Press Kit preview](/opengraph-image)
+
+## Project Summary
+
+My previous v3 site worked well as a baseline Next.js portfolio, but I wanted something more intentional: a **Personal Hub and Personal Press Kit** built specifically as an interview companion and speaking dossier for hiring managers, engineering leaders, and event organizers.
+
+Rather than treating the redesign as a pure visual refresh, I also used it as a live end-to-end exercise in **AI-native software engineering**—pairing modern frontend craft (**Next.js 16**, **React 19**, **Tailwind CSS v4**, and **WebGL2 Liquid Glass shaders**) with a structured agentic workflow in **Google Antigravity**.
+
+---
+
+## Why a Personal Hub & Press Kit?
+
+Studying standout engineer hubs like `paco.me`, `rauno.me`, `emilkowal.ski`, `brittanychiang.com`, and `leerob.com` surfaced three consistent principles:
+
+1. **The site itself is proof of craft.** Tactile micro-interactions, crisp typography, and instant load speed communicate engineering taste within three seconds.
+2. **Answer the core questions immediately.** Above the fold, a visitor should know who you are, your current scope, your quantified track record, and how to grab your resume or bio—without waiting on slow typewriter animations or rigid scroll-snapping.
+3. **Live web page first, downloadable assets second.** Interviewers and event organizers prefer copying a bio directly from a web page, while still appreciating a one-click Resume PDF or `.zip` press bundle.
+
+That shaped a clean architecture centered on two flagship surfaces:
+- **`/` (Personal Hub):** Hero positioning + Candidate Snapshot card, 4 quantified Impact KPI tiles, a 2×2 **Workshops & Speaking** showcase, Selected Projects, and Latest Field Notes.
+- **`/press` (Press Kit & Interview Dossier):** Interactive first- and third-person bio switcher (`One-Liner` / `Short` / `Full`) with one-click copy, a **Copy Markdown Dossier** action, confidentiality-safe **Enterprise AI Case Highlights**, expandable speaking topics, a scannable Career Dossier, and downloadable media assets (including a bundled `.zip`).
+
+---
+
+## Visual Direction: Moon Haze (`03/20`) + WebGL2 Liquid Glass
+
+### The Moon Haze Palette & Film Grain
+The site's color language is built directly from the **Moon Haze (`03/20`)** gradient study—a moody slate-to-parchment palette paired with `5% lightness` analog film grain:
+
+| Stop | Hex | Role in the Design System |
+| :--- | :--- | :--- |
+| **0%** | `#3A404E` | Deep slate upper wash & elevated pill surfaces |
+| **25%** | `#A19E99` | Warm stone metadata, subtle labels & borders |
+| **50%** | `#E2D8C7` | Luminous moon parchment blooms, accents & WebGL glass rims |
+| **75%** | `#747883` | Cool mist slate lower atmospheric pools |
+| **100%** | `#222836` | Midnight ink base canvas & high-contrast reading surfaces |
+
+Instead of shipping a heavy bitmap noise image, the `5% lightness` film grain is rendered as a zero-asset fixed inline SVG `<feTurbulence type="fractalNoise">` overlay (`mix-blend-soft-light`, `opacity: 0.055`). Behind the page, soft `#E2D8C7` radial blooms and faint architectural hairlines give the WebGL2 glass lenses real tonal contrast and geometry to refract.
+
+### Integrating `liquidglass.onemorethink.dev`
+For the interactive chrome, I integrated **[Liquid Glass UI](https://liquidglass.onemorethink.dev)** (`bilalgursen/liquid-glass`)—a source-copied React 19 + Tailwind CSS v4 component library that renders real-time **WebGL2 lens refraction** and spring physics (with automatic CSS and `prefers-reduced-motion` fallbacks).
+
+Every glass component was mapped to a deliberate interaction verb while keeping long-form reading on calm, high-contrast frosted slate cards:
+
+- **`GlassTabs` (*Travel*):** Floating top navigation bar and the `/press` bio perspective (`3rd Person` / `1st Person`) and length (`One-Liner` / `Short Bio` / `Full Bio`) controls.
+- **`GlassCard` (*Hold*):** Calibrated via custom `MOON_CARD_OPTICS` (`#222836` dark tint + `#E2D8C7` inner rim) for the Candidate Snapshot, Impact KPI tiles, and Press Asset cards.
+- **`GlassActionButton` (*Merge*):** Liquid droplet merges into the pill with a drawing checkmark for **Copy Bio** and **Copy Markdown Dossier**.
+- **`GlassButton` & `GlassButtonGroup` (*Press / Share*):** Primary CTAs (`Open Press Kit`, `Resume PDF`, `Press Kit .zip`) and the unified social link bar.
+- **`GlassAccordion` (`variant="tiles"`):** Parting liquid-glass tiles for signature speaking and workshop topics.
+- **`GlassBadge` (*Flow*):** Refractive flowing pill in the Hero.
+
+---
+
+## Framework & Technical Stack
+
+- **Framework:** Next.js `16.1.0` (App Router, Turbopack, static prerendering across 50+ SSG/static routes)
+- **UI & Language:** React `19.2.3`, TypeScript `5` (`target: ES2022` for ES2018+ regex flags in `dom-snapshot.ts`)
+- **Styling & Typography:** Tailwind CSS `v4` (`@tailwindcss/postcss`, `@custom-variant dark`), `Outfit` (display), `Geist` (body), and `Geist Mono` (metadata & metrics)
+- **Glass & Accessible Primitives:** `liquidglass.onemorethink.dev` (`components/liquid-glass/` installed via `shadcn` CLI) built on `@ui-sdk/core` and `@ui-sdk/react`
+- **Content & Media Pipeline:** File-based MDX via `gray-matter`, `react-markdown`, and `remark-gfm`; dynamic `1200×630` OpenGraph & Twitter preview cards via `next/og` (`ImageResponse`); Python/Pillow asset optimization and automated `.zip` press kit generation
+- **Hosting:** Vercel (`hojin-ryoo.dev`)
+
+---
+
+## The Agentic Coding Workflow (Google Antigravity)
+
+This redesign was executed end-to-end using **Google Antigravity** as the coding agent across five structured SDLC stages—mirroring the AI-native workflows I build and teach:
+
+### 1. Research & Design Blueprint First
+Before editing a single component, the agent researched benchmark personal hubs, inspected `liquidglass.onemorethink.dev`'s WebGL2 architecture and stack requirements, sampled the exact RGB color stops from the uploaded Moon Haze gradient card using Python/Pillow, audited the existing `portfolio_v3` codebase, and wrote a structured **Research & Integration Blueprint** artifact.
+
+### 2. Explicit Decision Gates
+Key product and visual trade-offs were locked in interactively before implementation:
+- Building on an isolated feature branch (`feat/moon-haze-hub`) before fast-forward merging into `main`
+- Choosing a moody dark-first Moon Haze atmosphere over a full vertical light-to-dark sweep for WCAG readability
+- Keeping confidential internal project drafts (`published: false`) private while introducing sanitized **Enterprise AI Case Highlights** on `/press`
+
+### 3. Source-Level Verification Instead of Guessing APIs
+After installing the 37-file Liquid Glass kit via the `shadcn` registry CLI, the agent read the underlying source (`glass-layer.tsx`, `engine.ts`, `glass-card.tsx`, `glass-accordion.tsx`) directly. Inspecting `surfaceColorOf()` revealed how Liquid Glass detects page luminance and applies `optics.dark`, allowing us to configure `html.dark`, `@custom-variant dark`, and custom Moon Haze shader optics (`#222836` tint + `#E2D8C7` rim) cleanly on the first pass.
+
+### 4. Editorial Audit & Content Pipeline
+Once the design system was live, we ran a dedicated writing and positioning critique across the site—replacing dated legacy metrics with current Lead AI Engineer scope (`3 Teams / 8+ Engineers`, `20+ POCs / 10× Faster Cycle Time`, `6+ Years Production AI & Cloud`, `4.00 UIUC M.C.S.`), tightening experience bullets, and converting raw event notes and camera-roll photos (auto-resized and un-mirrored via Python/Pillow) into polished recaps for **AWS re:Invent 2026**, **PwC EmTech 2026**, and **CLEX 2026 Japan**.
+
+### 5. Automated Build, Lint & Live Browser QA
+Every milestone was verified through `npx tsc --noEmit`, full-repo `npm run lint`, `npm run build`, and live desktop (`1440×900`) and mobile (`390×844`) inspections via **Antigravity's Browser Subagent**. Running real browser QA caught subtle defects static checks alone would miss:
+- A YAML date-serialization sorting bug in `lib/mdx.ts` where `gray-matter` `Date` objects sorted lexicographically instead of chronologically
+- A Tailwind v4 stylesheet-order override causing `GlassBadge` to render default blue until overridden with `!bg-[#3A404E]`
+- Legacy unused components and unharmonized category/tag/404 pages that were cleaned up until full-repo `npm run lint` passed with zero warnings
+
+---
+
+## Key Takeaways
+
+- **Context and specs beat vague prompts:** Grounding the coding agent in a visual reference, a concrete research blueprint, and explicit decision checkpoints compressed weeks of design/engineering iteration into a single coherent build.
+- **Inspect the underlying code:** Reading the installed WebGL2 glass source files directly prevented theme-detection bugs and let us tune the shader optics to match the Moon Haze palette.
+- **Always pair static checks with live visual QA:** TypeScript and `next build` confirm compilation, but real desktop and mobile browser inspection is what catches specificity overrides, sort-order bugs, and visual polish details.
+
+Explore the [live hub](/), check out the [Press Kit & Dossier](/press), or browse the [source code on GitHub](https://github.com/hojin-ryoo/portfolio_v3).
