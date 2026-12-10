@@ -1,24 +1,30 @@
 import Link from "next/link";
+import { GlassButton } from "@/components/liquid-glass";
 
 export default function NotFound() {
   return (
-    <div className="bg-white dark:bg-black">
-      <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8 text-center">
-        <h1 className="text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 mb-4">
+    <div className="mx-auto max-w-3xl px-4 py-24 sm:px-6 lg:px-8">
+      <div className="moon-surface rounded-[32px] p-10 text-center">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#A19E99]">
+          404 · Writing
+        </p>
+        <h1 className="mt-3 font-[family-name:var(--font-outfit)] text-3xl font-bold text-[#F4F0E8] sm:text-4xl">
           Post Not Found
         </h1>
-        <p className="text-lg text-zinc-600 dark:text-zinc-400 mb-8">
-          The blog post you're looking for doesn't exist.
+        <p className="mt-3 text-sm text-[#C2BEB6] sm:text-base">
+          The writing entry you&apos;re looking for doesn&apos;t exist or has moved.
         </p>
-        <Link
-          href="/blog"
-          className="inline-flex items-center rounded-full bg-zinc-900 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-zinc-800 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200"
-        >
-          Back to Blog
-        </Link>
+        <div className="mt-8 flex justify-center">
+          <GlassButton
+            asChild
+            material="tinted"
+            size="md"
+            className="bg-[#E2D8C7] text-[#222836]"
+          >
+            <Link href="/blog">Back to Writing</Link>
+          </GlassButton>
+        </div>
       </div>
     </div>
   );
 }
-
-

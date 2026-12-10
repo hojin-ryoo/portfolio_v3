@@ -67,6 +67,16 @@ export interface EventHighlight {
   postSlug: string;
 }
 
+export interface EnterpriseHighlight {
+  id: string;
+  category: string;
+  title: string;
+  context: string;
+  summary: string;
+  outcome: string;
+  stack: string[];
+}
+
 export const PROFILE = {
   name: "Hojin Ryoo",
   role: "Lead AI Engineer",
@@ -76,6 +86,11 @@ export const PROFILE = {
     "Building production AI systems, agentic engineering workflows, and human-centered AI workshops.",
   location: "United States",
   statusLabel: "AI Systems & Advisory",
+  assets: {
+    resumePdf: "/assets/press/hojin-ryoo-resume.pdf",
+    headshot: "/assets/press/hojin-ryoo-headshot.jpg",
+    pressKitZip: "/assets/press/hojin-ryoo-press-kit.zip",
+  },
   links: {
     github: "https://github.com/hojin-ryoo",
     linkedin: "https://www.linkedin.com/in/hojinryoo/",
@@ -92,6 +107,17 @@ export const PROFILE = {
 Before joining PwC, Hojin spent over four years at General Motors across AI/ML Engineering and Software Engineering roles—earning company-wide top 5% and top 10% engineering recognition. There, he architected an Azure-hosted foundational LLM and RAG developer platform that increased engineering productivity by 80% across 10 POCs, built CatBoost/GNN/MLP surrogate models that cut physics simulation runtime by 95%, modernized cloud CI/CD onto Terraform/Azure, and led Oracle-to-PostgreSQL migrations saving $50K per project.
 
 Hojin earned his Master of Computer Science from the University of Illinois Urbana-Champaign with a 4.00 GPA and his B.S. in Data Sciences from Penn State University.`,
+  },
+  biosFirstPerson: {
+    oneLine:
+      "I'm Hojin Ryoo, a Lead AI Engineer at PwC focused on rapid AI product prototyping, agentic coding workflows, and enterprise machine learning systems.",
+    short:
+      "I'm Hojin Ryoo, a Lead AI Engineer and Senior Associate at PwC, where I serve as a firm-wide AI Subject Matter Expert, build rapid proof-of-concept applications with AI coding agents, and facilitate hands-on AI innovation workshops. Previously at General Motors, I was recognized in the top 5% of engineers company-wide for building an Azure LLM/RAG developer platform and accelerating physics simulations by 95% with ML. I hold an M.C.S. from UIUC (4.00 GPA) and a B.S. in Data Sciences from Penn State.",
+    full: `I'm a Lead AI Engineer and Senior Associate at PwC, focused on turning emerging AI capabilities into practical, production-grade software and measurable business impact. At PwC, I lead month-to-month rapid proof-of-concept development across the full software development lifecycle using AI coding agents, evaluate newly procured AI technologies as a first-wave adopter, and facilitate executive and associate workshops including "The Vibe" and PwC's AI Immersion Experience.
+
+Before joining PwC, I spent over four years at General Motors across AI/ML Engineering and Software Engineering roles—earning company-wide top 5% and top 10% engineering recognition. There, I architected an Azure-hosted foundational LLM and RAG developer platform that increased engineering productivity by 80% across 10 POCs, built CatBoost/GNN/MLP surrogate models that cut physics simulation runtime by 95%, modernized cloud CI/CD onto Terraform/Azure, and led Oracle-to-PostgreSQL migrations saving $50K per project.
+
+I earned my Master of Computer Science from the University of Illinois Urbana-Champaign with a 4.00 GPA and my B.S. in Data Sciences from Penn State University.`,
   },
   impactStats: [
     {
@@ -115,6 +141,52 @@ Hojin earned his Master of Computer Science from the University of Illinois Urba
       context: "Graduate Computer Science while engineering full-time",
     },
   ] satisfies ImpactStat[],
+  enterpriseHighlights: [
+    {
+      id: "multi-agent-orchestration",
+      category: "Multi-Agent Systems · Enterprise Demo",
+      title: "Cross-Domain Enterprise Agent Orchestration",
+      context: "Executive Leadership Showcase · Concept to Live Demo in 4 Weeks",
+      summary:
+        "Architected an intelligent routing layer that dispatches natural-language enterprise queries across specialized domain agents (advisory, tax, assurance, and operational tooling) under a single unified interface.",
+      outcome:
+        "Delivered production-ready multi-agent demo on a one-month timeline for firm-wide executive leadership review.",
+      stack: ["Multi-Agent Routing", "Orchestration", "Enterprise AI", "Rapid Prototyping"],
+    },
+    {
+      id: "prompt-upskilling",
+      category: "AI Enablement · Applied GenAI",
+      title: "Gamified Prompt Engineering & AI Upskilling Platform",
+      context: "Internal Workforce Enablement · Rapid Iterative Rollout",
+      summary:
+        "Built an interactive internal training application that turns prompt engineering into scored challenges with automated model-driven evaluation and instant feedback loops.",
+      outcome:
+        "Shipped v1 quickly with tight stakeholder feedback loops to help enterprise practitioners build practical AI fluency.",
+      stack: ["LLM Evaluation", "Prompt Engineering", "Full-Stack", "AI Upskilling"],
+    },
+    {
+      id: "azure-llm-rag-platform",
+      category: "Platform Engineering · Enterprise RAG",
+      title: "Self-Service Azure LLM & RAG Developer Platform",
+      context: "General Motors · Internal Developer Platform",
+      summary:
+        "Engineered a shared developer platform on Azure for interacting with foundational LLMs and Retrieval-Augmented Generation workflows, backed by Terraform CI/CD automation.",
+      outcome:
+        "80% lift in engineering productivity across 10 RAG POCs and 80% faster infrastructure deployments with 50% less downtime.",
+      stack: ["Azure", "RAG / LLMs", "Terraform", "CI/CD", "Cloud Architecture"],
+    },
+    {
+      id: "ml-surrogate-physics",
+      category: "Applied ML · Scientific Computing",
+      title: "ML Surrogate Models for Physics Simulations",
+      context: "General Motors · High-Performance Computing Optimization",
+      summary:
+        "Developed MLP, Graph Neural Network (GNN), and CatBoost surrogate models alongside a Databricks no-code model runner and centralized simulation data profiler.",
+      outcome:
+        "95% reduction in physics simulation runtime, 20% HPC cost savings, and 2× user engagement on ML models.",
+      stack: ["PyTorch / GNN", "CatBoost", "Databricks", "Data Profiling"],
+    },
+  ] satisfies EnterpriseHighlight[],
   experience: [
     {
       role: "Lead AI Engineer | Senior Associate",
@@ -236,32 +308,47 @@ Hojin earned his Master of Computer Science from the University of Illinois Urba
   ] satisfies EventHighlight[],
   pressAssets: [
     {
+      title: "Complete Press Kit Bundle (.zip)",
+      meta: "ZIP · Resume PDF, High-Res Headshot, Event Photos & Approved Bios (.txt)",
+      href: "/assets/press/hojin-ryoo-press-kit.zip",
+      filename: "hojin-ryoo-press-kit.zip",
+      status: "Available now",
+      type: "bundle" as const,
+    },
+    {
       title: "Resume / CV (PDF)",
-      meta: "Drop your latest PDF at public/assets/press/hojin-ryoo-resume.pdf",
+      meta: "PDF · Current Engineering Resume & Track Record",
       href: "/assets/press/hojin-ryoo-resume.pdf",
-      status: "Ready for PDF upload",
+      filename: "hojin-ryoo-resume.pdf",
+      status: "Available now",
       type: "resume" as const,
+    },
+    {
+      title: "Press Headshot (Portrait)",
+      meta: "JPG · Approved High-Res Studio Headshot",
+      href: "/assets/press/hojin-ryoo-headshot.jpg",
+      filename: "hojin-ryoo-headshot.jpg",
+      status: "Available now",
+      type: "headshot" as const,
+      preview: "/assets/press/hojin-ryoo-headshot.jpg",
     },
     {
       title: "Event Photo — AI Immersion Experience",
       meta: "PNG · Facilitation & Workshop Action Shot",
       href: "/blog/ai-immersion-experience.png",
+      filename: "pwc-ai-immersion-experience.png",
       status: "Available now",
       type: "photo" as const,
+      preview: "/blog/ai-immersion-experience.png",
     },
     {
       title: "Event Photo — Cyber Exchange 2025",
       meta: "PNG · Facilitating Live AI Prototyping Session",
       href: "/blog/cyber-exchange-2025.png",
+      filename: "pwc-cyber-exchange-2025.png",
       status: "Available now",
       type: "photo" as const,
-    },
-    {
-      title: "Press Headshot (High-Res)",
-      meta: "Drop portrait at public/assets/press/hojin-ryoo-headshot.jpg",
-      href: "/assets/press/hojin-ryoo-headshot.jpg",
-      status: "Ready for photo upload",
-      type: "headshot" as const,
+      preview: "/blog/cyber-exchange-2025.png",
     },
   ],
 };

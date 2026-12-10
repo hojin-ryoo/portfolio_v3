@@ -1,82 +1,54 @@
 import { notFound } from "next/navigation";
-import { getAllPosts, getPostsByCategory, getAllCategories } from "@/lib/mdx";
-import { BlogClient } from "@/app/blog/blog-client";
-import { ThemeToggle } from "@/app/components/theme-toggle";
 import Link from "next/link";
-import type { BlogPostMetadata } from "@/types/blog";
+import { getAllPosts, getPostsByCategory, getAllCategories } from "@/lib/mdx";
+import BlogCard from "@/app/components/BlogCard";
 
 interface CategoryPageProps {
   params: Promise<{ category: string }>;
 }
 
 export async function generateStaticParams() {
-  const posts = await getAllPosts();
+  const posts = getAllPosts();
   const categories = getAllCategories(posts);
-  return categories.map((category) => ({
-    category: category,
-  }));
+  return categories.map((category) => ({ category }));
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps) {
   const { category } = await params;
-  const allPosts = await getAllPosts();
-  const filteredPosts = getPostsByCategory(allPosts, category);
-  const allCategories = getAllCategories(allPosts);
-  const { getAllTags } = await import("@/lib/mdx");
-  const tags = getAllTags(allPosts);
+  const decodedCategory = decodeURIComponent(category);
+  const allPosts = getAllPosts();
+  const filteredPosts = getPostsByCategory(allPosts, decodedCategory);
 
   if (filteredPosts.length === 0) {
     notFound();
   }
 
-  // Transform posts to BlogPostMetadata format
-  const transformedPosts: BlogPostMetadata[] = filteredPosts.map((post) => ({
-    slug: post.slug,
-    frontmatter: {
-      title: post.title,
-      date: post.date,
-      description: post.description,
-      tags: post.tags,
-      categories: post.category ? [post.category] : [],
-    },
-  }));
-
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      <header className="sticky top-0 z-10 border-b border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <Link
-              href="/blog"
-              className="text-xl font-bold text-gray-900 dark:text-gray-100"
-            >
-              Portfolio & Blog
-            </Link>
-            <ThemeToggle />
-          </div>
-        </div>
+    <div className="mx-auto max-w-6xl px-4 pt-10 pb-8 sm:px-6 lg:px-8">
+      <Link
+        href="/blog"
+        className="mb-8 inline-flex items-center gap-1.5 rounded-full border border-[#E2D8C7]/15 bg-[#222836]/60 px-4 py-1.5 font-mono text-xs text-[#E2D8C7] backdrop-blur-md transition-colors hover:border-[#E2D8C7]/35 hover:text-white"
+      >
+        ← All Writing
+      </Link>
+
+      <header className="mb-10 space-y-2.5">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#A19E99]">
+          Category Archive
+        </p>
+        <h1 className="font-[family-name:var(--font-outfit)] text-4xl font-bold tracking-tight sm:text-5xl">
+          <span className="moon-text-gradient">{decodedCategory}</span>
+        </h1>
+        <p className="font-mono text-xs text-[#C2BEB6]">
+          {filteredPosts.length} {filteredPosts.length === 1 ? "post" : "posts"}
+        </p>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4">
-            Category: <span className="text-purple-600 dark:text-purple-400">{category}</span>
-          </h1>
-          <Link
-            href="/blog"
-            className="text-blue-600 dark:text-blue-400 hover:underline"
-          >
-            ← Back to all posts
-          </Link>
-        </div>
-
-        <BlogClient
-          posts={transformedPosts}
-          tags={tags}
-          categories={allCategories}
-        />
-      </main>
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {filteredPosts.map((post) => (
+          <BlogCard key={post.slug} post={post} />
+        ))}
+      </div>
     </div>
   );
 }
-

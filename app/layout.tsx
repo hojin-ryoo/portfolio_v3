@@ -20,6 +20,7 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://hojin-ryoo.dev"),
   title: "Hojin Ryoo — Personal Hub & Press Kit | Lead AI Engineer",
   description:
     "Personal hub, career dossier, and press kit for Hojin Ryoo — Lead AI Engineer at PwC building production AI systems, agentic workflows, and workshops.",
@@ -28,6 +29,13 @@ export const metadata: Metadata = {
     description:
       "Lead AI Engineer at PwC. Explore selected AI projects, quantified engineering impact, speaking & facilitation highlights, and copy-ready bios.",
     type: "website",
+    url: "https://hojin-ryoo.dev",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Hojin Ryoo — Personal Hub & Press Kit",
+    description:
+      "Lead AI Engineer at PwC. Career dossier, speaking highlights, projects, and downloadable press assets.",
   },
 };
 

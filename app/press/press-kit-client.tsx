@@ -22,11 +22,17 @@ import {
 import { SKILLS } from "@/app/constants/skills";
 
 type BioVariant = "oneLine" | "short" | "full";
+type BioPerspective = "third" | "first";
 
 const BIO_OPTIONS: { value: BioVariant; label: string }[] = [
   { value: "oneLine", label: "One-Liner" },
   { value: "short", label: "Short Bio" },
   { value: "full", label: "Full Bio" },
+];
+
+const PERSPECTIVE_OPTIONS: { value: BioPerspective; label: string }[] = [
+  { value: "third", label: "3rd Person" },
+  { value: "first", label: "1st Person" },
 ];
 
 const SKILL_GROUPS: { label: string; items: string[] }[] = [
@@ -106,6 +112,9 @@ function buildMarkdownDossier(): string {
   const stats = PROFILE.impactStats
     .map((s) => `- **${s.metric} ${s.label}:** ${s.context}`)
     .join("\n");
+  const highlights = PROFILE.enterpriseHighlights
+    .map((h) => `- **${h.title}** (${h.category}): ${h.summary} *Outcome:* ${h.outcome}`)
+    .join("\n");
   const roles = PROFILE.experience
     .map(
       (exp) =>
@@ -120,13 +129,16 @@ function buildMarkdownDossier(): string {
 
   return `# ${PROFILE.name} — Candidate Dossier & Press Kit
 **${PROFILE.titleLine}**
-GitHub: ${PROFILE.links.github} | LinkedIn: ${PROFILE.links.linkedin} | X: ${PROFILE.links.x}
+Website: https://hojin-ryoo.dev | GitHub: ${PROFILE.links.github} | LinkedIn: ${PROFILE.links.linkedin} | X: ${PROFILE.links.x}
 
 ## Short Bio
 ${PROFILE.bios.short}
 
 ## Key Impact Highlights
 ${stats}
+
+## Enterprise AI Case Highlights
+${highlights}
 
 ## Experience
 ${roles}
@@ -146,8 +158,13 @@ ${SKILLS.join(", ")}
 
 export default function PressKitClient() {
   const [bioVariant, setBioVariant] = useState<BioVariant>("short");
+  const [perspective, setPerspective] = useState<BioPerspective>("third");
 
-  const activeBio = PROFILE.bios[bioVariant];
+  const activeBio =
+    perspective === "third"
+      ? PROFILE.bios[bioVariant]
+      : PROFILE.biosFirstPerson[bioVariant];
+
   const wordCount = useMemo(
     () => activeBio.trim().split(/\s+/).filter(Boolean).length,
     [activeBio]
@@ -166,49 +183,82 @@ export default function PressKitClient() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl space-y-20 px-4 pt-12 pb-8 sm:px-6 lg:px-8">
-      {/* HEADER */}
+    <div className="mx-auto max-w-6xl space-y-20 px-4 pt-10 pb-8 sm:px-6 sm:pt-12 lg:px-8">
+      {/* HEADER WITH STUDIO HEADSHOT + DIRECT DOWNLOADS */}
       <section className="space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="space-y-3">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#A19E99]">
-              Press Kit &amp; Interview Dossier
-            </p>
-            <h1 className="font-[family-name:var(--font-outfit)] text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-              <span className="moon-text-gradient">
-                {PROFILE.name} — Dossier
-              </span>
-            </h1>
-            <p className="max-w-2xl text-base leading-relaxed text-[#D2CEC6] sm:text-lg">
-              Approved bios, quantified impact, speaking &amp; workshop topics,
-              and downloadable media assets curated for interviewers, hiring
-              teams, and event organizers.
-            </p>
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+            <div className="relative size-20 shrink-0 overflow-hidden rounded-3xl border border-[#E2D8C7]/35 bg-[#2C3240] shadow-[0_14px_34px_rgba(10,13,20,0.5)] sm:size-24">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={PROFILE.assets.headshot}
+                alt={PROFILE.name}
+                className="h-full w-full object-cover"
+              />
+            </div>
+
+            <div className="space-y-2.5">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#A19E99]">
+                Press Kit &amp; Interview Dossier
+              </p>
+              <h1 className="font-[family-name:var(--font-outfit)] text-4xl font-bold tracking-tight sm:text-5xl">
+                <span className="moon-text-gradient">
+                  {PROFILE.name} — Dossier
+                </span>
+              </h1>
+              <p className="max-w-2xl text-sm leading-relaxed text-[#D2CEC6] sm:text-base">
+                Approved first- and third-person bios, enterprise AI highlights,
+                speaking topics, and downloadable resume &amp; press assets.
+              </p>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <GlassActionButton
-              aria-label="Copy complete Markdown dossier"
+            <GlassButton
+              asChild
               material="tinted"
               size="lg"
-              icon={<CopyIcon />}
-              pendingLabel="Formatting"
-              successLabel="Dossier Copied"
-              resetAfter={2600}
-              onAction={copyFullDossier}
+              icon={<DownloadIcon />}
               className="bg-[#E2D8C7] text-[#222836]"
             >
-              Copy Markdown Dossier
-            </GlassActionButton>
+              <a
+                href={PROFILE.assets.resumePdf}
+                download="Hojin-Ryoo-Resume.pdf"
+              >
+                Resume PDF
+              </a>
+            </GlassButton>
+
             <GlassButton
               asChild
               material="clear"
               size="lg"
               tint={0.45}
+              icon={<DownloadIcon />}
               className="border border-[#E2D8C7]/25 bg-[#222836]/55 text-[#F4F0E8]"
             >
-              <Link href="/contact">Book / Inquire</Link>
+              <a
+                href={PROFILE.assets.pressKitZip}
+                download="hojin-ryoo-press-kit.zip"
+              >
+                Press Kit .zip
+              </a>
             </GlassButton>
+
+            <GlassActionButton
+              aria-label="Copy complete Markdown dossier"
+              material="clear"
+              size="lg"
+              tint={0.45}
+              icon={<CopyIcon />}
+              pendingLabel="Formatting"
+              successLabel="Dossier Copied"
+              resetAfter={2600}
+              onAction={copyFullDossier}
+              className="border border-[#E2D8C7]/20 bg-[#222836]/50 text-[#E2D8C7]"
+            >
+              Copy Markdown
+            </GlassActionButton>
           </div>
         </div>
 
@@ -216,10 +266,11 @@ export default function PressKitClient() {
         <div className="flex flex-wrap gap-2 pt-2 font-mono text-xs">
           {[
             { href: "#bios", label: "01 Approved Bios" },
-            { href: "#speaking", label: "02 Speaking & Workshops" },
-            { href: "#timeline", label: "03 Career Dossier" },
-            { href: "#assets", label: "04 Media & Downloads" },
-            { href: "#stack", label: "05 Core Stack" },
+            { href: "#enterprise", label: "02 Enterprise AI" },
+            { href: "#speaking", label: "03 Speaking & Workshops" },
+            { href: "#timeline", label: "04 Career Dossier" },
+            { href: "#assets", label: "05 Media & Downloads" },
+            { href: "#stack", label: "06 Core Stack" },
           ].map((item) => (
             <a
               key={item.href}
@@ -232,9 +283,9 @@ export default function PressKitClient() {
         </div>
       </section>
 
-      {/* 01 / APPROVED BIOS — GlassCard + GlassTabs + GlassActionButton */}
+      {/* 01 / APPROVED BIOS — First/Third-Person + Length GlassTabs + Copy Droplet */}
       <section id="bios" className="scroll-mt-24 space-y-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#A19E99]">
               01 / Approved Copy
@@ -244,15 +295,26 @@ export default function PressKitClient() {
             </h2>
           </div>
 
-          <GlassTabs<BioVariant>
-            aria-label="Bio length"
-            value={bioVariant}
-            onValueChange={setBioVariant}
-            options={BIO_OPTIONS}
-            size="md"
-            highlightClassName="bg-[#E2D8C7]/20 border border-[#E2D8C7]/30"
-            className="border border-[#E2D8C7]/16 bg-[#222836]/65 backdrop-blur-xl"
-          />
+          <div className="flex flex-wrap items-center gap-3">
+            <GlassTabs<BioPerspective>
+              aria-label="Bio perspective"
+              value={perspective}
+              onValueChange={setPerspective}
+              options={PERSPECTIVE_OPTIONS}
+              size="sm"
+              highlightClassName="bg-[#E2D8C7]/20 border border-[#E2D8C7]/30"
+              className="border border-[#E2D8C7]/16 bg-[#222836]/65 backdrop-blur-xl"
+            />
+            <GlassTabs<BioVariant>
+              aria-label="Bio length"
+              value={bioVariant}
+              onValueChange={setBioVariant}
+              options={BIO_OPTIONS}
+              size="sm"
+              highlightClassName="bg-[#E2D8C7]/20 border border-[#E2D8C7]/30"
+              className="border border-[#E2D8C7]/16 bg-[#222836]/65 backdrop-blur-xl"
+            />
+          </div>
         </div>
 
         <GlassCard
@@ -262,13 +324,17 @@ export default function PressKitClient() {
           className="rounded-[28px] p-6 sm:p-8"
         >
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#E2D8C7]/14 pb-4">
-            <div className="flex items-center gap-3 font-mono text-xs text-[#A19E99]">
+            <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs text-[#A19E99]">
               <span className="uppercase tracking-wider text-[#E2D8C7]">
                 {bioVariant === "oneLine"
                   ? "One-Sentence Intro"
                   : bioVariant === "short"
                   ? "Short Bio (Panels & Recruiter Briefs)"
                   : "Extended Bio (Features & Interviews)"}
+              </span>
+              <span>·</span>
+              <span>
+                {perspective === "third" ? "Third-Person" : "First-Person"}
               </span>
               <span>·</span>
               <span>{wordCount} words</span>
@@ -283,7 +349,7 @@ export default function PressKitClient() {
               pendingLabel="Copying"
               successLabel="Copied"
               resetAfter={2200}
-              resetKey={bioVariant}
+              resetKey={`${perspective}-${bioVariant}`}
               onAction={copySelectedBio}
               className="border border-[#E2D8C7]/22 bg-[#3A404E]/55 text-[#F4F0E8]"
             >
@@ -299,11 +365,79 @@ export default function PressKitClient() {
         </GlassCard>
       </section>
 
-      {/* 02 / SPEAKING, WORKSHOPS & FACILITATION */}
+      {/* 02 / ENTERPRISE AI CASE HIGHLIGHTS (Confidentiality-Safe Summaries) */}
+      <section id="enterprise" className="scroll-mt-24 space-y-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#A19E99]">
+              02 / Applied Architecture
+            </p>
+            <h2 className="mt-1.5 font-[family-name:var(--font-outfit)] text-2xl font-semibold tracking-tight text-[#F4F0E8] sm:text-3xl">
+              Enterprise AI Case Highlights
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm text-[#C2BEB6] sm:text-base">
+              High-level architectural summaries of internal enterprise AI work
+              (sanitized for confidentiality — full design walkthroughs
+              available during live interviews).
+            </p>
+          </div>
+          <Link
+            href="/projects"
+            className="text-sm font-medium text-[#E2D8C7] transition-colors hover:text-white"
+          >
+            Public projects →
+          </Link>
+        </div>
+
+        <div className="grid gap-5 md:grid-cols-2">
+          {PROFILE.enterpriseHighlights.map((item) => (
+            <article
+              key={item.id}
+              className="moon-surface moon-surface-hover flex flex-col justify-between rounded-3xl p-6 sm:p-7"
+            >
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-widest text-[#E2D8C7]/85">
+                  {item.category}
+                </p>
+                <h3 className="mt-2 font-[family-name:var(--font-outfit)] text-xl font-semibold text-[#F4F0E8]">
+                  {item.title}
+                </h3>
+                <p className="mt-1 font-mono text-xs text-[#A19E99]">
+                  {item.context}
+                </p>
+                <p className="mt-3.5 text-sm leading-relaxed text-[#D2CEC6]">
+                  {item.summary}
+                </p>
+              </div>
+
+              <div className="mt-5 space-y-4 border-t border-[#E2D8C7]/12 pt-4">
+                <p className="text-xs leading-relaxed text-[#E2D8C7]">
+                  <span className="font-mono uppercase tracking-wider text-[#A19E99]">
+                    Outcome:{" "}
+                  </span>
+                  {item.outcome}
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {item.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-full border border-[#E2D8C7]/15 bg-[#3A404E]/45 px-2.5 py-0.5 font-mono text-[11px] text-[#E9E4DB]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* 03 / SPEAKING, WORKSHOPS & FACILITATION */}
       <section id="speaking" className="scroll-mt-24 space-y-8">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#A19E99]">
-            02 / Speaking &amp; Workshops
+            03 / Speaking &amp; Workshops
           </p>
           <h2 className="mt-1.5 font-[family-name:var(--font-outfit)] text-2xl font-semibold tracking-tight text-[#F4F0E8] sm:text-3xl">
             Signature Topics &amp; Facilitation
@@ -385,11 +519,11 @@ export default function PressKitClient() {
         </div>
       </section>
 
-      {/* 03 / CAREER DOSSIER TIMELINE */}
+      {/* 04 / CAREER DOSSIER TIMELINE */}
       <section id="timeline" className="scroll-mt-24 space-y-8">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#A19E99]">
-            03 / Experience &amp; Education
+            04 / Experience &amp; Education
           </p>
           <h2 className="mt-1.5 font-[family-name:var(--font-outfit)] text-2xl font-semibold tracking-tight text-[#F4F0E8] sm:text-3xl">
             Career Dossier
@@ -469,88 +603,104 @@ export default function PressKitClient() {
         </div>
       </section>
 
-      {/* 04 / MEDIA ASSETS & DOWNLOADS */}
+      {/* 05 / MEDIA ASSETS & DOWNLOADS */}
       <section id="assets" className="scroll-mt-24 space-y-6">
-        <div>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#A19E99]">
-            04 / Press &amp; Interview Packet
-          </p>
-          <h2 className="mt-1.5 font-[family-name:var(--font-outfit)] text-2xl font-semibold tracking-tight text-[#F4F0E8] sm:text-3xl">
-            Media Assets &amp; Downloads
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm text-[#C2BEB6]">
-            Direct access to approved event imagery, plus dedicated drop-in
-            slots for your latest Resume PDF and press headshot.
-          </p>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#A19E99]">
+              05 / Press &amp; Interview Packet
+            </p>
+            <h2 className="mt-1.5 font-[family-name:var(--font-outfit)] text-2xl font-semibold tracking-tight text-[#F4F0E8] sm:text-3xl">
+              Media Assets &amp; Downloads
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm text-[#C2BEB6]">
+              Download individual files below or grab the complete press bundle
+              in a single `.zip` archive.
+            </p>
+          </div>
         </div>
 
         <div className="grid gap-4 md:grid-cols-2">
-          {PROFILE.pressAssets.map((asset) => {
-            const isAvailable = asset.status === "Available now";
-            return (
-              <GlassCard
-                key={asset.title}
-                blur={5}
-                tint={0.58}
-                optics={MOON_CARD_OPTICS}
-                className="flex flex-col justify-between gap-4 rounded-3xl p-6"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
+          {PROFILE.pressAssets.map((asset) => (
+            <GlassCard
+              key={asset.title}
+              blur={5}
+              tint={0.58}
+              optics={MOON_CARD_OPTICS}
+              className={`flex flex-col justify-between gap-4 rounded-3xl p-6 ${
+                asset.type === "bundle" ? "md:col-span-2" : ""
+              }`}
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono text-[11px] uppercase tracking-widest text-[#A19E99]">
                       {asset.type}
                     </span>
-                    <span
-                      className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] ${
-                        isAvailable
-                          ? "border-[#E2D8C7]/30 bg-[#E2D8C7]/12 text-[#E2D8C7]"
-                          : "border-[#A19E99]/25 bg-[#3A404E]/50 text-[#A19E99]"
-                      }`}
-                    >
+                    <span className="rounded-full border border-[#E2D8C7]/30 bg-[#E2D8C7]/12 px-2.5 py-0.5 font-mono text-[10px] text-[#E2D8C7]">
                       {asset.status}
                     </span>
                   </div>
-                  <h3 className="mt-2 font-[family-name:var(--font-outfit)] text-lg font-semibold text-[#F4F0E8]">
+                  <h3 className="font-[family-name:var(--font-outfit)] text-lg font-semibold text-[#F4F0E8]">
                     {asset.title}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#C2BEB6]">
+                  <p className="text-xs leading-relaxed text-[#C2BEB6]">
                     {asset.meta}
                   </p>
                 </div>
 
-                <div>
-                  {isAvailable ? (
-                    <GlassButton
-                      asChild
-                      size="sm"
-                      material="clear"
-                      tint={0.45}
-                      icon={<DownloadIcon />}
-                      className="border border-[#E2D8C7]/25 bg-[#222836]/60 text-[#E2D8C7]"
-                    >
-                      <a href={asset.href} download>
-                        Download Asset
-                      </a>
-                    </GlassButton>
-                  ) : (
-                    <p className="font-mono text-[11px] text-[#8F94A0]">
-                      Add file at{" "}
-                      <code className="text-[#E2D8C7]">{asset.href}</code> to
-                      activate instant download.
-                    </p>
-                  )}
-                </div>
-              </GlassCard>
-            );
-          })}
+                {"preview" in asset && asset.preview && (
+                  <div className="relative size-16 shrink-0 overflow-hidden rounded-2xl border border-[#E2D8C7]/25 bg-[#1B202C]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={asset.preview}
+                      alt={asset.title}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <GlassButton
+                  asChild
+                  size="sm"
+                  material={asset.type === "bundle" ? "tinted" : "clear"}
+                  tint={0.45}
+                  icon={<DownloadIcon />}
+                  className={
+                    asset.type === "bundle"
+                      ? "bg-[#E2D8C7] text-[#222836]"
+                      : "border border-[#E2D8C7]/25 bg-[#222836]/60 text-[#E2D8C7]"
+                  }
+                >
+                  <a href={asset.href} download={asset.filename}>
+                    {asset.type === "bundle"
+                      ? "Download Full Press Kit (.zip)"
+                      : "Download"}
+                  </a>
+                </GlassButton>
+                {asset.type === "resume" && (
+                  <a
+                    href={asset.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-xs text-[#A19E99] transition-colors hover:text-[#E2D8C7]"
+                  >
+                    Open in new tab ↗
+                  </a>
+                )}
+              </div>
+            </GlassCard>
+          ))}
         </div>
       </section>
 
-      {/* 05 / CORE TECHNICAL STACK */}
+      {/* 06 / CORE TECHNICAL STACK */}
       <section id="stack" className="scroll-mt-24 space-y-6">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#A19E99]">
-            05 / Capabilities
+            06 / Capabilities
           </p>
           <h2 className="mt-1.5 font-[family-name:var(--font-outfit)] text-2xl font-semibold tracking-tight text-[#F4F0E8] sm:text-3xl">
             Core Technical Stack

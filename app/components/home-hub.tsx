@@ -52,6 +52,24 @@ function ArrowUpRightIcon() {
   );
 }
 
+function DownloadIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <polyline points="7 10 12 15 17 10" />
+      <line x1="12" x2="12" y1="15" y2="3" />
+    </svg>
+  );
+}
+
 export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps) {
   const copyShortBio = async () => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
@@ -60,7 +78,7 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
   };
 
   return (
-    <div className="mx-auto max-w-6xl space-y-20 px-4 pt-12 pb-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-6xl space-y-20 px-4 pt-10 pb-8 sm:px-6 sm:pt-12 lg:px-8">
       {/* 01 / HERO — Identity + Liquid Glass Candidate Snapshot */}
       <section className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="space-y-6 lg:col-span-7">
@@ -71,7 +89,7 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
             <GlassBadge
               speed={0.32}
               tint={0.78}
-              className="w-24 bg-[#3A404E] text-[#E2D8C7]"
+              className="w-24 !bg-[#3A404E] !text-[#E2D8C7]"
               dotColor="#E2D8C7"
             >
               AI Lead
@@ -93,7 +111,7 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
           </p>
 
           {/* Liquid Glass Primary Actions */}
-          <div className="flex flex-wrap items-center gap-3.5 pt-2">
+          <div className="flex flex-wrap items-center gap-3 pt-2">
             <GlassButton
               asChild
               material="tinted"
@@ -109,9 +127,15 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
               material="clear"
               size="lg"
               tint={0.45}
+              icon={<DownloadIcon />}
               className="border border-[#E2D8C7]/25 bg-[#222836]/55 text-[#F4F0E8]"
             >
-              <Link href="/projects">View Projects</Link>
+              <a
+                href={PROFILE.assets.resumePdf}
+                download="Hojin-Ryoo-Resume.pdf"
+              >
+                Resume PDF
+              </a>
             </GlassButton>
 
             <GlassActionButton
@@ -131,7 +155,7 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
           </div>
         </div>
 
-        {/* Right Hero Focal Lens — Liquid Glass Candidate Snapshot Card */}
+        {/* Right Hero Focal Lens — Liquid Glass Candidate Snapshot Card with Headshot */}
         <div className="lg:col-span-5">
           <GlassCard
             blur={5}
@@ -139,16 +163,26 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
             optics={MOON_CARD_OPTICS}
             className="relative rounded-[28px] p-6 sm:p-7"
           >
-            <div className="mb-5 flex items-center justify-between border-b border-[#E2D8C7]/15 pb-4">
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A19E99]">
-                  Candidate Snapshot
-                </p>
-                <p className="mt-1 font-[family-name:var(--font-outfit)] text-lg font-semibold text-[#F4F0E8]">
-                  Quick Interview Context
-                </p>
+            <div className="mb-5 flex items-center justify-between gap-4 border-b border-[#E2D8C7]/15 pb-4">
+              <div className="flex items-center gap-3.5">
+                <div className="relative size-14 shrink-0 overflow-hidden rounded-2xl border border-[#E2D8C7]/35 bg-[#2C3240] shadow-[0_8px_20px_rgba(10,13,20,0.45)]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={PROFILE.assets.headshot}
+                    alt={PROFILE.name}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A19E99]">
+                    Candidate Snapshot
+                  </p>
+                  <p className="mt-0.5 font-[family-name:var(--font-outfit)] text-lg font-semibold text-[#F4F0E8]">
+                    {PROFILE.name}
+                  </p>
+                </div>
               </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E2D8C7]/25 bg-[#E2D8C7]/10 px-3 py-1 font-mono text-[11px] text-[#E2D8C7]">
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#E2D8C7]/25 bg-[#E2D8C7]/10 px-3 py-1 font-mono text-[11px] text-[#E2D8C7]">
                 <span className="size-1.5 rounded-full bg-[#E2D8C7]" />
                 Active
               </span>
@@ -194,17 +228,18 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
 
             <div className="mt-6 flex items-center justify-between border-t border-[#E2D8C7]/15 pt-4 text-xs">
               <Link
-                href="/press#timeline"
+                href="/press#enterprise"
                 className="font-medium text-[#E2D8C7] transition-colors hover:text-white"
               >
-                Full Career Dossier →
+                Enterprise AI Highlights →
               </Link>
-              <Link
-                href="/contact"
+              <a
+                href={PROFILE.assets.pressKitZip}
+                download="hojin-ryoo-press-kit.zip"
                 className="font-mono text-[#A19E99] transition-colors hover:text-[#E2D8C7]"
               >
-                Get in touch ↗
-              </Link>
+                Press Kit .zip ↓
+              </a>
             </div>
           </GlassCard>
         </div>
@@ -381,7 +416,7 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
           blur={6}
           tint={0.58}
           optics={MOON_CARD_OPTICS}
-          className="rounded-[32px] p-8 sm:p-10"
+          className="rounded-[32px] p-7 sm:p-10"
         >
           <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-2xl space-y-2">
@@ -389,12 +424,12 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
                 06 / Interview &amp; Media Ready
               </p>
               <h2 className="font-[family-name:var(--font-outfit)] text-2xl font-semibold tracking-tight text-[#F4F0E8] sm:text-3xl">
-                Need a bio, career dossier, or speaking details?
+                Need a bio, career dossier, or full press kit?
               </h2>
               <p className="text-sm leading-relaxed text-[#C2BEB6] sm:text-base">
-                The Press Kit page collects copy-ready short &amp; full bios,
-                speaking topics, quantified impact, and downloadable assets in
-                one place.
+                The Press Kit page collects first- and third-person bios,
+                enterprise AI highlights, speaking topics, and downloadable
+                resume/headshot assets in one place.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
@@ -405,16 +440,22 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
                 icon={<ArrowUpRightIcon />}
                 className="bg-[#E2D8C7] text-[#222836]"
               >
-                <Link href="/press">Go to Press Kit</Link>
+                <Link href="/press">Open Press Kit</Link>
               </GlassButton>
               <GlassButton
                 asChild
                 material="clear"
                 size="lg"
                 tint={0.45}
+                icon={<DownloadIcon />}
                 className="border border-[#E2D8C7]/25 bg-[#222836]/55 text-[#F4F0E8]"
               >
-                <Link href="/contact">Contact Me</Link>
+                <a
+                  href={PROFILE.assets.pressKitZip}
+                  download="hojin-ryoo-press-kit.zip"
+                >
+                  Download .zip
+                </a>
               </GlassButton>
             </div>
           </div>
