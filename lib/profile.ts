@@ -300,6 +300,24 @@ I hold a Master of Computer Science from the University of Illinois Urbana-Champ
   ] satisfies SpeakingTopic[],
   eventHighlights: [
     {
+      title: "CLEX 2026 — Japan (\"The Vibe\")",
+      role: "International Facilitator & Presenter · Firm Partners",
+      date: "May 2026",
+      summary:
+        "Traveled to Japan to facilitate a Vibe Coding session and present to firm partners on building live AI web prototypes to enhance client interactions.",
+      image: "/blog/clex-2026-japan.jpg",
+      postSlug: "pwc-clex-2026-japan",
+    },
+    {
+      title: "PwC Emerging Tech Exchange (EmTech) 2026",
+      role: "Speaker, Engineer & Live Demo Lead · 50 Senior Executives",
+      date: "Mar 2026",
+      summary:
+        "Engineered and integrated a multi-agent-to-robotic-arm workshop where 50 senior executives built a full agentic stack—and led the live demo and Q&A on agent steering.",
+      image: "/blog/emtech-2026/hojin-stage-demo.jpg",
+      postSlug: "pwc-emtech-2026",
+    },
+    {
       title: "PwC AI Immersion Experience",
       role: "Facilitator · Human-Centered Innovation & Vibe Session",
       date: "Feb 2026",
@@ -321,7 +339,7 @@ I hold a Master of Computer Science from the University of Illinois Urbana-Champ
   pressAssets: [
     {
       title: "Complete Press Kit Bundle (.zip)",
-      meta: "ZIP · Resume PDF, High-Res Headshot, Event Photos & Approved Bios (.txt)",
+      meta: "ZIP · Resume PDF, High-Res Headshot, Stage & Event Photos, Approved Bios (.txt)",
       href: "/assets/press/hojin-ryoo-press-kit.zip",
       filename: "hojin-ryoo-press-kit.zip",
       status: "Available now",
@@ -343,6 +361,24 @@ I hold a Master of Computer Science from the University of Illinois Urbana-Champ
       status: "Available now",
       type: "headshot" as const,
       preview: "/assets/press/hojin-ryoo-headshot.jpg",
+    },
+    {
+      title: "Stage Photo — EmTech 2026 Live Demo",
+      meta: "JPG · Speaking & Demoing Live to 50 Senior Executives",
+      href: "/blog/emtech-2026/hojin-stage-demo.jpg",
+      filename: "pwc-emtech-2026-stage-demo.jpg",
+      status: "Available now",
+      type: "photo" as const,
+      preview: "/blog/emtech-2026/hojin-stage-demo.jpg",
+    },
+    {
+      title: "Event Photo — CLEX 2026 Japan (\"The Vibe\")",
+      meta: "JPG · International Partner Workshop in Japan",
+      href: "/blog/clex-2026-japan.jpg",
+      filename: "pwc-clex-2026-japan.jpg",
+      status: "Available now",
+      type: "photo" as const,
+      preview: "/blog/clex-2026-japan.jpg",
     },
     {
       title: "Event Photo — AI Immersion Experience",

@@ -211,7 +211,7 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
                   Workshops
                 </dt>
                 <dd className="text-[#D2CEC6]">
-                  &ldquo;The Vibe&rdquo; · AI Immersion Experience · Cyber Exchange 2025
+                  CLEX Japan · EmTech 2026 · &ldquo;The Vibe&rdquo; · Cyber Exchange
                 </dd>
               </div>
 
