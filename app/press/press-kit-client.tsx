@@ -459,7 +459,10 @@ export default function PressKitClient() {
           {PROFILE.speakingTopics.map((topic) => (
             <GlassAccordionItem key={topic.id} value={topic.id}>
               <GlassAccordionTrigger className="text-left text-[#F4F0E8]">
-                <span className="flex flex-col gap-1 pr-4">
+                <span className="flex flex-col gap-1.5 pr-4">
+                  <span className="w-fit rounded-full border border-[#E2D8C7]/25 bg-[#E2D8C7]/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#E2D8C7]">
+                    {topic.format}
+                  </span>
                   <span className="font-[family-name:var(--font-outfit)] text-base font-semibold sm:text-lg">
                     {topic.title}
                   </span>
@@ -543,6 +546,7 @@ export default function PressKitClient() {
                   </h3>
                   <p className="mt-1 font-mono text-sm text-[#E2D8C7]">
                     {exp.company}
+                    {exp.location ? ` · ${exp.location}` : ""}
                   </p>
                 </div>
                 <span className="font-mono text-xs uppercase tracking-wider text-[#A19E99]">

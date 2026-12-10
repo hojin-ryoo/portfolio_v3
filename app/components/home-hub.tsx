@@ -101,13 +101,12 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
               <span className="moon-text-gradient">{PROFILE.name}</span>
             </h1>
             <p className="font-mono text-sm tracking-wide text-[#E2D8C7]/90 sm:text-base">
-              {PROFILE.titleLine} · Ex-General Motors · UIUC M.C.S. (4.00)
+              {PROFILE.titleLine} · {PROFILE.location} · 6+ Yrs AI &amp; Cloud
             </p>
           </div>
 
           <p className="max-w-2xl text-base leading-relaxed text-[#D2CEC6] sm:text-lg">
-            {PROFILE.tagline} Built as an interview companion and press dossier
-            for hiring managers, collaborators, and event organizers.
+            {PROFILE.tagline}
           </p>
 
           {/* Liquid Glass Primary Actions */}
@@ -184,44 +183,44 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
               </div>
               <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#E2D8C7]/25 bg-[#E2D8C7]/10 px-3 py-1 font-mono text-[11px] text-[#E2D8C7]">
                 <span className="size-1.5 rounded-full bg-[#E2D8C7]" />
-                Active
+                {PROFILE.location}
               </span>
             </div>
 
             <dl className="space-y-4 text-sm">
               <div className="flex flex-col gap-0.5">
                 <dt className="font-mono text-[11px] uppercase tracking-wider text-[#A19E99]">
-                  Current Role
+                  Scope
                 </dt>
                 <dd className="font-medium text-[#F4F0E8]">
-                  Lead AI Engineer &amp; Firm-wide AI SME · PwC
+                  3 AI-Native Teams (8+ Engineers) · Firm-wide AI SME
                 </dd>
               </div>
 
               <div className="flex flex-col gap-0.5">
                 <dt className="font-mono text-[11px] uppercase tracking-wider text-[#A19E99]">
-                  Core Focus
+                  Building
                 </dt>
                 <dd className="text-[#D2CEC6]">
-                  Rapid AI POCs, Agentic Coding SDLC, Enterprise RAG &amp; ML Systems
+                  Voice Agents with Memory, Multi-Agent Systems &amp; Cross-Platform Apps
                 </dd>
               </div>
 
               <div className="flex flex-col gap-0.5">
                 <dt className="font-mono text-[11px] uppercase tracking-wider text-[#A19E99]">
-                  Workshops &amp; Facilitation
+                  Workshops
                 </dt>
                 <dd className="text-[#D2CEC6]">
-                  &ldquo;The Vibe&rdquo; · PwC AI Immersion Experience · Cyber Exchange 2025
+                  &ldquo;The Vibe&rdquo; · AI Immersion Experience · Cyber Exchange 2025
                 </dd>
               </div>
 
               <div className="flex flex-col gap-0.5">
                 <dt className="font-mono text-[11px] uppercase tracking-wider text-[#A19E99]">
-                  Education
+                  Background
                 </dt>
                 <dd className="text-[#D2CEC6]">
-                  M.C.S. Computer Science, UIUC (4.00) · B.S. Data Sciences, Penn State
+                  Previously General Motors (Top 5%) · UIUC M.C.S. (4.00) · Penn State
                 </dd>
               </div>
             </dl>

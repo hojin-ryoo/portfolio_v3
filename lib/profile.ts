@@ -52,6 +52,7 @@ export interface ImpactStat {
 
 export interface SpeakingTopic {
   id: string;
+  format: string;
   title: string;
   audience: string;
   summary: string;
@@ -81,11 +82,11 @@ export const PROFILE = {
   name: "Hojin Ryoo",
   role: "Lead AI Engineer",
   company: "PwC",
-  titleLine: "Lead AI Engineer · Senior Associate at PwC",
+  titleLine: "Lead AI Engineer at PwC",
   tagline:
-    "Building production AI systems, agentic engineering workflows, and human-centered AI workshops.",
-  location: "United States",
-  statusLabel: "AI Systems & Advisory",
+    "I lead AI-native engineering teams—taking agentic systems from zero to working software across web, mobile, desktop, and APIs, and running hands-on workshops that help organizations actually ship with them.",
+  location: "New York, NY",
+  statusLabel: "New York, NY",
   assets: {
     resumePdf: "/assets/press/hojin-ryoo-resume.pdf",
     headshot: "/assets/press/hojin-ryoo-headshot.jpg",
@@ -99,137 +100,145 @@ export const PROFILE = {
   },
   bios: {
     oneLine:
-      "Hojin Ryoo is a Lead AI Engineer at PwC specializing in rapid AI product prototyping, agentic coding workflows, and enterprise machine learning systems.",
+      "Hojin Ryoo is a Lead AI Engineer at PwC leading AI-native engineering teams across voice agents, multi-agent systems, and rapid cross-platform delivery.",
     short:
-      "Hojin Ryoo is a Lead AI Engineer and Senior Associate at PwC, where he serves as a firm-wide AI Subject Matter Expert, builds rapid proof-of-concept applications with AI coding agents, and facilitates hands-on AI innovation workshops. Previously at General Motors, he was recognized in the top 5% of engineers company-wide for building an Azure LLM/RAG developer platform and accelerating physics simulations by 95% with ML. He holds an M.C.S. from UIUC (4.00 GPA) and a B.S. in Data Sciences from Penn State.",
-    full: `Hojin Ryoo is a Lead AI Engineer and Senior Associate at PwC, focused on turning emerging AI capabilities into practical, production-grade software and measurable business impact. At PwC, he leads month-to-month rapid proof-of-concept development across the full software development lifecycle using AI coding agents, evaluates newly procured AI technologies as a first-wave adopter, and facilitates executive and associate workshops including "The Vibe" and PwC's AI Immersion Experience.
+      "Hojin Ryoo is a Lead AI Engineer at PwC in New York, where he leads 3 AI-native engineering teams (8+ engineers) shipping web, mobile, desktop, and API products, builds memory-enabled voice and multi-agent platforms, and facilitates hands-on AI workshops including \"The Vibe\" and Cyber Exchange. Over 6+ years across PwC and General Motors, he has delivered 20+ rapid AI POCs, built an Azure LLM/RAG developer platform, and cut physics simulation runtimes by 95% with ML. He holds an M.C.S. from UIUC (4.00 GPA) and a B.S. in Data Sciences from Penn State.",
+    full: `Hojin Ryoo is a Lead AI Engineer at PwC in New York with 6+ years of experience building scalable AI, ML, and cloud systems. At PwC, he leads 3 AI-native engineering teams (8+ engineers) delivering end-to-end products across web, mobile, desktop, and API services. His recent work spans a memory-enabled voice agent platform designed as a virtual meeting thought partner, multi-agent enterprise orchestration, and 20+ rapid proof-of-concept launches achieving 10× faster concept-to-demo cycles with AI coding agents. He also serves as a firm-wide AI SME and facilitates hands-on workshops including "The Vibe," PwC's AI Immersion Experience, and Cyber Exchange.
 
-Before joining PwC, Hojin spent over four years at General Motors across AI/ML Engineering and Software Engineering roles—earning company-wide top 5% and top 10% engineering recognition. There, he architected an Azure-hosted foundational LLM and RAG developer platform that increased engineering productivity by 80% across 10 POCs, built CatBoost/GNN/MLP surrogate models that cut physics simulation runtime by 95%, modernized cloud CI/CD onto Terraform/Azure, and led Oracle-to-PostgreSQL migrations saving $50K per project.
+Previously at General Motors, Hojin spent over four years across AI/ML and cloud software engineering—earning top 5% and top 10% company-wide engineering recognition. There, he built an Azure-hosted LLM and RAG developer platform that boosted engineering productivity by 80% across 10 POCs, developed MLP, GNN, and CatBoost surrogate models that reduced physics simulation runtimes by 95%, modernized cloud CI/CD onto Terraform, and led Oracle-to-PostgreSQL migrations saving $50K per project.
 
-Hojin earned his Master of Computer Science from the University of Illinois Urbana-Champaign with a 4.00 GPA and his B.S. in Data Sciences from Penn State University.`,
+Hojin holds a Master of Computer Science from the University of Illinois Urbana-Champaign (4.00 GPA) and a B.S. in Data Sciences from Penn State University.`,
   },
   biosFirstPerson: {
     oneLine:
-      "I'm Hojin Ryoo, a Lead AI Engineer at PwC focused on rapid AI product prototyping, agentic coding workflows, and enterprise machine learning systems.",
+      "I'm Hojin Ryoo, a Lead AI Engineer at PwC leading AI-native engineering teams across voice agents, multi-agent systems, and rapid cross-platform delivery.",
     short:
-      "I'm Hojin Ryoo, a Lead AI Engineer and Senior Associate at PwC, where I serve as a firm-wide AI Subject Matter Expert, build rapid proof-of-concept applications with AI coding agents, and facilitate hands-on AI innovation workshops. Previously at General Motors, I was recognized in the top 5% of engineers company-wide for building an Azure LLM/RAG developer platform and accelerating physics simulations by 95% with ML. I hold an M.C.S. from UIUC (4.00 GPA) and a B.S. in Data Sciences from Penn State.",
-    full: `I'm a Lead AI Engineer and Senior Associate at PwC, focused on turning emerging AI capabilities into practical, production-grade software and measurable business impact. At PwC, I lead month-to-month rapid proof-of-concept development across the full software development lifecycle using AI coding agents, evaluate newly procured AI technologies as a first-wave adopter, and facilitate executive and associate workshops including "The Vibe" and PwC's AI Immersion Experience.
+      "I'm Hojin Ryoo, a Lead AI Engineer at PwC in New York, where I lead 3 AI-native engineering teams (8+ engineers) shipping web, mobile, desktop, and API products, build memory-enabled voice and multi-agent platforms, and facilitate hands-on AI workshops including \"The Vibe\" and Cyber Exchange. Over 6+ years across PwC and General Motors, I've delivered 20+ rapid AI POCs, built an Azure LLM/RAG developer platform, and cut physics simulation runtimes by 95% with ML. I hold an M.C.S. from UIUC (4.00 GPA) and a B.S. in Data Sciences from Penn State.",
+    full: `I'm a Lead AI Engineer at PwC in New York with 6+ years of experience building scalable AI, ML, and cloud systems. At PwC, I lead 3 AI-native engineering teams (8+ engineers) delivering end-to-end products across web, mobile, desktop, and API services. My recent work spans a memory-enabled voice agent platform designed as a virtual meeting thought partner, multi-agent enterprise orchestration, and 20+ rapid proof-of-concept launches achieving 10× faster concept-to-demo cycles with AI coding agents. I also serve as a firm-wide AI SME and facilitate hands-on workshops including "The Vibe," PwC's AI Immersion Experience, and Cyber Exchange.
 
-Before joining PwC, I spent over four years at General Motors across AI/ML Engineering and Software Engineering roles—earning company-wide top 5% and top 10% engineering recognition. There, I architected an Azure-hosted foundational LLM and RAG developer platform that increased engineering productivity by 80% across 10 POCs, built CatBoost/GNN/MLP surrogate models that cut physics simulation runtime by 95%, modernized cloud CI/CD onto Terraform/Azure, and led Oracle-to-PostgreSQL migrations saving $50K per project.
+Previously at General Motors, I spent over four years across AI/ML and cloud software engineering—earning top 5% and top 10% company-wide engineering recognition. There, I built an Azure-hosted LLM and RAG developer platform that boosted engineering productivity by 80% across 10 POCs, developed MLP, GNN, and CatBoost surrogate models that reduced physics simulation runtimes by 95%, modernized cloud CI/CD onto Terraform, and led Oracle-to-PostgreSQL migrations saving $50K per project.
 
-I earned my Master of Computer Science from the University of Illinois Urbana-Champaign with a 4.00 GPA and my B.S. in Data Sciences from Penn State University.`,
+I hold a Master of Computer Science from the University of Illinois Urbana-Champaign (4.00 GPA) and a B.S. in Data Sciences from Penn State University.`,
   },
   impactStats: [
     {
-      metric: "Top 5%",
-      label: "Engineering Impact",
-      context: "Recognized company-wide at General Motors (AI/ML & SWE)",
+      metric: "3 Teams",
+      label: "8+ Engineers Led",
+      context:
+        "Leading AI-native product delivery across web, mobile, desktop & API services at PwC",
     },
     {
-      metric: "80%",
-      label: "Productivity Lift",
-      context: "Azure LLM & RAG developer platform powering 10 enterprise POCs",
+      metric: "20+ POCs",
+      label: "10× Faster Cycle Time",
+      context:
+        "Concept-to-demo AI systems & agentic workflows shipped using AI coding agents",
     },
     {
-      metric: "95%",
-      label: "Faster Simulations",
-      context: "MLP, GNN & CatBoost surrogate ML models cutting HPC cost by 20%",
+      metric: "6+ Years",
+      label: "Production AI & Cloud",
+      context:
+        "Enterprise AI platforms, multi-agent systems & cloud architecture across PwC & GM",
     },
     {
       metric: "4.00",
       label: "UIUC M.C.S. GPA",
-      context: "Graduate Computer Science while engineering full-time",
+      context:
+        "Graduate Computer Science completed while engineering full-time",
     },
   ] satisfies ImpactStat[],
   enterpriseHighlights: [
+    {
+      id: "voice-agent-memory",
+      category: "Voice AI · Persistent Memory",
+      title: "Memory-Enabled Voice Agent Platform",
+      context: "Real-Time Conversational Intelligence · Virtual Meeting Partner",
+      summary:
+        "Engineered a voice agent platform with persistent memory and contextual reasoning to act as a live meeting thought partner—capturing decisions, threads, and institutional context across sessions.",
+      outcome:
+        "Turned ephemeral stakeholder conversations into structured, queryable memory for follow-up execution.",
+      stack: ["Voice Agents", "Memory Architecture", "Real-Time Streaming", "LLMs"],
+    },
     {
       id: "multi-agent-orchestration",
       category: "Multi-Agent Systems · Enterprise Demo",
       title: "Cross-Domain Enterprise Agent Orchestration",
       context: "Executive Leadership Showcase · Concept to Live Demo in 4 Weeks",
       summary:
-        "Architected an intelligent routing layer that dispatches natural-language enterprise queries across specialized domain agents (advisory, tax, assurance, and operational tooling) under a single unified interface.",
+        "Architected a routing and orchestration layer that dispatches natural-language queries across specialized enterprise domain agents under a unified interface.",
       outcome:
-        "Delivered production-ready multi-agent demo on a one-month timeline for firm-wide executive leadership review.",
+        "Shipped a production-ready multi-agent showcase for firm-wide leadership in under one month.",
       stack: ["Multi-Agent Routing", "Orchestration", "Enterprise AI", "Rapid Prototyping"],
     },
     {
       id: "prompt-upskilling",
       category: "AI Enablement · Applied GenAI",
-      title: "Gamified Prompt Engineering & AI Upskilling Platform",
-      context: "Internal Workforce Enablement · Rapid Iterative Rollout",
+      title: "Gamified Prompt Engineering & Upskilling Platform",
+      context: "Firm-Wide Workforce Enablement · Automated LLM Grading",
       summary:
-        "Built an interactive internal training application that turns prompt engineering into scored challenges with automated model-driven evaluation and instant feedback loops.",
+        "Built an interactive training platform turning prompt engineering into scored challenges with instant model-driven evaluation and practical feedback loops.",
       outcome:
-        "Shipped v1 quickly with tight stakeholder feedback loops to help enterprise practitioners build practical AI fluency.",
+        "Accelerated hands-on AI fluency across non-technical and technical teams with low-friction adoption.",
       stack: ["LLM Evaluation", "Prompt Engineering", "Full-Stack", "AI Upskilling"],
     },
     {
-      id: "azure-llm-rag-platform",
-      category: "Platform Engineering · Enterprise RAG",
-      title: "Self-Service Azure LLM & RAG Developer Platform",
-      context: "General Motors · Internal Developer Platform",
+      id: "azure-llm-rag-ml",
+      category: "Platform & Applied ML · General Motors",
+      title: "Azure LLM/RAG Platform & ML Physics Surrogates",
+      context: "Internal Developer Platform & HPC Acceleration",
       summary:
-        "Engineered a shared developer platform on Azure for interacting with foundational LLMs and Retrieval-Augmented Generation workflows, backed by Terraform CI/CD automation.",
+        "Built a shared Azure LLM/RAG developer platform (10 POCs), Terraform cloud CI/CD pipelines, and MLP/GNN/CatBoost surrogate models paired with a Databricks no-code runner.",
       outcome:
-        "80% lift in engineering productivity across 10 RAG POCs and 80% faster infrastructure deployments with 50% less downtime.",
-      stack: ["Azure", "RAG / LLMs", "Terraform", "CI/CD", "Cloud Architecture"],
-    },
-    {
-      id: "ml-surrogate-physics",
-      category: "Applied ML · Scientific Computing",
-      title: "ML Surrogate Models for Physics Simulations",
-      context: "General Motors · High-Performance Computing Optimization",
-      summary:
-        "Developed MLP, Graph Neural Network (GNN), and CatBoost surrogate models alongside a Databricks no-code model runner and centralized simulation data profiler.",
-      outcome:
-        "95% reduction in physics simulation runtime, 20% HPC cost savings, and 2× user engagement on ML models.",
-      stack: ["PyTorch / GNN", "CatBoost", "Databricks", "Data Profiling"],
+        "80% lift in developer productivity, 95% faster physics simulations, 20% lower HPC cost, and 2× ML tool engagement.",
+      stack: ["Azure", "RAG / LLMs", "PyTorch / GNN", "CatBoost", "Databricks", "Terraform"],
     },
   ] satisfies EnterpriseHighlight[],
   experience: [
     {
-      role: "Lead AI Engineer | Senior Associate",
+      role: "Lead AI Engineer",
       company: "PwC",
       period: "Aug 2025 – Present",
+      location: "New York, NY",
       summary:
-        "Leading rapid AI POC engineering, firm-wide AI SME advisory, and hands-on AI innovation workshops.",
+        "Leading 3 AI-native engineering teams (8+ engineers) across voice agents, multi-agent systems, rapid cross-platform delivery, and firm-wide AI workshops.",
       bullets: [
-        "Spearhead rapid, month-to-month development of proof-of-concept (POC) applications, leveraging cutting-edge AI to drive innovation for the firm and its clients.",
-        "Serve as a firm-wide Subject Matter Expert (SME) on Artificial Intelligence, advising on AI strategy, industry trends, and practical productivity workflows.",
-        "Design, develop, and implement end-to-end systems utilizing AI coding agents across all stages of the software development lifecycle.",
-        'Facilitate "The Vibe," an immersive workshop experience for internal teams and external clients demonstrating applied AI productivity and rapid prototyping.',
-        "Act as a first-wave adopter and evaluator for newly procured AI technologies, identifying opportunities to transform internal workstreams.",
+        "Lead 3 AI-native engineering teams (8+ engineers) shipping internal and client applications across web, mobile, desktop, and API services.",
+        "Built a memory-enabled voice agent platform that acts as a real-time meeting thought partner and retains cross-session context.",
+        "Shipped 20+ rapid proof-of-concept applications at 10× faster concept-to-demo speed using AI coding agents across the full SDLC.",
+        "Advise executives and engineering teams as a firm-wide AI SME on architecture, tooling adoption, and high-ROI productivity workflows.",
+        'Facilitate "The Vibe," PwC\'s AI Immersion Experience, and Cyber Exchange workshops turning design thinking into live AI prototypes.',
+        "Evaluate newly procured AI developer tools as a first-wave adopter to transform internal engineering workstreams.",
       ],
-      tags: ["AI Coding Agents", "Rapid Prototyping", "Enterprise AI", "Facilitation"],
+      tags: ["AI Coding Agents", "Voice & Multi-Agent AI", "Team Leadership", "Facilitation"],
     },
     {
       role: "AI/ML Engineer",
       company: "General Motors",
       period: "Sep 2023 – Aug 2025",
+      location: "Warren, MI",
       summary:
-        "Architected Azure LLM/RAG platforms, ML surrogate models for physics simulations, and Terraform cloud pipelines.",
+        "Architected an Azure LLM/RAG developer platform, ML surrogate models for physics simulations, and Terraform cloud CI/CD.",
       bullets: [
-        "Increased engineering productivity by 80% by engineering a platform for developers to interact with foundational LLM models hosted in Azure, delivering 10 RAG-based LLM POCs.",
-        "Reduced deployment durations by 80% by transitioning infrastructure CI/CD pipelines from proprietary IaC to Terraform on Azure, decreasing service downtime by 50%.",
-        "Doubled user engagement by building a no-code model runner for ML models deployed on Databricks.",
-        "Achieved a 95% reduction in physics simulation runtime using MLP, GNN, and CatBoost models, reducing high-performance compute costs by 20%.",
-        "Decreased data sourcing time by 80% and data cleaning dev time by 40% via automated metadata profiling and centralized simulation storage.",
-        "Recognized among the top 5% of engineers company-wide for performance and impact.",
+        "Boosted engineering productivity 80% by building an Azure foundational LLM platform that powered 10 enterprise RAG POCs.",
+        "Cut physics simulation runtime 95% and HPC costs 20% using MLP, GNN, and CatBoost surrogate models.",
+        "Reduced deployment times 80% and service downtime 50% by migrating proprietary IaC pipelines to Terraform on Azure.",
+        "Doubled user engagement with a no-code Databricks model runner, unlocking high-visibility ML initiatives for the team.",
+        "Cut data sourcing time 80% and cleaning dev time 40% via automated ingestion metadata profiling and centralized storage.",
+        "Recognized in the top 5% of engineers company-wide for technical impact and internal AI/Cloud advisory.",
       ],
-      tags: ["Azure", "RAG / LLMs", "Databricks", "Terraform", "PyTorch / GNN / CatBoost"],
+      tags: ["Azure", "RAG / LLMs", "Databricks", "Terraform", "GNN / CatBoost"],
     },
     {
       role: "Software Engineer",
       company: "General Motors",
       period: "May 2021 – Aug 2023",
+      location: "Warren, MI",
       summary:
         "Modernized legacy enterprise platforms onto cloud-native microservices, Kubernetes, and PostgreSQL.",
       bullets: [
-        "Enhanced application performance by 20% by spearheading Oracle-to-PostgreSQL migrations, reducing database licensing costs by $50,000 per project.",
-        "Boosted application performance by 30% through microservices, event-driven architecture, Docker containerization, and Kubernetes orchestration.",
-        "Built full-stack enterprise applications using Spring Boot, Quarkus, and Angular to streamline test data entry and validation.",
-        "Recognized among the top 10% of engineers company-wide for performance and impact.",
+        "Led Oracle-to-PostgreSQL migrations that improved app performance 20% and saved $50K in licensing costs per project.",
+        "Increased throughput 30% by re-architecting services onto event-driven microservices, Docker, and Kubernetes.",
+        "Built full-stack testing and validation apps with Spring Boot, Quarkus, and Angular.",
+        "Recognized in the top 10% of engineers company-wide for engineering delivery.",
       ],
       tags: ["Spring Boot", "Quarkus", "PostgreSQL", "Docker", "Kubernetes", "Angular"],
     },
@@ -251,38 +260,41 @@ I earned my Master of Computer Science from the University of Illinois Urbana-Ch
   speakingTopics: [
     {
       id: "agentic-sdlc",
-      title: "Engineering with AI Coding Agents Across the SDLC",
+      format: "Technical Talk · 45 min",
+      title: "10× Concept-to-Demo: Engineering with AI Coding Agents Across the SDLC",
       audience: "Engineering Leaders, Staff/Senior Engineers, Technical Teams",
       summary:
-        "Moving past autocomplete: practical patterns for scoping, context-engineering, verifying, and shipping production-ready systems with AI coding agents.",
+        "Moving past autocomplete: how to structure repos, specs, and review loops so AI-native teams ship production-grade web, mobile, and API systems fast.",
       takeaways: [
-        "Structuring repos and specs so coding agents produce maintainable architecture",
-        "Evaluating newly procured AI developer tools without slowing down delivery",
-        "Human-in-the-loop review gates that preserve code quality and velocity",
+        "Designing context-rich repositories and specs that keep coding agents aligned with architecture",
+        "Evaluating newly procured AI developer tools without fragmenting team velocity",
+        "Human-in-the-loop verification gates that protect reliability at 10× prototyping speed",
       ],
     },
     {
       id: "human-centered-ai",
+      format: "Hands-On Workshop · 60–90 min",
       title: "Human-Centered AI Innovation: Starting with the 'Why'",
       audience: "Associates, Product Teams, Enterprise Stakeholders",
       summary:
-        "Combining design thinking with rapid AI prototyping—inspired by facilitating PwC's AI Immersion Experience and Vibe Sessions.",
+        "Combining design thinking with live rapid prototyping—modeled on facilitating PwC's AI Immersion Experience and Vibe Sessions.",
       takeaways: [
-        "Deconstructing real human friction points before writing a single prompt",
-        "Turning rough ideas into clickable, working prototypes in hours instead of months",
-        "Translating workshop energy into measurable team adoption",
+        "Pinpointing real user friction before writing a single prompt or line of code",
+        "Taking teams from rough sticky-note concepts to clickable AI prototypes in one session",
+        "Translating workshop momentum into lasting day-to-day team adoption",
       ],
     },
     {
-      id: "enterprise-rag-ml",
-      title: "From Notebook to Impact: Enterprise RAG & ML Surrogate Systems",
-      audience: "AI/ML Engineers, Cloud Architects, Data Science Teams",
+      id: "enterprise-agents-rag",
+      format: "Executive & Architecture Briefing · 45 min",
+      title: "Beyond Chatbots: Voice Agents, Multi-Agent Systems & Enterprise ML ROI",
+      audience: "CISOs, Technology Executives, AI/ML Architects",
       summary:
-        "Lessons from shipping 10+ enterprise RAG POCs on Azure and cutting physics simulation runtime by 95% with GNN/CatBoost surrogate models.",
+        "Lessons from shipping memory-enabled voice agents, multi-agent orchestration, 10+ enterprise RAG POCs on Azure, and 95%-faster ML physics surrogates.",
       takeaways: [
-        "Building shared LLM developer platforms that multiply productivity across teams",
-        "Pairing Databricks/Terraform automation with self-service ML runners",
-        "Measuring real engineering ROI (runtime, compute cost, deployment speed)",
+        "Designing memory and routing patterns for voice and multi-agent enterprise workflows",
+        "Building shared LLM developer platforms that multiply productivity across organizations",
+        "Measuring real engineering ROI: cycle time, compute cost, and adoption",
       ],
     },
   ] satisfies SpeakingTopic[],

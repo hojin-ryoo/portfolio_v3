@@ -104,7 +104,7 @@ export default function OpenGraphImage() {
               color: "#E2D8C7",
             }}
           >
-            Lead AI Engineer · PwC · Ex-General Motors · UIUC M.C.S. (4.00)
+            Lead AI Engineer at PwC · New York, NY · UIUC M.C.S. (4.00)
           </div>
           <div
             style={{
@@ -114,8 +114,8 @@ export default function OpenGraphImage() {
               maxWidth: "880px",
             }}
           >
-            Production AI systems, agentic coding workflows, quantified impact
-            dossier, speaking highlights, and press assets.
+            Leading AI-native engineering teams across voice agents, multi-agent
+            systems, rapid cross-platform delivery, and hands-on AI workshops.
           </div>
         </div>
 
@@ -136,11 +136,11 @@ export default function OpenGraphImage() {
               color: "#C2BEB6",
             }}
           >
-            <span>Top 5% Engineer @ GM</span>
+            <span>3 Teams · 8+ Engineers</span>
             <span>·</span>
-            <span>80% Productivity Lift</span>
+            <span>20+ AI POCs (10× Faster)</span>
             <span>·</span>
-            <span>95% Faster Simulations</span>
+            <span>6+ Yrs AI &amp; Cloud</span>
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
