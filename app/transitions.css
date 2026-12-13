@@ -170,13 +170,14 @@
     transform var(--stagger-dur) var(--stagger-ease) var(--d, 0ms),
     filter var(--stagger-dur) var(--stagger-ease) var(--d, 0ms),
     opacity var(--stagger-dur) var(--stagger-ease) var(--d, 0ms);
-  will-change: transform, filter, opacity;
+  will-change: transform, opacity;
 }
 
 .t-stagger.is-visible .t-stagger-line {
-  transform: translateY(0);
-  filter: blur(0);
+  transform: none;
+  filter: none;
   opacity: 1;
+  will-change: auto;
 }
 
 .t-stagger.is-reset .t-stagger-line {
@@ -360,11 +361,16 @@
     opacity 200ms ease-out 240ms;
 }
 
-/* Main Page Stage — Resting state */
+/* Main Page Stage — Resting state MUST have NO transform/filter/will-change
+   so the browser never promotes the entire multi-thousand-px page into a single
+   GPU filter texture (which causes mobile tile flicker and scroll lag). */
 .t-page-stage {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-  filter: blur(0px);
+}
+
+.t-page-stage[data-phase="exiting"],
+.t-page-stage[data-phase="waiting"],
+.t-page-stage[data-phase="entering"] {
   will-change: transform, opacity, filter;
 }
 
@@ -608,11 +614,27 @@
   border-radius: var(--tilt-radius);
   transform: rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
   transition: transform var(--tilt-reset-dur) var(--tilt-reset-ease);
-  will-change: transform;
 }
 
 .t-tilt-card.is-tilting {
+  will-change: transform;
   transition: transform var(--tilt-hover-dur) var(--tilt-hover-ease);
+}
+
+/* Disable 3D tilt compositing completely on touch/mobile devices so scroll stays native */
+@media (hover: none), (pointer: coarse) {
+  .t-tilt {
+    perspective: none;
+  }
+  .t-tilt-card {
+    transform-style: flat;
+    transform: none !important;
+    transition: none;
+    will-change: auto;
+  }
+  .t-tilt-glare {
+    display: none;
+  }
 }
 
 .t-tilt-glare {

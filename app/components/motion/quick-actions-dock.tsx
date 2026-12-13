@@ -79,6 +79,7 @@ export function QuickActionsDock() {
   return (
     <div
       ref={containerRef}
+      data-glass-skip=""
       className="t-quick-dock fixed right-5 bottom-5 z-[65] flex flex-col items-end gap-3 sm:right-6 sm:bottom-6"
     >
       {/* Stream 02: panel-reveal Quick Actions Menu */}

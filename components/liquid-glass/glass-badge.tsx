@@ -42,7 +42,10 @@ export function GlassBadge({ children, dotColor, speed = 0.4, tint = 0.82, class
     const canvas = canvasRef.current
     const host = canvas?.parentElement
     const ctx = canvas?.getContext('2d')
-    const engine = getGlassEngine()
+    const isMobileViewport =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(max-width: 767px)').matches
+    const engine = isMobileViewport ? null : getGlassEngine()
     if (!canvas || !host || !ctx || !engine) return
 
     let w = 0

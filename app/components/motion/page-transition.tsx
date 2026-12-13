@@ -325,22 +325,28 @@ export function RouteTransitionProvider({ children }: { children: ReactNode }) {
         pendingPath,
       }}
     >
-      {/* Top luminous progress sweep */}
-      <div
-        aria-hidden="true"
-        data-phase={phase}
-        data-dir={direction}
-        className="t-route-bar"
-      />
+      {/* Top luminous progress sweep (only mounted while transitioning) */}
+      {isTransitioning && (
+        <div
+          aria-hidden="true"
+          data-glass-skip=""
+          data-phase={phase}
+          data-dir={direction}
+          className="t-route-bar"
+        />
+      )}
 
-      {/* Editorial Veil curtain overlay (active only when style === "veil") */}
-      <div
-        aria-hidden="true"
-        data-style={style}
-        data-phase={phase}
-        data-dir={direction}
-        className="t-route-veil"
-      />
+      {/* Editorial Veil curtain overlay (only mounted while veil transition is active) */}
+      {style === "veil" && isTransitioning && (
+        <div
+          aria-hidden="true"
+          data-glass-skip=""
+          data-style={style}
+          data-phase={phase}
+          data-dir={direction}
+          className="t-route-veil"
+        />
+      )}
 
       {children}
     </RouteTransitionContext.Provider>

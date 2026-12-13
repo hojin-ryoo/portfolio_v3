@@ -77,7 +77,10 @@ export default function Navigation() {
   };
 
   return (
-    <header className="t-site-header sticky top-0 z-50 px-4 pt-4 sm:px-6 lg:px-8">
+    <header
+      data-glass-skip=""
+      className="t-site-header sticky top-0 z-50 px-4 pt-4 sm:px-6 lg:px-8"
+    >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
         {/* Identity Wordmark */}
         <Link

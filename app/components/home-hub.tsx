@@ -198,7 +198,7 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
         </div>
 
         {/* Right Hero Focal Lens — Prominent Portrait + Candidate Snapshot GlassCard */}
-        <div className="lg:col-span-5">
+        <div className="space-y-3 lg:col-span-5">
           <GlassCard
             blur={5}
             tint={0.54}
@@ -259,16 +259,7 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
               </div>
             </dl>
 
-            <div className="mt-4 flex items-center gap-2.5 rounded-2xl border border-[#E2D8C7]/12 bg-[#1C212D]/60 px-3.5 py-2">
-              <MatrixLoader variant="orbit" rounded />
-              <ThinkingStates
-                states={SNAPSHOT_SIGNALS}
-                holdMs={2600}
-                className="font-mono text-[11px]"
-              />
-            </div>
-
-            <div className="mt-4 flex items-center justify-between border-t border-[#E2D8C7]/15 pt-3.5 text-xs">
+            <div className="mt-5 flex items-center justify-between border-t border-[#E2D8C7]/15 pt-3.5 text-xs">
               <TransitionLink
                 href="/press#enterprise"
                 className="t-learn font-medium text-[#E2D8C7] transition-colors hover:text-white"
@@ -288,6 +279,16 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
               </a>
             </div>
           </GlassCard>
+
+          {/* Live AI status strip placed outside GlassCard so ThinkingStates DOM swaps never wake GlassCard's MutationObserver */}
+          <div className="moon-surface flex items-center gap-2.5 rounded-2xl px-4 py-2.5">
+            <MatrixLoader variant="orbit" rounded />
+            <ThinkingStates
+              states={SNAPSHOT_SIGNALS}
+              holdMs={2600}
+              className="font-mono text-[11px]"
+            />
+          </div>
         </div>
       </section>
 

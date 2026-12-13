@@ -466,7 +466,7 @@ export default function PressKitClient() {
           </div>
           <ReasoningStream
             lines={DOSSIER_REASONING_LINES}
-            heightClassName="h-14 flex-1"
+            heightClassName="h-16 w-full shrink-0 sm:h-14 sm:flex-1"
             holdMs={1500}
           />
         </div>

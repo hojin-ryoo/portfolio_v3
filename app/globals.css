@@ -81,6 +81,21 @@ body {
     0 20px 50px -24px rgba(10, 13, 20, 0.65);
 }
 
+@media (max-width: 767px) {
+  .moon-surface {
+    background: linear-gradient(
+      160deg,
+      rgba(50, 56, 70, 0.82) 0%,
+      rgba(30, 36, 49, 0.9) 100%
+    );
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow:
+      inset 0 1px 0 rgba(226, 216, 199, 0.1),
+      0 12px 28px -16px rgba(10, 13, 20, 0.55);
+  }
+}
+
 .moon-surface-hover {
   transition: border-color 220ms ease, transform 220ms ease, background 220ms ease, box-shadow 220ms ease;
 }
