@@ -154,42 +154,42 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
           </div>
         </div>
 
-        {/* Right Hero Focal Lens — Liquid Glass Candidate Snapshot Card with Headshot */}
+        {/* Right Hero Focal Lens — Prominent Portrait + Candidate Snapshot GlassCard */}
         <div className="lg:col-span-5">
           <GlassCard
             blur={5}
             tint={0.54}
             optics={MOON_CARD_OPTICS}
-            className="relative rounded-[28px] p-6 sm:p-7"
+            className="relative rounded-[28px] p-5 sm:p-6"
           >
-            <div className="mb-5 flex items-center justify-between gap-4 border-b border-[#E2D8C7]/15 pb-4">
-              <div className="flex items-center gap-3.5">
-                <div className="relative size-14 shrink-0 overflow-hidden rounded-2xl border border-[#E2D8C7]/35 bg-[#2C3240] shadow-[0_8px_20px_rgba(10,13,20,0.45)]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={PROFILE.assets.headshot}
-                    alt={PROFILE.name}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
+            {/* Prominent Editorial Portrait */}
+            <div className="relative mb-5 aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#E2D8C7]/28 bg-[#2C3240] shadow-[0_14px_34px_rgba(10,13,20,0.45)] sm:aspect-[5/4]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={PROFILE.assets.headshot}
+                alt={PROFILE.name}
+                className="h-full w-full object-cover object-[50%_16%]"
+              />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#222836]/90 via-[#222836]/35 to-transparent" />
+              <div className="absolute inset-x-4 bottom-3.5 flex items-end justify-between gap-3">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A19E99]">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E2D8C7]/85">
                     Candidate Snapshot
                   </p>
-                  <p className="mt-0.5 font-[family-name:var(--font-outfit)] text-lg font-semibold text-[#F4F0E8]">
+                  <p className="font-[family-name:var(--font-outfit)] text-lg font-semibold leading-tight text-[#F4F0E8]">
                     {PROFILE.name}
                   </p>
                 </div>
+                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#E2D8C7]/35 bg-[#222836]/75 px-3 py-1 font-mono text-[11px] text-[#E2D8C7] backdrop-blur-md">
+                  <span className="size-1.5 rounded-full bg-[#E2D8C7]" />
+                  {PROFILE.location}
+                </span>
               </div>
-              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#E2D8C7]/25 bg-[#E2D8C7]/10 px-3 py-1 font-mono text-[11px] text-[#E2D8C7]">
-                <span className="size-1.5 rounded-full bg-[#E2D8C7]" />
-                {PROFILE.location}
-              </span>
             </div>
 
-            <dl className="space-y-4 text-sm">
+            <dl className="space-y-3 text-sm">
               <div className="flex flex-col gap-0.5">
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-[#A19E99]">
+                <dt className="font-mono text-[10px] uppercase tracking-wider text-[#A19E99]">
                   Scope
                 </dt>
                 <dd className="font-medium text-[#F4F0E8]">
@@ -198,7 +198,7 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
               </div>
 
               <div className="flex flex-col gap-0.5">
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-[#A19E99]">
+                <dt className="font-mono text-[10px] uppercase tracking-wider text-[#A19E99]">
                   Building
                 </dt>
                 <dd className="text-[#D2CEC6]">
@@ -207,25 +207,16 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
               </div>
 
               <div className="flex flex-col gap-0.5">
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-[#A19E99]">
-                  Workshops
+                <dt className="font-mono text-[10px] uppercase tracking-wider text-[#A19E99]">
+                  Workshops &amp; Background
                 </dt>
                 <dd className="text-[#D2CEC6]">
-                  CLEX Japan · EmTech 2026 · &ldquo;The Vibe&rdquo; · Cyber Exchange
-                </dd>
-              </div>
-
-              <div className="flex flex-col gap-0.5">
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-[#A19E99]">
-                  Background
-                </dt>
-                <dd className="text-[#D2CEC6]">
-                  Previously General Motors (Top 5%) · UIUC M.C.S. (4.00) · Penn State
+                  CLEX Japan · EmTech 2026 · Ex-GM (Top 5%) · UIUC M.C.S. (4.00)
                 </dd>
               </div>
             </dl>
 
-            <div className="mt-6 flex items-center justify-between border-t border-[#E2D8C7]/15 pt-4 text-xs">
+            <div className="mt-5 flex items-center justify-between border-t border-[#E2D8C7]/15 pt-3.5 text-xs">
               <Link
                 href="/press#enterprise"
                 className="font-medium text-[#E2D8C7] transition-colors hover:text-white"
@@ -241,6 +232,49 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
               </a>
             </div>
           </GlassCard>
+        </div>
+      </section>
+
+      {/* AFFILIATIONS & PEDIGREE STRIP — Official Company & University Marks */}
+      <section aria-label="Affiliated companies and universities">
+        <div className="moon-surface rounded-[28px] px-5 py-5 sm:px-7 sm:py-6">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#E2D8C7]/10 pb-3">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A19E99]">
+              Affiliations &amp; Pedigree
+            </p>
+            <Link
+              href="/press#timeline"
+              className="font-mono text-[11px] text-[#E2D8C7]/80 transition-colors hover:text-white"
+            >
+              Career Dossier →
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {PROFILE.affiliations.map((org) => (
+              <Link
+                key={org.name}
+                href="/press#timeline"
+                className="group flex flex-col justify-between gap-3 rounded-2xl border border-[#E2D8C7]/10 bg-[#222836]/45 px-4 py-4 transition-all hover:border-[#E2D8C7]/30 hover:bg-[#3A404E]/45"
+              >
+                <div className="flex h-10 items-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={org.logo}
+                    alt={`${org.name} logo`}
+                    className={`${org.logoClassName} object-contain opacity-85 grayscale transition-all duration-300 group-hover:opacity-100 group-hover:grayscale-0`}
+                  />
+                </div>
+                <div>
+                  <p className="font-[family-name:var(--font-outfit)] text-sm font-semibold text-[#F4F0E8]">
+                    {org.name}
+                  </p>
+                  <p className="mt-0.5 font-mono text-[11px] text-[#A19E99]">
+                    {org.role}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

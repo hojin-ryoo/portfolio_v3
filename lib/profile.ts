@@ -34,9 +34,18 @@ export const MOON_DENSE_CARD_OPTICS: GlassOptics = {
   },
 };
 
+export interface Affiliation {
+  name: string;
+  role: string;
+  logo: string;
+  logoClassName: string;
+  type: "Company" | "University";
+}
+
 export interface ExperienceItem {
   role: string;
   company: string;
+  logo?: string;
   period: string;
   location?: string;
   summary: string;
@@ -98,6 +107,36 @@ export const PROFILE = {
     x: "https://x.com/hojinryoo",
     contact: "/contact",
   },
+  affiliations: [
+    {
+      name: "PwC",
+      role: "Lead AI Engineer · Current",
+      logo: "/assets/logos/pwc.svg",
+      logoClassName: "h-7 w-auto",
+      type: "Company",
+    },
+    {
+      name: "General Motors",
+      role: "AI/ML & SWE · Top 5%",
+      logo: "/assets/logos/gm.svg",
+      logoClassName: "h-8 w-8",
+      type: "Company",
+    },
+    {
+      name: "UIUC",
+      role: "M.C.S. Computer Science · 4.00",
+      logo: "/assets/logos/uiuc.svg",
+      logoClassName: "h-8 w-auto",
+      type: "University",
+    },
+    {
+      name: "Penn State",
+      role: "B.S. Data Sciences",
+      logo: "/assets/logos/penn-state.svg",
+      logoClassName: "h-4 w-auto",
+      type: "University",
+    },
+  ] satisfies Affiliation[],
   bios: {
     oneLine:
       "Hojin Ryoo is a Lead AI Engineer at PwC leading AI-native engineering teams across voice agents, multi-agent systems, and rapid cross-platform delivery.",
@@ -196,6 +235,7 @@ I hold a Master of Computer Science from the University of Illinois Urbana-Champ
     {
       role: "Lead AI Engineer",
       company: "PwC",
+      logo: "/assets/logos/pwc.svg",
       period: "Aug 2025 – Present",
       location: "New York, NY",
       summary:
@@ -213,6 +253,7 @@ I hold a Master of Computer Science from the University of Illinois Urbana-Champ
     {
       role: "AI/ML Engineer",
       company: "General Motors",
+      logo: "/assets/logos/gm.svg",
       period: "Sep 2023 – Aug 2025",
       location: "Warren, MI",
       summary:
@@ -230,6 +271,7 @@ I hold a Master of Computer Science from the University of Illinois Urbana-Champ
     {
       role: "Software Engineer",
       company: "General Motors",
+      logo: "/assets/logos/gm.svg",
       period: "May 2021 – Aug 2023",
       location: "Warren, MI",
       summary:
@@ -247,12 +289,14 @@ I hold a Master of Computer Science from the University of Illinois Urbana-Champ
     {
       degree: "Master of Computer Science (M.C.S.)",
       school: "University of Illinois Urbana-Champaign",
+      logo: "/assets/logos/uiuc.svg",
       period: "Completed Aug 2023",
       detail: "4.00 / 4.00 GPA · Deep Learning for Healthcare, Machine Learning, Distributed Systems",
     },
     {
       degree: "B.S. in Data Sciences",
       school: "Penn State University",
+      logo: "/assets/logos/penn-state.svg",
       period: "Completed May 2021",
       detail: "Applied Machine Learning, Statistical Modeling, Data Visualization",
     },

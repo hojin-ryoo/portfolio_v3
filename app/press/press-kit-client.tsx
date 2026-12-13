@@ -188,12 +188,12 @@ export default function PressKitClient() {
       <section className="space-y-6">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-            <div className="relative size-20 shrink-0 overflow-hidden rounded-3xl border border-[#E2D8C7]/35 bg-[#2C3240] shadow-[0_14px_34px_rgba(10,13,20,0.5)] sm:size-24">
+            <div className="relative h-28 w-24 shrink-0 overflow-hidden rounded-3xl border border-[#E2D8C7]/35 bg-[#2C3240] shadow-[0_14px_34px_rgba(10,13,20,0.5)] sm:h-32 sm:w-28">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={PROFILE.assets.headshot}
                 alt={PROFILE.name}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-[50%_18%]"
               />
             </div>
 
@@ -539,15 +539,27 @@ export default function PressKitClient() {
               key={`${exp.company}-${exp.role}`}
               className="moon-surface rounded-3xl p-6 sm:p-8"
             >
-              <div className="flex flex-col justify-between gap-2 border-b border-[#E2D8C7]/12 pb-5 sm:flex-row sm:items-baseline">
-                <div>
-                  <h3 className="font-[family-name:var(--font-outfit)] text-xl font-semibold text-[#F4F0E8] sm:text-2xl">
-                    {exp.role}
-                  </h3>
-                  <p className="mt-1 font-mono text-sm text-[#E2D8C7]">
-                    {exp.company}
-                    {exp.location ? ` · ${exp.location}` : ""}
-                  </p>
+              <div className="flex flex-col justify-between gap-3 border-b border-[#E2D8C7]/12 pb-5 sm:flex-row sm:items-center">
+                <div className="flex items-center gap-4">
+                  {exp.logo && (
+                    <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-[#E2D8C7]/15 bg-[#222836]/65 p-2.5">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={exp.logo}
+                        alt={`${exp.company} logo`}
+                        className="max-h-full max-w-full object-contain"
+                      />
+                    </div>
+                  )}
+                  <div>
+                    <h3 className="font-[family-name:var(--font-outfit)] text-xl font-semibold text-[#F4F0E8] sm:text-2xl">
+                      {exp.role}
+                    </h3>
+                    <p className="mt-1 font-mono text-sm text-[#E2D8C7]">
+                      {exp.company}
+                      {exp.location ? ` · ${exp.location}` : ""}
+                    </p>
+                  </div>
                 </div>
                 <span className="font-mono text-xs uppercase tracking-wider text-[#A19E99]">
                   {exp.period}
@@ -585,10 +597,19 @@ export default function PressKitClient() {
         <div className="grid gap-4 md:grid-cols-2">
           {PROFILE.education.map((edu) => (
             <div key={edu.school} className="moon-surface rounded-3xl p-6">
-              <div className="flex items-baseline justify-between gap-3">
-                <p className="font-mono text-[11px] uppercase tracking-widest text-[#A19E99]">
-                  Education
-                </p>
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex h-8 items-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={edu.logo}
+                    alt={`${edu.school} logo`}
+                    className={
+                      edu.logo.includes("penn-state")
+                        ? "h-3.5 w-auto object-contain opacity-90"
+                        : "h-7 w-auto object-contain opacity-90"
+                    }
+                  />
+                </div>
                 <span className="font-mono text-xs text-[#8F94A0]">
                   {edu.period}
                 </span>
@@ -659,7 +680,9 @@ export default function PressKitClient() {
                     <img
                       src={asset.preview}
                       alt={asset.title}
-                      className="h-full w-full object-cover"
+                      className={`h-full w-full object-cover ${
+                        asset.type === "headshot" ? "object-[50%_20%]" : ""
+                      }`}
                     />
                   </div>
                 )}
