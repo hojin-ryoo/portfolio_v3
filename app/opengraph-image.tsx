@@ -196,7 +196,7 @@ export default function OpenGraphImage() {
               color: "#C2BEB6",
             }}
           >
-            <span>3 Teams · 8+ Engineers</span>
+            <span>3 Teams · 100+ Mentored</span>
             <span>·</span>
             <span>20+ AI POCs (10× Faster)</span>
             <span>·</span>

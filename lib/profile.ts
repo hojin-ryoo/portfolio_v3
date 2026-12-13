@@ -162,9 +162,9 @@ I hold a Master of Computer Science from the University of Illinois Urbana-Champ
   impactStats: [
     {
       metric: "3 Teams",
-      label: "8+ Engineers Led",
+      label: "100+ Engineers Mentored",
       context:
-        "Leading AI-native product delivery across web, mobile, desktop & API services at PwC",
+        "Leading AI-native product delivery across web, mobile, desktop & APIs while mentoring engineers",
     },
     {
       metric: "20+ POCs",

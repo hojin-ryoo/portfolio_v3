@@ -193,7 +193,7 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
                   Scope
                 </dt>
                 <dd className="font-medium text-[#F4F0E8]">
-                  3 AI-Native Teams (8+ Engineers) · Firm-wide AI SME
+                  3 AI-Native Teams · 100+ Engineers Mentored · Firm-wide AI SME
                 </dd>
               </div>
 
