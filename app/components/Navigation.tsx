@@ -1,16 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useState, type MouseEvent } from "react";
 import {
   GlassTabs,
-  GlassButton,
   GlassButtonGroup,
   GlassButtonGroupItem,
   GlassButtonGroupSeparator,
 } from "@/components/liquid-glass";
 import { PROFILE } from "@/lib/profile";
+import { MatrixLoader, Tooltip } from "./motion/primitives";
+import { useRouteTransition } from "./motion/page-transition";
 
 type NavRoute = "/" | "/press" | "/projects" | "/blog" | "/contact";
 
@@ -57,17 +58,31 @@ function XIcon() {
 
 export default function Navigation() {
   const pathname = usePathname();
-  const router = useRouter();
+  const { navigate, pendingPath } = useRouteTransition();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const activeRoute = resolveActiveRoute(pathname);
+  const effectivePath = pendingPath ?? pathname;
+  const activeRoute = resolveActiveRoute(effectivePath);
+  const isWorkshopActive = effectivePath.startsWith("/transitions");
+
+  const handleLinkClick = (href: string, closeDrawer = false) => (
+    e: MouseEvent<HTMLAnchorElement>
+  ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    if (closeDrawer) setIsMenuOpen(false);
+    navigate(href);
+  };
 
   return (
-    <header className="sticky top-0 z-50 px-4 pt-4 sm:px-6 lg:px-8">
+    <header className="t-site-header sticky top-0 z-50 px-4 pt-4 sm:px-6 lg:px-8">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
         {/* Identity Wordmark */}
         <Link
           href="/"
+          onClick={handleLinkClick("/")}
           className="group inline-flex items-center gap-2.5 rounded-full border border-[#E2D8C7]/15 bg-[#222836]/65 px-4 py-2 backdrop-blur-xl transition-colors hover:border-[#E2D8C7]/35"
         >
           <span className="size-2 rounded-full bg-[#E2D8C7] shadow-[0_0_12px_rgba(226,216,199,0.75)]" />
@@ -83,8 +98,8 @@ export default function Navigation() {
         <nav aria-label="Primary" className="hidden md:block">
           <GlassTabs<NavRoute>
             aria-label="Primary navigation"
-            value={activeRoute}
-            onValueChange={(route) => router.push(route)}
+            value={isWorkshopActive ? null : activeRoute}
+            onValueChange={(route) => navigate(route)}
             options={NAV_OPTIONS}
             size="md"
             highlightClassName="bg-[#E2D8C7]/18 border border-[#E2D8C7]/25"
@@ -92,8 +107,23 @@ export default function Navigation() {
           />
         </nav>
 
-        {/* Right External Channels — Liquid Glass Unified Button Group */}
+        {/* Right External Channels — Workshop Pill + Liquid Glass Unified Button Group */}
         <div className="hidden items-center gap-2.5 md:flex">
+          <Tooltip content="Interactive transitions.dev motion lab" placement="bottom">
+            <Link
+              href="/transitions"
+              onClick={handleLinkClick("/transitions")}
+              className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider backdrop-blur-xl transition-colors ${
+                isWorkshopActive
+                  ? "border-[#E2D8C7]/45 bg-[#E2D8C7]/16 text-[#F4F0E8]"
+                  : "border-[#E2D8C7]/16 bg-[#222836]/65 text-[#C2BEB6] hover:border-[#E2D8C7]/35 hover:text-[#F4F0E8]"
+              }`}
+            >
+              <MatrixLoader variant="orbit" rounded />
+              <span>Motion</span>
+            </Link>
+          </Tooltip>
+
           <GlassButtonGroup
             aria-label="Social channels"
             material="clear"
@@ -102,70 +132,99 @@ export default function Navigation() {
             className="border border-[#E2D8C7]/16 bg-[#222836]/65 text-[#F4F0E8]"
           >
             <GlassButtonGroupItem asChild>
-              <a
-                href={PROFILE.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="text-[#E2D8C7]/85 hover:text-white"
-              >
-                <GitHubIcon />
-              </a>
+              <Tooltip content="GitHub · hojin-ryoo" placement="bottom">
+                <a
+                  href={PROFILE.links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  className="inline-flex items-center justify-center text-[#E2D8C7]/85 hover:text-white"
+                >
+                  <GitHubIcon />
+                </a>
+              </Tooltip>
             </GlassButtonGroupItem>
             <GlassButtonGroupSeparator />
             <GlassButtonGroupItem asChild>
-              <a
-                href={PROFILE.links.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="text-[#E2D8C7]/85 hover:text-white"
-              >
-                <LinkedInIcon />
-              </a>
+              <Tooltip content="LinkedIn · hojinryoo" placement="bottom">
+                <a
+                  href={PROFILE.links.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="inline-flex items-center justify-center text-[#E2D8C7]/85 hover:text-white"
+                >
+                  <LinkedInIcon />
+                </a>
+              </Tooltip>
             </GlassButtonGroupItem>
             <GlassButtonGroupSeparator />
             <GlassButtonGroupItem asChild>
-              <a
-                href={PROFILE.links.x}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="X (Twitter)"
-                className="text-[#E2D8C7]/85 hover:text-white"
-              >
-                <XIcon />
-              </a>
+              <Tooltip content="X · @hojinryoo" placement="bottom">
+                <a
+                  href={PROFILE.links.x}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="X (Twitter)"
+                  className="inline-flex items-center justify-center text-[#E2D8C7]/85 hover:text-white"
+                >
+                  <XIcon />
+                </a>
+              </Tooltip>
             </GlassButtonGroupItem>
           </GlassButtonGroup>
         </div>
 
-        {/* Mobile Menu Trigger */}
+        {/* Mobile Menu Trigger (Stream 02: plus-menu-morph) */}
         <div className="flex items-center gap-2 md:hidden">
-          <GlassButton
-            size="sm"
-            material="clear"
-            tint={0.5}
+          <button
+            type="button"
             onClick={() => setIsMenuOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
             aria-expanded={isMenuOpen}
-            className="border border-[#E2D8C7]/20 bg-[#222836]/70 text-[#F4F0E8]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#E2D8C7]/25 bg-[#1B202C]/85 px-3.5 py-2 text-xs font-medium text-[#F4F0E8] shadow-[0_10px_28px_rgba(8,10,16,0.45)] backdrop-blur-xl transition-colors hover:border-[#E2D8C7]/45 hover:text-white"
           >
-            {isMenuOpen ? "Close" : "Menu"}
-          </GlassButton>
+            <span
+              className="t-morph text-[#E2D8C7]"
+              data-open={isMenuOpen ? "true" : "false"}
+              aria-hidden="true"
+            >
+              <svg
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                className="size-3.5"
+              >
+                <line x1="8" y1="3" x2="8" y2="13" />
+                <line x1="3" y1="8" x2="13" y2="8" />
+              </svg>
+            </span>
+            <span>{isMenuOpen ? "Close" : "Menu"}</span>
+          </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
-      {isMenuOpen && (
-        <div className="moon-surface mx-auto mt-3 max-w-6xl rounded-3xl p-4 md:hidden">
+      {/* Mobile Drawer (Stream 02: panel-reveal) */}
+      <div
+        className={`mx-auto max-w-6xl md:hidden ${
+          isMenuOpen ? "mt-3" : "pointer-events-none h-0 overflow-hidden"
+        }`}
+      >
+        <div
+          data-open={isMenuOpen ? "true" : "false"}
+          aria-hidden={!isMenuOpen}
+          className="t-panel-slide moon-surface rounded-3xl p-4"
+        >
           <div className="flex flex-col gap-1.5">
             {NAV_OPTIONS.map((item) => {
-              const isActive = activeRoute === item.value;
+              const isActive = activeRoute === item.value && !isWorkshopActive;
               return (
                 <Link
                   key={item.value}
                   href={item.value}
-                  onClick={() => setIsMenuOpen(false)}
+                  onClick={handleLinkClick(item.value, true)}
                   className={`flex items-center justify-between rounded-2xl px-4 py-2.5 text-sm font-medium transition-colors ${
                     isActive
                       ? "bg-[#E2D8C7]/15 text-[#F4F0E8] border border-[#E2D8C7]/25"
@@ -179,6 +238,23 @@ export default function Navigation() {
                 </Link>
               );
             })}
+            <Link
+              href="/transitions"
+              onClick={handleLinkClick("/transitions", true)}
+              className={`flex items-center justify-between rounded-2xl px-4 py-2.5 text-sm font-medium transition-colors ${
+                isWorkshopActive
+                  ? "bg-[#E2D8C7]/15 text-[#F4F0E8] border border-[#E2D8C7]/25"
+                  : "text-[#E2D8C7] hover:bg-white/5 hover:text-white"
+              }`}
+            >
+              <span className="inline-flex items-center gap-2">
+                <MatrixLoader variant="orbit" rounded />
+                <span>Transitions Workshop</span>
+              </span>
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[#A19E99]">
+                6 Streams
+              </span>
+            </Link>
           </div>
           <div className="mt-4 flex items-center gap-3 border-t border-[#E2D8C7]/12 pt-4">
             <a
@@ -207,7 +283,7 @@ export default function Navigation() {
             </a>
           </div>
         </div>
-      )}
+      </div>
     </header>
   );
 }

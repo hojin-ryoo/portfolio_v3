@@ -20,6 +20,26 @@ import {
   PROFILE,
 } from "@/lib/profile";
 import { SKILLS } from "@/app/constants/skills";
+import {
+  AnimatedHeight,
+  LearnMoreChevron,
+  MatrixLoader,
+  PopNumber,
+  ReasoningStream,
+  RevealText,
+  TextStateSwap,
+  TiltSurface,
+} from "../components/motion/primitives";
+import { useToast } from "../components/motion/toast-provider";
+
+const DOSSIER_REASONING_LINES = [
+  "Voice agents with persistent episodic & semantic memory across web, mobile, and desktop",
+  "Multi-agent orchestration graphs with tool-use guardrails and deterministic evaluation suites",
+  "Rapid enterprise prototyping pipelines compressing concept-to-demo cycles by 10x",
+  "Executive hands-on labs: EmTech 2026 agentic robotics & CLEX Japan Vibe Coding",
+  "Production cloud foundations spanning AWS, Azure, GCP, Terraform, Docker & Kubernetes",
+  "Sanitized architecture deep dives ready for live Staff/Lead AI system design interviews",
+];
 
 type BioVariant = "oneLine" | "short" | "full";
 type BioPerspective = "third" | "first";
@@ -157,6 +177,7 @@ ${SKILLS.join(", ")}
 }
 
 export default function PressKitClient() {
+  const { showToast } = useToast();
   const [bioVariant, setBioVariant] = useState<BioVariant>("short");
   const [perspective, setPerspective] = useState<BioPerspective>("third");
 
@@ -170,16 +191,34 @@ export default function PressKitClient() {
     [activeBio]
   );
 
+  const bioTitle =
+    bioVariant === "oneLine"
+      ? "One-Sentence Intro"
+      : bioVariant === "short"
+      ? "Short Bio (Panels & Recruiter Briefs)"
+      : "Extended Bio (Features & Interviews)";
+
+  const bioPerspectiveLabel =
+    perspective === "third" ? "Third-Person" : "First-Person";
+
   const copySelectedBio = async () => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       await navigator.clipboard.writeText(activeBio);
     }
+    showToast({
+      title: "Bio copied to clipboard",
+      description: `${bioTitle} · ${bioPerspectiveLabel} (${wordCount} words)`,
+    });
   };
 
   const copyFullDossier = async () => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       await navigator.clipboard.writeText(buildMarkdownDossier());
     }
+    showToast({
+      title: "Markdown dossier copied",
+      description: "Full bios, impact stats, career timeline & stack",
+    });
   };
 
   return (
@@ -197,20 +236,34 @@ export default function PressKitClient() {
               />
             </div>
 
-            <div className="space-y-2.5">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#A19E99]">
-                Press Kit &amp; Interview Dossier
-              </p>
-              <h1 className="font-[family-name:var(--font-outfit)] text-4xl font-bold tracking-tight sm:text-5xl">
-                <span className="moon-text-gradient">
-                  {PROFILE.name} — Dossier
-                </span>
-              </h1>
-              <p className="max-w-2xl text-sm leading-relaxed text-[#D2CEC6] sm:text-base">
-                Approved first- and third-person bios, enterprise AI highlights,
-                speaking topics, and downloadable resume &amp; press assets.
-              </p>
-            </div>
+            <RevealText
+              immediate
+              staggerMs={60}
+              className="space-y-2.5"
+              lines={[
+                <p
+                  key="eyebrow"
+                  className="font-mono text-xs uppercase tracking-[0.2em] text-[#A19E99]"
+                >
+                  Press Kit &amp; Interview Dossier
+                </p>,
+                <h1
+                  key="h1"
+                  className="font-[family-name:var(--font-outfit)] text-4xl font-bold tracking-tight sm:text-5xl"
+                >
+                  <span className="moon-text-gradient">
+                    {PROFILE.name} — Dossier
+                  </span>
+                </h1>,
+                <p
+                  key="desc"
+                  className="max-w-2xl text-sm leading-relaxed text-[#D2CEC6] sm:text-base"
+                >
+                  Approved first- and third-person bios, enterprise AI highlights,
+                  speaking topics, and downloadable resume &amp; press assets.
+                </p>,
+              ]}
+            />
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -224,6 +277,12 @@ export default function PressKitClient() {
               <a
                 href={PROFILE.assets.resumePdf}
                 download="Hojin-Ryoo-Resume.pdf"
+                onClick={() =>
+                  showToast({
+                    title: "Downloading Resume PDF",
+                    description: "Hojin-Ryoo-Resume.pdf",
+                  })
+                }
               >
                 Resume PDF
               </a>
@@ -240,6 +299,12 @@ export default function PressKitClient() {
               <a
                 href={PROFILE.assets.pressKitZip}
                 download="hojin-ryoo-press-kit.zip"
+                onClick={() =>
+                  showToast({
+                    title: "Downloading Press Kit",
+                    description: "hojin-ryoo-press-kit.zip",
+                  })
+                }
               >
                 Press Kit .zip
               </a>
@@ -325,19 +390,17 @@ export default function PressKitClient() {
         >
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#E2D8C7]/14 pb-4">
             <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs text-[#A19E99]">
-              <span className="uppercase tracking-wider text-[#E2D8C7]">
-                {bioVariant === "oneLine"
-                  ? "One-Sentence Intro"
-                  : bioVariant === "short"
-                  ? "Short Bio (Panels & Recruiter Briefs)"
-                  : "Extended Bio (Features & Interviews)"}
-              </span>
+              <TextStateSwap
+                text={bioTitle}
+                className="uppercase tracking-wider text-[#E2D8C7]"
+              />
               <span>·</span>
-              <span>
-                {perspective === "third" ? "Third-Person" : "First-Person"}
-              </span>
+              <TextStateSwap text={bioPerspectiveLabel} />
               <span>·</span>
-              <span>{wordCount} words</span>
+              <span className="inline-flex items-baseline gap-1">
+                <PopNumber value={wordCount} triggerOnView={false} className="text-[#E2D8C7]" />
+                <span>words</span>
+              </span>
             </div>
 
             <GlassActionButton
@@ -357,11 +420,14 @@ export default function PressKitClient() {
             </GlassActionButton>
           </div>
 
-          <div className="space-y-4 text-base leading-relaxed text-[#E9E4DB] sm:text-[1.0625rem]">
-            {activeBio.split("\n\n").map((paragraph, idx) => (
-              <p key={idx}>{paragraph}</p>
-            ))}
-          </div>
+          {/* Stream 03: card-resize smooth height transition */}
+          <AnimatedHeight>
+            <div className="space-y-4 text-base leading-relaxed text-[#E9E4DB] sm:text-[1.0625rem]">
+              {activeBio.split("\n\n").map((paragraph, idx) => (
+                <p key={`${perspective}-${bioVariant}-${idx}`}>{paragraph}</p>
+              ))}
+            </div>
+          </AnimatedHeight>
         </GlassCard>
       </section>
 
@@ -383,52 +449,67 @@ export default function PressKitClient() {
           </div>
           <Link
             href="/projects"
-            className="text-sm font-medium text-[#E2D8C7] transition-colors hover:text-white"
+            className="t-learn text-sm font-medium text-[#E2D8C7] transition-colors hover:text-white"
           >
-            Public projects →
+            <span>Public projects</span>
+            <LearnMoreChevron />
           </Link>
+        </div>
+
+        {/* Stream 06: AI-Native Architecture Reasoning Stream */}
+        <div className="moon-surface flex flex-col gap-3 rounded-3xl px-5 py-4 sm:flex-row sm:items-center sm:gap-5">
+          <div className="flex shrink-0 items-center gap-2.5">
+            <MatrixLoader variant="scan" rounded={false} />
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#E2D8C7]">
+              System Signals
+            </span>
+          </div>
+          <ReasoningStream
+            lines={DOSSIER_REASONING_LINES}
+            heightClassName="h-14 flex-1"
+            holdMs={1500}
+          />
         </div>
 
         <div className="grid gap-5 md:grid-cols-2">
           {PROFILE.enterpriseHighlights.map((item) => (
-            <article
-              key={item.id}
-              className="moon-surface moon-surface-hover flex flex-col justify-between rounded-3xl p-6 sm:p-7"
-            >
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-widest text-[#E2D8C7]/85">
-                  {item.category}
-                </p>
-                <h3 className="mt-2 font-[family-name:var(--font-outfit)] text-xl font-semibold text-[#F4F0E8]">
-                  {item.title}
-                </h3>
-                <p className="mt-1 font-mono text-xs text-[#A19E99]">
-                  {item.context}
-                </p>
-                <p className="mt-3.5 text-sm leading-relaxed text-[#D2CEC6]">
-                  {item.summary}
-                </p>
-              </div>
-
-              <div className="mt-5 space-y-4 border-t border-[#E2D8C7]/12 pt-4">
-                <p className="text-xs leading-relaxed text-[#E2D8C7]">
-                  <span className="font-mono uppercase tracking-wider text-[#A19E99]">
-                    Outcome:{" "}
-                  </span>
-                  {item.outcome}
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {item.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-full border border-[#E2D8C7]/15 bg-[#3A404E]/45 px-2.5 py-0.5 font-mono text-[11px] text-[#E9E4DB]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+            <TiltSurface key={item.id} maxTilt={5} className="h-full">
+              <article className="moon-surface moon-surface-hover flex h-full flex-col justify-between rounded-3xl p-6 sm:p-7">
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-widest text-[#E2D8C7]/85">
+                    {item.category}
+                  </p>
+                  <h3 className="mt-2 font-[family-name:var(--font-outfit)] text-xl font-semibold text-[#F4F0E8]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 font-mono text-xs text-[#A19E99]">
+                    {item.context}
+                  </p>
+                  <p className="mt-3.5 text-sm leading-relaxed text-[#D2CEC6]">
+                    {item.summary}
+                  </p>
                 </div>
-              </div>
-            </article>
+
+                <div className="mt-5 space-y-4 border-t border-[#E2D8C7]/12 pt-4">
+                  <p className="text-xs leading-relaxed text-[#E2D8C7]">
+                    <span className="font-mono uppercase tracking-wider text-[#A19E99]">
+                      Outcome:{" "}
+                    </span>
+                    {item.outcome}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {item.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-full border border-[#E2D8C7]/15 bg-[#3A404E]/45 px-2.5 py-0.5 font-mono text-[11px] text-[#E9E4DB]"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            </TiltSurface>
           ))}
         </div>
       </section>
@@ -491,33 +572,40 @@ export default function PressKitClient() {
         {/* Event Facilitation Visual Proof */}
         <div className="grid gap-6 md:grid-cols-2">
           {PROFILE.eventHighlights.map((event) => (
-            <Link
-              key={event.postSlug}
-              href={`/blog/${event.postSlug}`}
-              className="moon-surface moon-surface-hover group overflow-hidden rounded-3xl"
-            >
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#1B202C]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={event.image}
-                  alt={event.title}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#222836]/85 via-transparent to-transparent" />
-                <span className="absolute top-4 left-4 rounded-full border border-[#E2D8C7]/25 bg-[#222836]/75 px-3 py-1 font-mono text-[11px] text-[#E2D8C7] backdrop-blur-md">
-                  {event.date}
-                </span>
-              </div>
-              <div className="p-6">
-                <p className="font-mono text-xs text-[#A19E99]">{event.role}</p>
-                <h3 className="mt-1 font-[family-name:var(--font-outfit)] text-xl font-semibold text-[#F4F0E8] group-hover:text-[#E2D8C7]">
-                  {event.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#C2BEB6]">
-                  {event.summary}
-                </p>
-              </div>
-            </Link>
+            <TiltSurface key={event.postSlug} maxTilt={5.5} className="h-full">
+              <Link
+                href={`/blog/${event.postSlug}`}
+                className="moon-surface moon-surface-hover group flex h-full flex-col overflow-hidden rounded-3xl"
+              >
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#1B202C]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={event.image}
+                    alt={event.title}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#222836]/85 via-transparent to-transparent" />
+                  <span className="absolute top-4 left-4 rounded-full border border-[#E2D8C7]/25 bg-[#222836]/75 px-3 py-1 font-mono text-[11px] text-[#E2D8C7] backdrop-blur-md">
+                    {event.date}
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col justify-between p-6">
+                  <div>
+                    <p className="font-mono text-xs text-[#A19E99]">{event.role}</p>
+                    <h3 className="mt-1 font-[family-name:var(--font-outfit)] text-xl font-semibold text-[#F4F0E8] group-hover:text-[#E2D8C7]">
+                      {event.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#C2BEB6]">
+                      {event.summary}
+                    </p>
+                  </div>
+                  <p className="t-learn mt-4 text-xs font-medium text-[#E2D8C7]">
+                    <span>Read recap</span>
+                    <LearnMoreChevron />
+                  </p>
+                </div>
+              </Link>
+            </TiltSurface>
           ))}
         </div>
       </section>
@@ -701,7 +789,16 @@ export default function PressKitClient() {
                       : "border border-[#E2D8C7]/25 bg-[#222836]/60 text-[#E2D8C7]"
                   }
                 >
-                  <a href={asset.href} download={asset.filename}>
+                  <a
+                    href={asset.href}
+                    download={asset.filename}
+                    onClick={() =>
+                      showToast({
+                        title: `Downloading ${asset.title}`,
+                        description: asset.filename,
+                      })
+                    }
+                  >
                     {asset.type === "bundle"
                       ? "Download Full Press Kit (.zip)"
                       : "Download"}

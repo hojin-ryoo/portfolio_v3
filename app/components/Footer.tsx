@@ -1,16 +1,40 @@
+"use client";
+
 import Link from "next/link";
+import type { MouseEvent } from "react";
 import { PROFILE } from "@/lib/profile";
+import { Tooltip } from "./motion/primitives";
+import { useRouteTransition } from "./motion/page-transition";
 
 const MOON_SWATCHES = [
-  { stop: "0%", hex: "#3A404E" },
-  { stop: "25%", hex: "#A19E99" },
-  { stop: "50%", hex: "#E2D8C7" },
-  { stop: "75%", hex: "#747883" },
-  { stop: "100%", hex: "#222836" },
+  { stop: "0%", hex: "#3A404E", name: "Deep Slate" },
+  { stop: "25%", hex: "#A19E99", name: "Warm Stone" },
+  { stop: "50%", hex: "#E2D8C7", name: "Moon Haze" },
+  { stop: "75%", hex: "#747883", name: "Cool Mist" },
+  { stop: "100%", hex: "#222836", name: "Midnight Ink" },
+];
+
+const FOOTER_LINKS = [
+  { href: "/", label: "Hub" },
+  { href: "/press", label: "Press Kit" },
+  { href: "/projects", label: "Projects" },
+  { href: "/blog", label: "Writing" },
+  { href: "/about", label: "Dossier" },
+  { href: "/contact", label: "Contact" },
+  { href: "/transitions", label: "Motion Lab", accent: true },
 ];
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const { navigate } = useRouteTransition();
+
+  const handleNav = (href: string) => (e: MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    navigate(href);
+  };
 
   return (
     <footer className="relative z-10 mt-24 border-t border-[#E2D8C7]/12 bg-[#1B202C]/70 backdrop-blur-xl">
@@ -31,42 +55,20 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-            <Link
-              href="/"
-              className="text-[#C2BEB6] transition-colors hover:text-[#E2D8C7]"
-            >
-              Hub
-            </Link>
-            <Link
-              href="/press"
-              className="text-[#C2BEB6] transition-colors hover:text-[#E2D8C7]"
-            >
-              Press Kit
-            </Link>
-            <Link
-              href="/projects"
-              className="text-[#C2BEB6] transition-colors hover:text-[#E2D8C7]"
-            >
-              Projects
-            </Link>
-            <Link
-              href="/blog"
-              className="text-[#C2BEB6] transition-colors hover:text-[#E2D8C7]"
-            >
-              Writing
-            </Link>
-            <Link
-              href="/about"
-              className="text-[#C2BEB6] transition-colors hover:text-[#E2D8C7]"
-            >
-              Dossier
-            </Link>
-            <Link
-              href="/contact"
-              className="text-[#C2BEB6] transition-colors hover:text-[#E2D8C7]"
-            >
-              Contact
-            </Link>
+            {FOOTER_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={handleNav(item.href)}
+                className={
+                  item.accent
+                    ? "text-[#E2D8C7] transition-colors hover:text-white"
+                    : "text-[#C2BEB6] transition-colors hover:text-[#E2D8C7]"
+                }
+              >
+                {item.label}
+              </Link>
+            ))}
           </div>
         </div>
 
@@ -78,15 +80,22 @@ export default function Footer() {
             <span>Moon Haze</span>
             <span className="text-[#E2D8C7]/60">·</span>
             <span>5% Film Grain</span>
+            <span className="text-[#E2D8C7]/60">·</span>
+            <span>transitions.dev</span>
           </div>
           <div className="flex items-center gap-1.5" aria-label="Moon Haze color stops">
             {MOON_SWATCHES.map((swatch) => (
-              <span
+              <Tooltip
                 key={swatch.hex}
-                title={`${swatch.stop} ${swatch.hex}`}
-                className="h-3 w-7 rounded-full border border-white/15"
-                style={{ backgroundColor: swatch.hex }}
-              />
+                content={`${swatch.stop} · ${swatch.name} (${swatch.hex})`}
+                placement="top"
+              >
+                <span
+                  tabIndex={0}
+                  className="block h-3 w-7 cursor-default rounded-full border border-white/15 transition-transform hover:scale-110 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#E2D8C7]"
+                  style={{ backgroundColor: swatch.hex }}
+                />
+              </Tooltip>
             ))}
           </div>
         </div>

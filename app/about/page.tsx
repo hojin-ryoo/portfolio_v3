@@ -4,20 +4,34 @@ import Link from "next/link";
 import { GlassButton } from "@/components/liquid-glass";
 import { SKILLS } from "../constants/skills";
 import { PROFILE } from "@/lib/profile";
+import { RevealText } from "../components/motion/primitives";
 
 export default function About() {
   return (
     <div className="mx-auto max-w-4xl space-y-14 px-4 pt-12 pb-8 sm:px-6 lg:px-8">
       <header className="space-y-4">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#A19E99]">
-          Background &amp; Story
-        </p>
-        <h1 className="font-[family-name:var(--font-outfit)] text-4xl font-bold tracking-tight sm:text-5xl">
-          <span className="moon-text-gradient">About {PROFILE.name}</span>
-        </h1>
-        <p className="font-mono text-sm text-[#E2D8C7]/90">
-          {PROFILE.titleLine}
-        </p>
+        <RevealText
+          immediate
+          staggerMs={60}
+          className="space-y-3"
+          lines={[
+            <p
+              key="eyebrow"
+              className="font-mono text-xs uppercase tracking-[0.2em] text-[#A19E99]"
+            >
+              Background &amp; Story
+            </p>,
+            <h1
+              key="h1"
+              className="font-[family-name:var(--font-outfit)] text-4xl font-bold tracking-tight sm:text-5xl"
+            >
+              <span className="moon-text-gradient">About {PROFILE.name}</span>
+            </h1>,
+            <p key="sub" className="font-mono text-sm text-[#E2D8C7]/90">
+              {PROFILE.titleLine}
+            </p>,
+          ]}
+        />
         <div className="pt-2">
           <GlassButton
             asChild
