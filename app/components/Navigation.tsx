@@ -10,7 +10,7 @@ import {
   GlassButtonGroupSeparator,
 } from "@/components/liquid-glass";
 import { PROFILE } from "@/lib/profile";
-import { MatrixLoader, Tooltip } from "./motion/primitives";
+import { Tooltip } from "./motion/primitives";
 import { useRouteTransition } from "./motion/page-transition";
 
 type NavRoute = "/" | "/press" | "/projects" | "/blog" | "/contact";
@@ -110,23 +110,8 @@ export default function Navigation() {
           />
         </nav>
 
-        {/* Right External Channels — Workshop Pill + Liquid Glass Unified Button Group */}
+        {/* Right External Channels — Liquid Glass Unified Button Group */}
         <div className="hidden items-center gap-2.5 md:flex">
-          <Tooltip content="Interactive transitions.dev motion lab" placement="bottom">
-            <Link
-              href="/transitions"
-              onClick={handleLinkClick("/transitions")}
-              className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider backdrop-blur-xl transition-colors ${
-                isWorkshopActive
-                  ? "border-[#E2D8C7]/45 bg-[#E2D8C7]/16 text-[#F4F0E8]"
-                  : "border-[#E2D8C7]/16 bg-[#222836]/65 text-[#C2BEB6] hover:border-[#E2D8C7]/35 hover:text-[#F4F0E8]"
-              }`}
-            >
-              <MatrixLoader variant="orbit" rounded />
-              <span>Motion</span>
-            </Link>
-          </Tooltip>
-
           <GlassButtonGroup
             aria-label="Social channels"
             material="clear"
@@ -241,23 +226,6 @@ export default function Navigation() {
                 </Link>
               );
             })}
-            <Link
-              href="/transitions"
-              onClick={handleLinkClick("/transitions", true)}
-              className={`flex items-center justify-between rounded-2xl px-4 py-2.5 text-sm font-medium transition-colors ${
-                isWorkshopActive
-                  ? "bg-[#E2D8C7]/15 text-[#F4F0E8] border border-[#E2D8C7]/25"
-                  : "text-[#E2D8C7] hover:bg-white/5 hover:text-white"
-              }`}
-            >
-              <span className="inline-flex items-center gap-2">
-                <MatrixLoader variant="orbit" rounded />
-                <span>Transitions Workshop</span>
-              </span>
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[#A19E99]">
-                6 Streams
-              </span>
-            </Link>
           </div>
           <div className="mt-4 flex items-center gap-3 border-t border-[#E2D8C7]/12 pt-4">
             <a

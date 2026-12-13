@@ -21,7 +21,6 @@ const FOOTER_LINKS = [
   { href: "/blog", label: "Writing" },
   { href: "/about", label: "Dossier" },
   { href: "/contact", label: "Contact" },
-  { href: "/transitions", label: "Motion Lab", accent: true },
 ];
 
 export default function Footer() {
@@ -60,11 +59,7 @@ export default function Footer() {
                 key={item.href}
                 href={item.href}
                 onClick={handleNav(item.href)}
-                className={
-                  item.accent
-                    ? "text-[#E2D8C7] transition-colors hover:text-white"
-                    : "text-[#C2BEB6] transition-colors hover:text-[#E2D8C7]"
-                }
+                className="text-[#C2BEB6] transition-colors hover:text-[#E2D8C7]"
               >
                 {item.label}
               </Link>
