@@ -12,6 +12,23 @@ import type { Project } from "@/lib/projects";
 import type { BlogPost } from "@/lib/mdx";
 import ProjectCard from "./ProjectCard";
 import BlogCard from "./BlogCard";
+import {
+  LearnMoreChevron,
+  MatrixLoader,
+  PopNumber,
+  RevealText,
+  ShimmerText,
+  ThinkingStates,
+  TiltSurface,
+} from "./motion/primitives";
+import { useToast } from "./motion/toast-provider";
+import { TransitionLink } from "./motion/page-transition";
+
+const SNAPSHOT_SIGNALS = [
+  "Architecting multi-agent systems",
+  "Shipping voice agents with memory",
+  "Leading 3 AI-native delivery squads",
+];
 
 interface HomeHubProps {
   featuredProjects: Project[];
@@ -71,10 +88,20 @@ function DownloadIcon() {
 }
 
 export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps) {
+  const { showToast } = useToast();
+
   const copyShortBio = async () => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       await navigator.clipboard.writeText(PROFILE.bios.short);
     }
+    showToast({
+      title: "Short bio copied",
+      description: "Ready for recruiter intros & panel briefs",
+    });
+  };
+
+  const notifyDownload = (title: string, description: string) => {
+    showToast({ title, description });
   };
 
   return (
@@ -83,8 +110,8 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
       <section className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="space-y-6 lg:col-span-7">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#A19E99]">
-              01 / Personal Hub &amp; Press Kit
+            <span className="font-mono text-xs uppercase tracking-[0.2em]">
+              <ShimmerText text="01 / Personal Hub & Press Kit" />
             </span>
             <GlassBadge
               speed={0.32}
@@ -96,18 +123,31 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
             </GlassBadge>
           </div>
 
-          <div className="space-y-3">
-            <h1 className="font-[family-name:var(--font-outfit)] text-5xl font-bold tracking-tight sm:text-6xl lg:text-[4.25rem] lg:leading-[1.04]">
-              <span className="moon-text-gradient">{PROFILE.name}</span>
-            </h1>
-            <p className="font-mono text-sm tracking-wide text-[#E2D8C7]/90 sm:text-base">
-              {PROFILE.titleLine} · {PROFILE.location} · 6+ Yrs AI &amp; Cloud
-            </p>
-          </div>
-
-          <p className="max-w-2xl text-base leading-relaxed text-[#D2CEC6] sm:text-lg">
-            {PROFILE.tagline}
-          </p>
+          <RevealText
+            immediate
+            staggerMs={65}
+            className="space-y-3"
+            lines={[
+              <h1
+                key="h1"
+                className="font-[family-name:var(--font-outfit)] text-5xl font-bold tracking-tight sm:text-6xl lg:text-[4.25rem] lg:leading-[1.04]"
+              >
+                <span className="moon-text-gradient">{PROFILE.name}</span>
+              </h1>,
+              <p
+                key="sub"
+                className="font-mono text-sm tracking-wide text-[#E2D8C7]/90 sm:text-base"
+              >
+                {PROFILE.titleLine} · {PROFILE.location} · 6+ Yrs AI &amp; Cloud
+              </p>,
+              <p
+                key="tag"
+                className="max-w-2xl pt-2 text-base leading-relaxed text-[#D2CEC6] sm:text-lg"
+              >
+                {PROFILE.tagline}
+              </p>,
+            ]}
+          />
 
           {/* Liquid Glass Primary Actions */}
           <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -118,7 +158,7 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
               icon={<ArrowUpRightIcon />}
               className="bg-[#E2D8C7] text-[#222836] shadow-[0_12px_32px_rgba(226,216,199,0.2)]"
             >
-              <Link href="/press">Open Press Kit</Link>
+              <TransitionLink href="/press">Open Press Kit</TransitionLink>
             </GlassButton>
 
             <GlassButton
@@ -132,6 +172,9 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
               <a
                 href={PROFILE.assets.resumePdf}
                 download="Hojin-Ryoo-Resume.pdf"
+                onClick={() =>
+                  notifyDownload("Downloading Resume PDF", "Hojin-Ryoo-Resume.pdf")
+                }
               >
                 Resume PDF
               </a>
@@ -216,16 +259,29 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
               </div>
             </dl>
 
-            <div className="mt-5 flex items-center justify-between border-t border-[#E2D8C7]/15 pt-3.5 text-xs">
-              <Link
+            <div className="mt-4 flex items-center gap-2.5 rounded-2xl border border-[#E2D8C7]/12 bg-[#1C212D]/60 px-3.5 py-2">
+              <MatrixLoader variant="orbit" rounded />
+              <ThinkingStates
+                states={SNAPSHOT_SIGNALS}
+                holdMs={2600}
+                className="font-mono text-[11px]"
+              />
+            </div>
+
+            <div className="mt-4 flex items-center justify-between border-t border-[#E2D8C7]/15 pt-3.5 text-xs">
+              <TransitionLink
                 href="/press#enterprise"
-                className="font-medium text-[#E2D8C7] transition-colors hover:text-white"
+                className="t-learn font-medium text-[#E2D8C7] transition-colors hover:text-white"
               >
-                Enterprise AI Highlights →
-              </Link>
+                <span>Enterprise AI Highlights</span>
+                <LearnMoreChevron />
+              </TransitionLink>
               <a
                 href={PROFILE.assets.pressKitZip}
                 download="hojin-ryoo-press-kit.zip"
+                onClick={() =>
+                  notifyDownload("Downloading Press Kit", "hojin-ryoo-press-kit.zip")
+                }
                 className="font-mono text-[#A19E99] transition-colors hover:text-[#E2D8C7]"
               >
                 Press Kit .zip ↓
@@ -242,37 +298,39 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A19E99]">
               Affiliations &amp; Pedigree
             </p>
-            <Link
+            <TransitionLink
               href="/press#timeline"
-              className="font-mono text-[11px] text-[#E2D8C7]/80 transition-colors hover:text-white"
+              className="t-learn font-mono text-[11px] text-[#E2D8C7]/80 transition-colors hover:text-white"
             >
-              Career Dossier →
-            </Link>
+              <span>Career Dossier</span>
+              <LearnMoreChevron />
+            </TransitionLink>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {PROFILE.affiliations.map((org) => (
-              <Link
-                key={org.name}
-                href="/press#timeline"
-                className="group flex flex-col justify-between gap-3 rounded-2xl border border-[#E2D8C7]/10 bg-[#222836]/45 px-4 py-4 transition-all hover:border-[#E2D8C7]/30 hover:bg-[#3A404E]/45"
-              >
-                <div className="flex h-10 items-center">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={org.logo}
-                    alt={`${org.name} logo`}
-                    className={`${org.logoClassName} object-contain opacity-85 grayscale transition-all duration-300 group-hover:opacity-100 group-hover:grayscale-0`}
-                  />
-                </div>
-                <div>
-                  <p className="font-[family-name:var(--font-outfit)] text-sm font-semibold text-[#F4F0E8]">
-                    {org.name}
-                  </p>
-                  <p className="mt-0.5 font-mono text-[11px] text-[#A19E99]">
-                    {org.role}
-                  </p>
-                </div>
-              </Link>
+              <TiltSurface key={org.name} maxTilt={5.5} className="h-full">
+                <Link
+                  href="/press#timeline"
+                  className="group flex h-full flex-col justify-between gap-3 rounded-2xl border border-[#E2D8C7]/10 bg-[#222836]/45 px-4 py-4 transition-all hover:border-[#E2D8C7]/30 hover:bg-[#3A404E]/45"
+                >
+                  <div className="flex h-10 items-center">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={org.logo}
+                      alt={`${org.name} logo`}
+                      className={`${org.logoClassName} object-contain opacity-85 grayscale transition-all duration-300 group-hover:opacity-100 group-hover:grayscale-0`}
+                    />
+                  </div>
+                  <div>
+                    <p className="font-[family-name:var(--font-outfit)] text-sm font-semibold text-[#F4F0E8]">
+                      {org.name}
+                    </p>
+                    <p className="mt-0.5 font-mono text-[11px] text-[#A19E99]">
+                      {org.role}
+                    </p>
+                  </div>
+                </Link>
+              </TiltSurface>
             ))}
           </div>
         </div>
@@ -281,23 +339,30 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
       {/* 02 / IMPACT METRICS — 4 Liquid Glass KPI Cards */}
       <section aria-labelledby="impact-heading" className="space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#A19E99]">
-              02 / Quantified Track Record
-            </p>
-            <h2
-              id="impact-heading"
-              className="mt-1.5 font-[family-name:var(--font-outfit)] text-2xl font-semibold tracking-tight text-[#F4F0E8] sm:text-3xl"
-            >
-              Selected Impact Highlights
-            </h2>
-          </div>
-          <Link
+          <RevealText
+            lines={[
+              <p
+                key="eyebrow"
+                className="font-mono text-xs uppercase tracking-[0.2em] text-[#A19E99]"
+              >
+                02 / Quantified Track Record
+              </p>,
+              <h2
+                key="heading"
+                id="impact-heading"
+                className="mt-1.5 font-[family-name:var(--font-outfit)] text-2xl font-semibold tracking-tight text-[#F4F0E8] sm:text-3xl"
+              >
+                Selected Impact Highlights
+              </h2>,
+            ]}
+          />
+          <TransitionLink
             href="/press#timeline"
-            className="text-sm font-medium text-[#E2D8C7] transition-colors hover:text-white"
+            className="t-learn text-sm font-medium text-[#E2D8C7] transition-colors hover:text-white"
           >
-            View full experience →
-          </Link>
+            <span>View full experience</span>
+            <LearnMoreChevron />
+          </TransitionLink>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -310,7 +375,7 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
               className="rounded-3xl p-5"
             >
               <p className="font-[family-name:var(--font-outfit)] text-3xl font-bold tracking-tight text-[#E2D8C7] sm:text-4xl">
-                {stat.metric}
+                <PopNumber value={stat.metric} />
               </p>
               <p className="mt-2 text-sm font-semibold text-[#F4F0E8]">
                 {stat.label}
@@ -326,57 +391,68 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
       {/* 03 / SPEAKING & FACILITATION SHOWCASE */}
       <section aria-labelledby="speaking-heading" className="space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#A19E99]">
-              03 / Workshops &amp; Speaking
-            </p>
-            <h2
-              id="speaking-heading"
-              className="mt-1.5 font-[family-name:var(--font-outfit)] text-2xl font-semibold tracking-tight text-[#F4F0E8] sm:text-3xl"
-            >
-              In the Room &amp; On Stage
-            </h2>
-          </div>
-          <Link
+          <RevealText
+            lines={[
+              <p
+                key="eyebrow"
+                className="font-mono text-xs uppercase tracking-[0.2em] text-[#A19E99]"
+              >
+                03 / Workshops &amp; Speaking
+              </p>,
+              <h2
+                key="heading"
+                id="speaking-heading"
+                className="mt-1.5 font-[family-name:var(--font-outfit)] text-2xl font-semibold tracking-tight text-[#F4F0E8] sm:text-3xl"
+              >
+                In the Room &amp; On Stage
+              </h2>,
+            ]}
+          />
+          <TransitionLink
             href="/press#speaking"
-            className="text-sm font-medium text-[#E2D8C7] transition-colors hover:text-white"
+            className="t-learn text-sm font-medium text-[#E2D8C7] transition-colors hover:text-white"
           >
-            Speaking topics &amp; press assets →
-          </Link>
+            <span>Speaking topics &amp; press assets</span>
+            <LearnMoreChevron />
+          </TransitionLink>
         </div>
 
         <div className="grid gap-6 md:grid-cols-2">
           {PROFILE.eventHighlights.map((event) => (
-            <Link
-              key={event.postSlug}
-              href={`/blog/${event.postSlug}`}
-              className="moon-surface moon-surface-hover group overflow-hidden rounded-3xl"
-            >
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#1B202C]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={event.image}
-                  alt={event.title}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#222836]/85 via-[#222836]/15 to-transparent" />
-                <span className="absolute top-4 left-4 rounded-full border border-[#E2D8C7]/25 bg-[#222836]/75 px-3 py-1 font-mono text-[11px] text-[#E2D8C7] backdrop-blur-md">
-                  {event.date}
-                </span>
-              </div>
-              <div className="p-6">
-                <p className="font-mono text-xs text-[#A19E99]">{event.role}</p>
-                <h3 className="mt-1.5 font-[family-name:var(--font-outfit)] text-xl font-semibold text-[#F4F0E8] transition-colors group-hover:text-[#E2D8C7]">
-                  {event.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#C2BEB6]">
-                  {event.summary}
-                </p>
-                <p className="mt-4 text-xs font-medium text-[#E2D8C7]">
-                  Read recap →
-                </p>
-              </div>
-            </Link>
+            <TiltSurface key={event.postSlug} maxTilt={5.5} className="h-full">
+              <Link
+                href={`/blog/${event.postSlug}`}
+                className="moon-surface moon-surface-hover group flex h-full flex-col overflow-hidden rounded-3xl"
+              >
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#1B202C]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={event.image}
+                    alt={event.title}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#222836]/85 via-[#222836]/15 to-transparent" />
+                  <span className="absolute top-4 left-4 rounded-full border border-[#E2D8C7]/25 bg-[#222836]/75 px-3 py-1 font-mono text-[11px] text-[#E2D8C7] backdrop-blur-md">
+                    {event.date}
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col justify-between p-6">
+                  <div>
+                    <p className="font-mono text-xs text-[#A19E99]">{event.role}</p>
+                    <h3 className="mt-1.5 font-[family-name:var(--font-outfit)] text-xl font-semibold text-[#F4F0E8] transition-colors group-hover:text-[#E2D8C7]">
+                      {event.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#C2BEB6]">
+                      {event.summary}
+                    </p>
+                  </div>
+                  <p className="t-learn mt-4 text-xs font-medium text-[#E2D8C7]">
+                    <span>Read recap</span>
+                    <LearnMoreChevron />
+                  </p>
+                </div>
+              </Link>
+            </TiltSurface>
           ))}
         </div>
       </section>
@@ -385,23 +461,30 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
       {featuredProjects.length > 0 && (
         <section aria-labelledby="projects-heading" className="space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#A19E99]">
-                04 / Proof of Work
-              </p>
-              <h2
-                id="projects-heading"
-                className="mt-1.5 font-[family-name:var(--font-outfit)] text-2xl font-semibold tracking-tight text-[#F4F0E8] sm:text-3xl"
-              >
-                Selected Projects
-              </h2>
-            </div>
-            <Link
+            <RevealText
+              lines={[
+                <p
+                  key="eyebrow"
+                  className="font-mono text-xs uppercase tracking-[0.2em] text-[#A19E99]"
+                >
+                  04 / Proof of Work
+                </p>,
+                <h2
+                  key="heading"
+                  id="projects-heading"
+                  className="mt-1.5 font-[family-name:var(--font-outfit)] text-2xl font-semibold tracking-tight text-[#F4F0E8] sm:text-3xl"
+                >
+                  Selected Projects
+                </h2>,
+              ]}
+            />
+            <TransitionLink
               href="/projects"
-              className="text-sm font-medium text-[#E2D8C7] transition-colors hover:text-white"
+              className="t-learn text-sm font-medium text-[#E2D8C7] transition-colors hover:text-white"
             >
-              All projects →
-            </Link>
+              <span>All projects</span>
+              <LearnMoreChevron />
+            </TransitionLink>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -416,23 +499,30 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
       {recentPosts.length > 0 && (
         <section aria-labelledby="writing-heading" className="space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#A19E99]">
-                05 / Writing &amp; Field Notes
-              </p>
-              <h2
-                id="writing-heading"
-                className="mt-1.5 font-[family-name:var(--font-outfit)] text-2xl font-semibold tracking-tight text-[#F4F0E8] sm:text-3xl"
-              >
-                Latest Updates
-              </h2>
-            </div>
-            <Link
+            <RevealText
+              lines={[
+                <p
+                  key="eyebrow"
+                  className="font-mono text-xs uppercase tracking-[0.2em] text-[#A19E99]"
+                >
+                  05 / Writing &amp; Field Notes
+                </p>,
+                <h2
+                  key="heading"
+                  id="writing-heading"
+                  className="mt-1.5 font-[family-name:var(--font-outfit)] text-2xl font-semibold tracking-tight text-[#F4F0E8] sm:text-3xl"
+                >
+                  Latest Updates
+                </h2>,
+              ]}
+            />
+            <TransitionLink
               href="/blog"
-              className="text-sm font-medium text-[#E2D8C7] transition-colors hover:text-white"
+              className="t-learn text-sm font-medium text-[#E2D8C7] transition-colors hover:text-white"
             >
-              All writing →
-            </Link>
+              <span>All writing</span>
+              <LearnMoreChevron />
+            </TransitionLink>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -473,7 +563,7 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
                 icon={<ArrowUpRightIcon />}
                 className="bg-[#E2D8C7] text-[#222836]"
               >
-                <Link href="/press">Open Press Kit</Link>
+                <TransitionLink href="/press">Open Press Kit</TransitionLink>
               </GlassButton>
               <GlassButton
                 asChild
@@ -486,6 +576,9 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
                 <a
                   href={PROFILE.assets.pressKitZip}
                   download="hojin-ryoo-press-kit.zip"
+                  onClick={() =>
+                    notifyDownload("Downloading Press Kit", "hojin-ryoo-press-kit.zip")
+                  }
                 >
                   Download .zip
                 </a>

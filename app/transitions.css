@@ -1,0 +1,1189 @@
+/* ============================================================================
+ * transitions.dev Motion System — Calibrated for Moon Haze (03/20) Dark Theme
+ * Recipes installed from https://transitions.dev via `npx transitions-dev`:
+ *   Stream 01: texts-reveal, number-pop-in, shimmer-text
+ *   Stream 02: page-side-by-side, panel-reveal, plus-menu-morph, tooltip
+ *   Stream 03: card-tilt, card-resize, learn-more-hover
+ *   Stream 04: text-states-swap, icon-swap, success-check, toast, notification-badge
+ *   Stream 05: error-state-shake, input-clear-dissolve
+ *   Stream 06: matrix-loader, thinking-states, reasoning-stream
+ * ============================================================================ */
+
+:root {
+  /* Stream 01 — Editorial Entry & Metric Pop-In */
+  --stagger-dur: 500ms;
+  --stagger-distance: 12px;
+  --stagger-stagger: 45ms;
+  --stagger-blur: 3px;
+  --stagger-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --digit-dur: 500ms;
+  --digit-distance: 10px;
+  --digit-blur: 2px;
+  --digit-stagger: 70ms;
+  --digit-ease: cubic-bezier(0.34, 1.45, 0.64, 1);
+
+  --shimmer-dur: 2200ms;
+  --shimmer-base: #a19e99;
+  --shimmer-highlight: #f7f3ec;
+
+  /* Stream 02 — Spatial Navigation, Tooltips & Mobile Morph */
+  --page-slide-dur: 480ms;
+  --page-exit-dur: 230ms;
+  --page-slide-distance: 84px;
+  --page-blur: 8px;
+  --page-slide-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --page-exit-ease: cubic-bezier(0.4, 0, 1, 1);
+
+  --panel-open-dur: 380ms;
+  --panel-close-dur: 280ms;
+  --panel-distance: 10px;
+  --panel-blur: 2px;
+  --panel-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --morph-open-dur: 400ms;
+  --morph-close-dur: 320ms;
+  --morph-open-ease: cubic-bezier(0.34, 1.25, 0.64, 1);
+  --morph-close-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --tt-in-dur: 150ms;
+  --tt-out-dur: 50ms;
+  --tt-delay: 80ms;
+  --tt-distance: 6px;
+  --tt-scale: 0.96;
+  --tt-in-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tt-out-ease: ease-in;
+  --tt-bg: #181d28;
+  --tt-fg: #f4f0e8;
+
+  /* Stream 03 — Tactile Cards & Adaptive Surfaces */
+  --tilt-perspective: 960px;
+  --tilt-radius: 24px;
+  --tilt-hover-dur: 90ms;
+  --tilt-hover-ease: ease-out;
+  --tilt-reset-dur: 500ms;
+  --tilt-reset-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tilt-glare-size: 65%;
+  --tilt-glare-opacity: 0.22;
+
+  --resize-dur: 300ms;
+  --resize-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --learn-dur: 350ms;
+  --learn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --learn-shift: 3px;
+  --learn-spread: 9deg;
+
+  /* Stream 04 — Live State Swaps, Toasts & Confirmation Feedback */
+  --text-swap-dur: 150ms;
+  --text-swap-distance: 8px;
+  --text-swap-blur: 2px;
+  --text-swap-ease: ease-in-out;
+
+  --icon-swap-dur: 250ms;
+  --icon-swap-blur: 2px;
+  --icon-swap-start-scale: 0.25;
+  --icon-swap-ease: ease-in-out;
+
+  --check-dur: 500ms;
+  --check-blur: 2px;
+  --check-rotate: -18deg;
+  --check-bob: 3px;
+  --check-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --toast-open: 350ms;
+  --toast-close: 250ms;
+  --toast-distance: 16px;
+  --toast-blur: 2px;
+  --toast-scale: 0.97;
+  --toast-open-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --toast-close-ease: cubic-bezier(0.4, 0, 1, 1);
+
+  --badge-slide-dur: 260ms;
+  --badge-pop-dur: 500ms;
+  --badge-pop-close-dur: 180ms;
+  --badge-fade-dur: 400ms;
+  --badge-fade-close-dur: 180ms;
+  --badge-blur: 2px;
+  --badge-offset-x: -8.2px;
+  --badge-offset-y: 12.4px;
+  --badge-slide-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --badge-pop-ease: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --badge-close-ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Stream 05 — Form Ergonomics & Validation Physics */
+  --shake-distance: 6px;
+  --shake-overshoot: 4px;
+  --shake-dur-a: 80ms;
+  --shake-dur-b: 60ms;
+  --shake-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --revert-hold: 3000ms;
+  --revert-dur: 280ms;
+
+  --clear-dur: 900ms;
+  --clear-out-dur: 380ms;
+  --clear-in-dur: 380ms;
+  --clear-out-fly: 12px;
+  --clear-in-fly: 12px;
+  --clear-out-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --clear-in-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --clear-blur: 2px;
+  --glow-delay: 40ms;
+  --glow-peak-at: 0.16;
+  --glow-opacity: 0.82;
+  --glow-spread: 1.5;
+
+  /* Stream 06 — AI-Native Builder Signatures */
+  --matrix-cycle: 1200ms;
+  --matrix-base: rgba(161, 158, 153, 0.28);
+  --matrix-active: #e2d8c7;
+  --matrix-ease: ease-in-out;
+
+  --think-hold: 2400ms;
+  --think-swap: 160ms;
+  --think-gap: 50ms;
+  --think-distance: 8px;
+  --think-blur: 2px;
+  --think-shimmer: 2200ms;
+  --think-base: #a19e99;
+  --think-highlight: #f7f3ec;
+  --think-ease: ease-in-out;
+
+  --reason-hold: 1100ms;
+  --reason-step: 520ms;
+  --reason-lines: 2;
+  --reason-fade: 24px;
+  --reason-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================================
+ * STREAM 01 — Editorial Entry & Metric Pop-In
+ * ============================================================================ */
+
+/* 1a. Texts reveal */
+.t-stagger-line {
+  display: block;
+  transform: translateY(var(--stagger-distance));
+  filter: blur(var(--stagger-blur));
+  opacity: 0;
+  transition:
+    transform var(--stagger-dur) var(--stagger-ease) var(--d, 0ms),
+    filter var(--stagger-dur) var(--stagger-ease) var(--d, 0ms),
+    opacity var(--stagger-dur) var(--stagger-ease) var(--d, 0ms);
+  will-change: transform, filter, opacity;
+}
+
+.t-stagger.is-visible .t-stagger-line {
+  transform: translateY(0);
+  filter: blur(0);
+  opacity: 1;
+}
+
+.t-stagger.is-reset .t-stagger-line {
+  transition: none !important;
+}
+
+/* 1b. Number pop-in */
+.t-digit-group {
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+
+.t-digit {
+  display: inline-block;
+  will-change: transform, filter, opacity;
+}
+
+.t-digit-group.is-animating .t-digit {
+  animation: t-digit-in var(--digit-dur) var(--digit-ease) both;
+}
+
+.t-digit-group.is-animating .t-digit[data-stagger="1"] {
+  animation-delay: var(--digit-stagger);
+}
+
+.t-digit-group.is-animating .t-digit[data-stagger="2"] {
+  animation-delay: calc(var(--digit-stagger) * 2);
+}
+
+@keyframes t-digit-in {
+  from {
+    transform: translateY(var(--digit-distance)) scale(0.92);
+    filter: blur(var(--digit-blur));
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+
+/* 1c. Shimmer text */
+.t-shimmer {
+  position: relative;
+  display: inline-block;
+  color: var(--shimmer-base);
+}
+
+.t-shimmer::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 40%,
+    var(--shimmer-highlight) 50%,
+    transparent 60%,
+    transparent 100%
+  );
+  background-size: 400% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: t-shimmer-sweep var(--shimmer-dur) linear infinite;
+}
+
+@keyframes t-shimmer-sweep {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+/* ============================================================================
+ * STREAM 02 — Spatial Navigation, Tooltips & Mobile Morph
+ * ============================================================================ */
+
+/* 2a. Deterministic Two-Phase Page Stage Transitions (Exit -> Swap -> Enter) */
+.t-route-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(226, 216, 199, 0.5) 30%,
+    #f7f3ec 70%,
+    rgba(226, 216, 199, 0.9) 100%
+  );
+  box-shadow: 0 0 16px rgba(226, 216, 199, 0.7);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease-out;
+}
+
+.t-route-bar[data-dir="backward"] {
+  transform-origin: right center;
+}
+
+.t-route-bar[data-phase="exiting"] {
+  opacity: 1;
+  transform: scaleX(0.45);
+}
+
+.t-route-bar[data-phase="waiting"] {
+  opacity: 1;
+  transform: scaleX(0.72);
+}
+
+.t-route-bar[data-phase="entering"] {
+  opacity: 0;
+  transform: scaleX(1);
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 360ms ease-out 120ms;
+}
+
+/* Editorial Veil Curtain (sits at z-40 below z-50 sticky navbar) */
+.t-route-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    110deg,
+    rgba(24, 29, 40, 0.92) 0%,
+    rgba(58, 64, 78, 0.88) 50%,
+    rgba(34, 40, 54, 0.94) 100%
+  );
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border-left: 1px solid rgba(226, 216, 199, 0.35);
+  border-right: 1px solid rgba(226, 216, 199, 0.35);
+  box-shadow: 0 0 60px rgba(226, 216, 199, 0.16);
+  transform: translateX(102%);
+  will-change: transform, opacity;
+}
+
+.t-route-veil[data-style="veil"][data-dir="backward"] {
+  transform: translateX(-102%);
+}
+
+.t-route-veil[data-style="veil"][data-phase="exiting"],
+.t-route-veil[data-style="veil"][data-phase="waiting"] {
+  opacity: 1;
+  transform: translateX(0%);
+  transition:
+    transform 230ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms ease-out;
+}
+
+.t-route-veil[data-style="veil"][data-dir="forward"][data-phase="entering"] {
+  opacity: 0.95;
+  transform: translateX(-102%);
+  transition:
+    transform 440ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease-out 240ms;
+}
+
+.t-route-veil[data-style="veil"][data-dir="backward"][data-phase="entering"] {
+  opacity: 0.95;
+  transform: translateX(102%);
+  transition:
+    transform 440ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease-out 240ms;
+}
+
+/* Main Page Stage — Resting state */
+.t-page-stage {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0px);
+  will-change: transform, opacity, filter;
+}
+
+/* --- PRESET 1: Side-by-Side Glide (default) --- */
+.t-page-stage[data-style="glide"][data-dir="forward"][data-phase="exiting"] {
+  opacity: 0;
+  transform: translate3d(calc(var(--page-slide-distance) * -1), 0, 0) scale(0.975);
+  filter: blur(var(--page-blur));
+  transition:
+    transform var(--page-exit-dur) var(--page-exit-ease),
+    opacity var(--page-exit-dur) var(--page-exit-ease),
+    filter var(--page-exit-dur) var(--page-exit-ease);
+}
+
+.t-page-stage[data-style="glide"][data-dir="backward"][data-phase="exiting"] {
+  opacity: 0;
+  transform: translate3d(var(--page-slide-distance), 0, 0) scale(0.975);
+  filter: blur(var(--page-blur));
+  transition:
+    transform var(--page-exit-dur) var(--page-exit-ease),
+    opacity var(--page-exit-dur) var(--page-exit-ease),
+    filter var(--page-exit-dur) var(--page-exit-ease);
+}
+
+/* Waiting phase snaps invisible stage to the incoming start edge (zero flash!) */
+.t-page-stage[data-style="glide"][data-dir="forward"][data-phase="waiting"] {
+  transition: none !important;
+  opacity: 0;
+  transform: translate3d(var(--page-slide-distance), 0, 0) scale(0.975);
+  filter: blur(var(--page-blur));
+}
+
+.t-page-stage[data-style="glide"][data-dir="backward"][data-phase="waiting"] {
+  transition: none !important;
+  opacity: 0;
+  transform: translate3d(calc(var(--page-slide-distance) * -1), 0, 0) scale(0.975);
+  filter: blur(var(--page-blur));
+}
+
+/* --- PRESET 2: Focal Depth --- */
+.t-page-stage[data-style="depth"][data-phase="exiting"] {
+  opacity: 0;
+  transform: translate3d(0, -24px, 0) scale(0.945);
+  filter: blur(10px);
+  transition:
+    transform var(--page-exit-dur) var(--page-exit-ease),
+    opacity var(--page-exit-dur) var(--page-exit-ease),
+    filter var(--page-exit-dur) var(--page-exit-ease);
+}
+
+.t-page-stage[data-style="depth"][data-phase="waiting"] {
+  transition: none !important;
+  opacity: 0;
+  transform: translate3d(0, 36px, 0) scale(1.035);
+  filter: blur(10px);
+}
+
+/* --- PRESET 3: Editorial Veil --- */
+.t-page-stage[data-style="veil"][data-phase="exiting"] {
+  opacity: 0.25;
+  transform: translate3d(0, 0, 0) scale(0.985);
+  filter: blur(6px);
+  transition:
+    transform var(--page-exit-dur) var(--page-exit-ease),
+    opacity var(--page-exit-dur) var(--page-exit-ease),
+    filter var(--page-exit-dur) var(--page-exit-ease);
+}
+
+.t-page-stage[data-style="veil"][data-dir="forward"][data-phase="waiting"] {
+  transition: none !important;
+  opacity: 0;
+  transform: translate3d(44px, 0, 0) scale(0.99);
+  filter: blur(4px);
+}
+
+.t-page-stage[data-style="veil"][data-dir="backward"][data-phase="waiting"] {
+  transition: none !important;
+  opacity: 0;
+  transform: translate3d(-44px, 0, 0) scale(0.99);
+  filter: blur(4px);
+}
+
+/* Entering phase smoothly settles all presets to crisp 0,0,0 scale 1 */
+.t-page-stage[data-phase="entering"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0px);
+  transition:
+    transform var(--page-slide-dur) var(--page-slide-ease),
+    opacity var(--page-slide-dur) var(--page-slide-ease),
+    filter var(--page-slide-dur) var(--page-slide-ease);
+}
+
+/* Workshop mini-preview keyframes */
+@keyframes t-page-enter-right {
+  from {
+    transform: translateX(48px) scale(0.985);
+    opacity: 0;
+    filter: blur(6px);
+  }
+  to {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes t-page-enter-left {
+  from {
+    transform: translateX(-48px) scale(0.985);
+    opacity: 0;
+    filter: blur(6px);
+  }
+  to {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+.t-page-slide-in-right {
+  animation: t-page-enter-right var(--page-slide-dur) var(--page-slide-ease) both;
+}
+
+.t-page-slide-in-left {
+  animation: t-page-enter-left var(--page-slide-dur) var(--page-slide-ease) both;
+}
+
+/* 2b. Panel reveal */
+.t-panel-slide {
+  transform: translateY(var(--panel-distance));
+  filter: blur(var(--panel-blur));
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--panel-close-dur) var(--panel-ease),
+    filter var(--panel-close-dur) var(--panel-ease),
+    opacity var(--panel-close-dur) var(--panel-ease);
+  will-change: transform, filter, opacity;
+}
+
+.t-panel-slide[data-open="true"] {
+  transform: translateY(0);
+  filter: blur(0);
+  opacity: 1;
+  pointer-events: auto;
+  transition:
+    transform var(--panel-open-dur) var(--panel-ease),
+    filter var(--panel-open-dur) var(--panel-ease),
+    opacity var(--panel-open-dur) var(--panel-ease);
+}
+
+/* 2c. Plus-to-close morph */
+.t-morph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(0deg);
+  transition: transform var(--morph-close-dur) var(--morph-close-ease);
+  will-change: transform;
+}
+
+.t-morph[data-open="true"] {
+  transform: rotate(45deg);
+  transition: transform var(--morph-open-dur) var(--morph-open-ease);
+}
+
+/* 2d. Tooltip */
+.t-tt-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.t-tt {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(226, 216, 199, 0.2);
+  background: var(--tt-bg);
+  color: var(--tt-fg);
+  font-size: 11px;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 60;
+  box-shadow: 0 12px 28px rgba(10, 13, 20, 0.55);
+  transform: translate(-50%, var(--tt-distance)) scale(var(--tt-scale));
+  opacity: 0;
+  transition:
+    transform var(--tt-out-dur) var(--tt-out-ease) 0ms,
+    opacity var(--tt-out-dur) var(--tt-out-ease) 0ms;
+  will-change: transform, opacity;
+}
+
+.t-tt[data-placement="bottom"] {
+  bottom: auto;
+  top: calc(100% + 10px);
+  transform: translate(-50%, calc(var(--tt-distance) * -1)) scale(var(--tt-scale));
+}
+
+.t-tt[data-placement="top-end"] {
+  left: auto;
+  right: 0;
+  transform: translate(0, var(--tt-distance)) scale(var(--tt-scale));
+}
+
+.t-tt-wrap:hover .t-tt,
+.t-tt-wrap:focus-within .t-tt,
+.t-tt-wrap[data-open="true"] .t-tt {
+  transform: translate(-50%, 0) scale(1);
+  opacity: 1;
+  transition:
+    transform var(--tt-in-dur) var(--tt-in-ease) var(--tt-delay),
+    opacity var(--tt-in-dur) var(--tt-in-ease) var(--tt-delay);
+}
+
+.t-tt-wrap:hover .t-tt[data-placement="top-end"],
+.t-tt-wrap:focus-within .t-tt[data-placement="top-end"],
+.t-tt-wrap[data-open="true"] .t-tt[data-placement="top-end"] {
+  transform: translate(0, 0) scale(1);
+}
+
+/* ============================================================================
+ * STREAM 03 — Tactile Cards & Adaptive Surfaces
+ * ============================================================================ */
+
+/* 3a. Card tilt (desktop mouse tracking; outer hit-box never tilts) */
+.t-tilt {
+  perspective: var(--tilt-perspective);
+  display: block;
+}
+
+.t-tilt-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  border-radius: var(--tilt-radius);
+  transform: rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+  transition: transform var(--tilt-reset-dur) var(--tilt-reset-ease);
+  will-change: transform;
+}
+
+.t-tilt-card.is-tilting {
+  transition: transform var(--tilt-hover-dur) var(--tilt-hover-ease);
+}
+
+.t-tilt-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    circle var(--tilt-glare-size) at var(--tilt-gx, 50%) var(--tilt-gy, 50%),
+    rgba(226, 216, 199, var(--tilt-glare-opacity)),
+    transparent 70%
+  );
+  transition: opacity var(--tilt-reset-dur) var(--tilt-reset-ease);
+}
+
+.t-tilt-card.is-tilting .t-tilt-glare {
+  opacity: 1;
+  transition: opacity var(--tilt-hover-dur) var(--tilt-hover-ease);
+}
+
+/* 3b. Card resize */
+.t-resize {
+  overflow: hidden;
+  transition: height var(--resize-dur) var(--resize-ease);
+  will-change: height;
+}
+
+/* 3c. Learn more hover */
+.t-learn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.t-learn-chevron {
+  display: inline-block;
+  flex-shrink: 0;
+  transform: translateX(0);
+  transition: transform var(--learn-dur) var(--learn-ease);
+  will-change: transform;
+}
+
+.t-learn-arm-top,
+.t-learn-arm-bot {
+  transform-box: view-box;
+  transform-origin: 10.5px 8px;
+  transform: rotate(0deg);
+  transition: transform var(--learn-dur) var(--learn-ease);
+  will-change: transform;
+}
+
+.t-learn:hover .t-learn-chevron,
+.t-learn:focus-visible .t-learn-chevron,
+.group:hover .t-learn-chevron,
+.group:focus-visible .t-learn-chevron {
+  transform: translateX(var(--learn-shift));
+}
+
+.t-learn:hover .t-learn-arm-top,
+.t-learn:focus-visible .t-learn-arm-top,
+.group:hover .t-learn-arm-top,
+.group:focus-visible .t-learn-arm-top {
+  transform: rotate(calc(var(--learn-spread) * -1));
+}
+
+.t-learn:hover .t-learn-arm-bot,
+.t-learn:focus-visible .t-learn-arm-bot,
+.group:hover .t-learn-arm-bot,
+.group:focus-visible .t-learn-arm-bot {
+  transform: rotate(var(--learn-spread));
+}
+
+/* ============================================================================
+ * STREAM 04 — Live State Swaps, Toasts & Confirmation Feedback
+ * ============================================================================ */
+
+/* 4a. Text states swap */
+.t-text-swap {
+  display: inline-block;
+  transform: translateY(0);
+  filter: blur(0);
+  opacity: 1;
+  transition:
+    transform var(--text-swap-dur) var(--text-swap-ease),
+    filter var(--text-swap-dur) var(--text-swap-ease),
+    opacity var(--text-swap-dur) var(--text-swap-ease);
+  will-change: transform, filter, opacity;
+}
+
+.t-text-swap.is-exit {
+  transform: translateY(calc(var(--text-swap-distance) * -1));
+  filter: blur(var(--text-swap-blur));
+  opacity: 0;
+}
+
+.t-text-swap.is-enter-start {
+  transition: none;
+  transform: translateY(var(--text-swap-distance));
+  filter: blur(var(--text-swap-blur));
+  opacity: 0;
+}
+
+/* 4b. Icon swap */
+.t-icon-swap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+
+.t-icon-swap .t-icon {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    opacity var(--icon-swap-dur) var(--icon-swap-ease),
+    filter var(--icon-swap-dur) var(--icon-swap-ease),
+    transform var(--icon-swap-dur) var(--icon-swap-ease);
+  will-change: opacity, filter, transform;
+}
+
+.t-icon-swap[data-state="a"] .t-icon[data-icon="a"],
+.t-icon-swap[data-state="b"] .t-icon[data-icon="b"] {
+  opacity: 1;
+  filter: blur(0);
+  transform: scale(1);
+}
+
+.t-icon-swap[data-state="a"] .t-icon[data-icon="b"],
+.t-icon-swap[data-state="b"] .t-icon[data-icon="a"] {
+  opacity: 0;
+  filter: blur(var(--icon-swap-blur));
+  transform: scale(var(--icon-swap-start-scale));
+}
+
+/* 4c. Success checkmark */
+.t-success-check {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(var(--check-blur));
+  transform: rotate(var(--check-rotate)) translateY(0);
+  transform-origin: center;
+  transition: none;
+  will-change: opacity, filter, transform;
+}
+
+.t-success-check path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  transition: none;
+}
+
+.t-success-check[data-state="in"] {
+  opacity: 1;
+  filter: blur(0);
+  transform: rotate(0deg) translateY(0);
+  transition:
+    opacity var(--check-dur) var(--check-ease),
+    filter var(--check-dur) var(--check-ease),
+    transform var(--check-dur) var(--check-ease);
+  animation: t-check-bob var(--check-dur) var(--check-ease);
+}
+
+.t-success-check[data-state="in"] path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--check-dur) var(--check-ease);
+}
+
+@keyframes t-check-bob {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  50% {
+    transform: rotate(0deg) translateY(var(--check-bob));
+  }
+}
+
+/* 4d. Toast */
+.t-toast {
+  transform: translateY(var(--toast-distance)) scale(var(--toast-scale));
+  filter: blur(var(--toast-blur));
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--toast-close) var(--toast-close-ease),
+    filter var(--toast-close) var(--toast-close-ease),
+    opacity var(--toast-close) var(--toast-close-ease);
+  will-change: transform, filter, opacity;
+}
+
+.t-toast.is-open {
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+  opacity: 1;
+  pointer-events: auto;
+  transition:
+    transform var(--toast-open) var(--toast-open-ease),
+    filter var(--toast-open) var(--toast-open-ease),
+    opacity var(--toast-open) var(--toast-open-ease);
+}
+
+/* 4e. Notification badge */
+@keyframes t-badge-slide-in {
+  from {
+    transform: translate(var(--badge-offset-x), var(--badge-offset-y));
+  }
+  to {
+    transform: translate(0, 0);
+  }
+}
+
+.t-badge {
+  position: absolute;
+  top: -5px;
+  right: -6px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.t-badge[data-open="true"] {
+  animation: t-badge-slide-in var(--badge-slide-dur) var(--badge-slide-ease);
+}
+
+.t-badge-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center;
+  transform: scale(1);
+  opacity: 1;
+  filter: blur(0);
+  transition:
+    transform var(--badge-pop-dur) var(--badge-pop-ease),
+    opacity var(--badge-fade-dur) var(--badge-pop-ease),
+    filter var(--badge-pop-dur) var(--badge-pop-ease);
+  will-change: transform, opacity, filter;
+}
+
+.t-badge[data-open="false"] .t-badge-dot {
+  transform: scale(0);
+  opacity: 0;
+  filter: blur(var(--badge-blur));
+  transition:
+    transform var(--badge-pop-close-dur) var(--badge-close-ease),
+    opacity var(--badge-fade-close-dur) var(--badge-close-ease),
+    filter var(--badge-pop-close-dur) var(--badge-close-ease);
+}
+
+/* ============================================================================
+ * STREAM 05 — Form Ergonomics & Validation Physics
+ * ============================================================================ */
+
+/* 5a. Error state shake */
+.t-input {
+  transition: border-color 150ms ease-out;
+  will-change: transform;
+}
+
+.t-input.is-error {
+  border-color: rgba(248, 113, 113, 0.72) !important;
+  transition: border-color var(--revert-dur, 280ms) ease-out;
+}
+
+.t-error-msg {
+  opacity: 0;
+  visibility: hidden;
+  max-height: 0;
+  overflow: hidden;
+  transition:
+    opacity var(--revert-dur, 280ms) ease-out,
+    max-height var(--revert-dur, 280ms) ease-out,
+    visibility 0s linear var(--revert-dur, 280ms);
+}
+
+.t-input-wrap.is-error .t-error-msg {
+  opacity: 1;
+  visibility: visible;
+  max-height: 3rem;
+  transition:
+    opacity var(--revert-dur, 280ms) ease-out,
+    max-height var(--revert-dur, 280ms) ease-out,
+    visibility 0s linear 0s;
+}
+
+.t-input.is-shaking {
+  animation: t-input-shake calc(var(--shake-dur-a) * 2 + var(--shake-dur-b) * 2) linear;
+}
+
+@keyframes t-input-shake {
+  0% {
+    transform: translateX(0);
+    animation-timing-function: var(--shake-ease);
+  }
+  28.57% {
+    transform: translateX(var(--shake-distance));
+    animation-timing-function: var(--shake-ease);
+  }
+  57.14% {
+    transform: translateX(calc(var(--shake-distance) * -1));
+    animation-timing-function: var(--shake-ease);
+  }
+  78.57% {
+    transform: translateX(var(--shake-overshoot));
+    animation-timing-function: var(--shake-ease);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* 5b. Input clear with dissolve (screen blend mode calibrated for dark Moon Haze) */
+.t-clear {
+  position: relative;
+  overflow: hidden;
+}
+
+.t-clear-mirror,
+.t-clear-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.t-clear-mirror {
+  opacity: 0;
+}
+
+.t-clear.is-clearing .t-clear-mirror {
+  opacity: 1;
+}
+
+.t-clear.is-clearing > input {
+  -webkit-text-fill-color: transparent;
+}
+
+.t-clear-placeholder {
+  opacity: 0;
+}
+
+.t-clear.is-clearing .t-clear-placeholder {
+  opacity: 1;
+}
+
+.t-clear-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 3;
+  mix-blend-mode: screen;
+}
+
+/* ============================================================================
+ * STREAM 06 — AI-Native Builder Signatures
+ * ============================================================================ */
+
+/* 6a. Matrix dot loader */
+.t-matrix {
+  display: grid;
+  grid-template-columns: repeat(4, 2.5px);
+  grid-auto-rows: 2.5px;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.t-matrix i {
+  display: block;
+  border-radius: 1px;
+  background: var(--matrix-base);
+  animation: t-matrix-pulse var(--matrix-cycle) var(--matrix-ease) infinite;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+
+.t-matrix i.is-gap {
+  visibility: hidden;
+  animation: none;
+}
+
+@keyframes t-matrix-pulse {
+  0%,
+  45%,
+  100% {
+    background-color: var(--matrix-base);
+  }
+  15% {
+    background-color: var(--matrix-active);
+  }
+}
+
+/* 6b. Thinking states */
+.t-think {
+  position: relative;
+  display: inline-block;
+  text-align: left;
+  overflow: visible;
+}
+
+.t-think-sizer {
+  display: block;
+  visibility: hidden;
+  white-space: nowrap;
+}
+
+.t-think-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: block;
+  color: var(--think-base);
+  white-space: nowrap;
+  transform: translateY(0);
+  filter: blur(0);
+  opacity: 1;
+  transition:
+    transform var(--think-swap) var(--think-ease),
+    filter var(--think-swap) var(--think-ease),
+    opacity var(--think-swap) var(--think-ease);
+  will-change: transform, filter, opacity;
+}
+
+.t-think-text::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 40%,
+    var(--think-highlight) 50%,
+    transparent 60%,
+    transparent 100%
+  );
+  background-size: 400% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: t-think-shimmer var(--think-shimmer) linear infinite;
+}
+
+@keyframes t-think-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+.t-think-text.is-exit {
+  transform: translateY(calc(var(--think-distance) * -1));
+  filter: blur(var(--think-blur));
+  opacity: 0;
+}
+
+.t-think-text.is-enter-start {
+  transition: none;
+  transform: translateY(var(--think-distance));
+  filter: blur(var(--think-blur));
+  opacity: 0;
+}
+
+/* 6c. Reasoning stream */
+.t-reason {
+  position: relative;
+  overflow: hidden;
+}
+
+.t-reason-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    transparent 0,
+    black var(--reason-fade),
+    black calc(100% - var(--reason-fade)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    transparent 0,
+    black var(--reason-fade),
+    black calc(100% - var(--reason-fade)),
+    transparent 100%
+  );
+}
+
+.t-reason-scroll {
+  position: absolute;
+  left: 0;
+  right: 0;
+  transform: translateY(0);
+  will-change: transform;
+}
+
+/* ============================================================================
+ * Reduced-Motion Accessibility Guard (required by transitions.dev)
+ * Respects OS prefers-reduced-motion unless the user explicitly enables
+ * Full Motion preview via html[data-motion="force"].
+ * ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="force"]) .t-stagger-line {
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+  html:not([data-motion="force"]) .t-digit-group.is-animating .t-digit {
+    animation: none !important;
+  }
+  html:not([data-motion="force"]) .t-shimmer::before,
+  html:not([data-motion="force"]) .t-think-text::before {
+    display: none !important;
+  }
+  html:not([data-motion="force"]) .t-page-slide-in-right,
+  html:not([data-motion="force"]) .t-page-slide-in-left,
+  html:not([data-motion="force"]) .t-page-stage,
+  html:not([data-motion="force"]) .t-route-bar,
+  html:not([data-motion="force"]) .t-route-veil {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  html:not([data-motion="force"]) .t-route-veil {
+    display: none !important;
+  }
+  html:not([data-motion="force"]) .t-panel-slide,
+  html:not([data-motion="force"]) .t-morph,
+  html:not([data-motion="force"]) .t-tt,
+  html:not([data-motion="force"]) .t-tilt-card,
+  html:not([data-motion="force"]) .t-tilt-glare,
+  html:not([data-motion="force"]) .t-resize,
+  html:not([data-motion="force"]) .t-learn-chevron,
+  html:not([data-motion="force"]) .t-learn-arm-top,
+  html:not([data-motion="force"]) .t-learn-arm-bot,
+  html:not([data-motion="force"]) .t-text-swap,
+  html:not([data-motion="force"]) .t-icon-swap .t-icon,
+  html:not([data-motion="force"]) .t-success-check,
+  html:not([data-motion="force"]) .t-success-check path,
+  html:not([data-motion="force"]) .t-toast,
+  html:not([data-motion="force"]) .t-badge,
+  html:not([data-motion="force"]) .t-badge-dot,
+  html:not([data-motion="force"]) .t-think-text,
+  html:not([data-motion="force"]) .t-reason-scroll {
+    transition: none !important;
+    animation: none !important;
+  }
+  html:not([data-motion="force"]) .t-tilt-card,
+  html:not([data-motion="force"]) .t-input,
+  html:not([data-motion="force"]) .t-think-text,
+  html:not([data-motion="force"]) .t-reason-scroll {
+    transform: none !important;
+    filter: none !important;
+  }
+  html:not([data-motion="force"]) .t-clear-glow {
+    opacity: 0 !important;
+  }
+  html:not([data-motion="force"]) .t-matrix i {
+    animation: none !important;
+  }
+}

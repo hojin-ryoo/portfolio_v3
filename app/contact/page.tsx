@@ -2,6 +2,7 @@ import Link from "next/link";
 import ContactForm from "../components/contact-form";
 import { GlassCard } from "@/components/liquid-glass";
 import { MOON_CARD_OPTICS, PROFILE } from "@/lib/profile";
+import { LearnMoreChevron, RevealText } from "../components/motion/primitives";
 
 export const metadata = {
   title: "Contact | Hojin Ryoo",
@@ -12,18 +13,31 @@ export const metadata = {
 export default function Contact() {
   return (
     <div className="mx-auto max-w-5xl px-4 pt-12 pb-8 sm:px-6 lg:px-8">
-      <header className="mb-12 max-w-2xl space-y-3">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#A19E99]">
-          Direct Channels
-        </p>
-        <h1 className="font-[family-name:var(--font-outfit)] text-4xl font-bold tracking-tight sm:text-5xl">
-          <span className="moon-text-gradient">Get In Touch</span>
-        </h1>
-        <p className="text-base leading-relaxed text-[#D2CEC6]">
-          Whether you&apos;re coordinating an interview loop, inviting a
-          speaker/facilitator, or exploring an AI engineering collaboration,
-          send a note below.
-        </p>
+      <header className="mb-12 max-w-2xl">
+        <RevealText
+          immediate
+          staggerMs={60}
+          className="space-y-3"
+          lines={[
+            <p
+              key="eyebrow"
+              className="font-mono text-xs uppercase tracking-[0.2em] text-[#A19E99]"
+            >
+              Direct Channels
+            </p>,
+            <h1
+              key="h1"
+              className="font-[family-name:var(--font-outfit)] text-4xl font-bold tracking-tight sm:text-5xl"
+            >
+              <span className="moon-text-gradient">Get In Touch</span>
+            </h1>,
+            <p key="desc" className="text-base leading-relaxed text-[#D2CEC6]">
+              Whether you&apos;re coordinating an interview loop, inviting a
+              speaker/facilitator, or exploring an AI engineering collaboration,
+              send a note below.
+            </p>,
+          ]}
+        />
       </header>
 
       <div className="grid gap-8 lg:grid-cols-12">
@@ -104,9 +118,10 @@ export default function Contact() {
             <div className="mt-6 border-t border-[#E2D8C7]/14 pt-4">
               <Link
                 href="/press"
-                className="text-xs font-medium text-[#E2D8C7] transition-colors hover:text-white"
+                className="t-learn text-xs font-medium text-[#E2D8C7] transition-colors hover:text-white"
               >
-                Need bios or press assets? Open Press Kit →
+                <span>Need bios or press assets? Open Press Kit</span>
+                <LearnMoreChevron />
               </Link>
             </div>
           </GlassCard>
