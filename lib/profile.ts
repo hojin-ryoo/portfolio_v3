@@ -106,6 +106,8 @@ export const PROFILE = {
     linkedin: "https://www.linkedin.com/in/hojinryoo/",
     x: "https://x.com/hojinryoo",
     contact: "/contact",
+    booking:
+      "https://calendar.proton.me/bookings#LYGEd8NTO0wdf0DeTgyw-v7iPLGy1PQuUp5h7C23EWQ=",
   },
   affiliations: [
     {

@@ -227,31 +227,46 @@ export default function Navigation() {
               );
             })}
           </div>
-          <div className="mt-4 flex items-center gap-3 border-t border-[#E2D8C7]/12 pt-4">
+          <div className="mt-4 space-y-3 border-t border-[#E2D8C7]/12 pt-4">
             <a
-              href={PROFILE.links.github}
+              href={PROFILE.links.booking}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#E2D8C7]/15 px-3 py-1.5 text-xs text-[#E2D8C7]"
+              onClick={() => setIsMenuOpen(false)}
+              className="flex items-center justify-between rounded-2xl bg-[#E2D8C7] px-4 py-2.5 font-[family-name:var(--font-outfit)] text-sm font-semibold text-[#222836] transition-colors hover:bg-[#F4F0E8]"
             >
-              <GitHubIcon /> GitHub
+              <span>Book a 15-min call</span>
+              <span aria-hidden="true" className="font-mono text-xs">
+                Calendar ↗
+              </span>
             </a>
-            <a
-              href={PROFILE.links.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#E2D8C7]/15 px-3 py-1.5 text-xs text-[#E2D8C7]"
-            >
-              <LinkedInIcon /> LinkedIn
-            </a>
-            <a
-              href={PROFILE.links.x}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#E2D8C7]/15 px-3 py-1.5 text-xs text-[#E2D8C7]"
-            >
-              <XIcon /> X
-            </a>
+
+            <div className="flex items-center gap-3">
+              <a
+                href={PROFILE.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#E2D8C7]/15 px-3 py-1.5 text-xs text-[#E2D8C7]"
+              >
+                <GitHubIcon /> GitHub
+              </a>
+              <a
+                href={PROFILE.links.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#E2D8C7]/15 px-3 py-1.5 text-xs text-[#E2D8C7]"
+              >
+                <LinkedInIcon /> LinkedIn
+              </a>
+              <a
+                href={PROFILE.links.x}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#E2D8C7]/15 px-3 py-1.5 text-xs text-[#E2D8C7]"
+              >
+                <XIcon /> X
+              </a>
+            </div>
           </div>
         </div>
       </div>

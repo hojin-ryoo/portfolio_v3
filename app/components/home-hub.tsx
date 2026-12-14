@@ -69,6 +69,26 @@ function ArrowUpRightIcon() {
   );
 }
 
+function CalendarIcon({ className = "size-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <rect width="18" height="18" x="3" y="4" rx="2" />
+      <line x1="16" x2="16" y1="2" y2="6" />
+      <line x1="8" x2="8" y1="2" y2="6" />
+      <line x1="3" x2="21" y1="10" y2="10" />
+    </svg>
+  );
+}
+
 function DownloadIcon() {
   return (
     <svg
@@ -205,30 +225,49 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
             optics={MOON_CARD_OPTICS}
             className="relative rounded-[28px] p-5 sm:p-6"
           >
-            {/* Prominent Editorial Portrait */}
-            <div className="relative mb-5 aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#E2D8C7]/28 bg-[#2C3240] shadow-[0_14px_34px_rgba(10,13,20,0.45)] sm:aspect-[5/4]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={PROFILE.assets.headshot}
-                alt={PROFILE.name}
-                className="h-full w-full object-cover object-[50%_16%]"
-              />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#222836]/90 via-[#222836]/35 to-transparent" />
-              <div className="absolute inset-x-4 bottom-3.5 flex items-end justify-between gap-3">
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E2D8C7]/85">
-                    Candidate Snapshot
-                  </p>
-                  <p className="font-[family-name:var(--font-outfit)] text-lg font-semibold leading-tight text-[#F4F0E8]">
-                    {PROFILE.name}
-                  </p>
+            {/* Prominent Editorial Portrait + Docked Luminous Booking Bar */}
+            <a
+              href={PROFILE.links.booking}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Book a 15-minute call with ${PROFILE.name}`}
+              className="group mb-5 block overflow-hidden rounded-2xl border border-[#E2D8C7]/35 bg-[#2C3240] shadow-[0_16px_38px_rgba(10,13,20,0.5)] transition-all duration-300 hover:border-[#E2D8C7]/65 hover:shadow-[0_20px_44px_rgba(10,13,20,0.65)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E2D8C7]"
+            >
+              <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[5/4]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={PROFILE.assets.headshot}
+                  alt={PROFILE.name}
+                  className="h-full w-full object-cover object-[50%_16%] transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#222836]/92 via-[#222836]/40 to-transparent" />
+                <div className="absolute inset-x-4 bottom-3 flex items-end justify-between gap-3">
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E2D8C7]/85">
+                      Candidate Snapshot
+                    </p>
+                    <p className="font-[family-name:var(--font-outfit)] text-lg font-semibold leading-tight text-[#F4F0E8]">
+                      {PROFILE.name}
+                    </p>
+                  </div>
+                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#E2D8C7]/35 bg-[#222836]/75 px-3 py-1 font-mono text-[11px] text-[#E2D8C7] backdrop-blur-md">
+                    <span className="size-1.5 rounded-full bg-[#E2D8C7]" />
+                    {PROFILE.location}
+                  </span>
                 </div>
-                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#E2D8C7]/35 bg-[#222836]/75 px-3 py-1 font-mono text-[11px] text-[#E2D8C7] backdrop-blur-md">
-                  <span className="size-1.5 rounded-full bg-[#E2D8C7]" />
-                  {PROFILE.location}
+              </div>
+
+              {/* High-contrast Moon Haze booking strip flush beneath portrait */}
+              <div className="flex items-center justify-between bg-[#E2D8C7] px-4 py-3 text-[#222836] transition-colors duration-200 group-hover:bg-[#F4F0E8]">
+                <span className="font-[family-name:var(--font-outfit)] text-sm font-semibold tracking-tight sm:text-[15px]">
+                  Book a 15-min call
+                </span>
+                <span className="inline-flex items-center gap-2 font-mono text-[11px] font-medium text-[#222836]/80">
+                  <span className="hidden sm:inline">Proton Calendar</span>
+                  <CalendarIcon className="size-4 text-[#222836] transition-transform duration-200 group-hover:translate-x-0.5" />
                 </span>
               </div>
-            </div>
+            </a>
 
             <dl className="space-y-3 text-sm">
               <div className="flex flex-col gap-0.5">

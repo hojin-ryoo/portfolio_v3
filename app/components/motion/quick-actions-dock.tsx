@@ -100,6 +100,17 @@ export function QuickActionsDock() {
         </div>
 
         <div className="flex flex-col gap-1 text-xs">
+          <a
+            href={PROFILE.links.booking}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
+            className="flex items-center justify-between rounded-2xl bg-[#E2D8C7] px-3 py-2.5 font-semibold text-[#222836] transition-colors hover:bg-[#F4F0E8]"
+          >
+            <span>Book a 15-min call</span>
+            <span className="font-mono text-[11px]">↗</span>
+          </a>
+
           <Link
             href="/transitions"
             onClick={handleDockNav("/transitions")}

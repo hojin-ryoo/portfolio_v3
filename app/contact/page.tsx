@@ -49,6 +49,42 @@ export default function Contact() {
         </div>
 
         <div className="space-y-6 lg:col-span-5">
+          {/* Direct Appointment Scheduling Card */}
+          <GlassCard
+            blur={5}
+            tint={0.58}
+            optics={MOON_CARD_OPTICS}
+            className="rounded-[28px] p-6 sm:p-7"
+          >
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E2D8C7]/85">
+              Direct Scheduling
+            </p>
+            <h2 className="mt-1 font-[family-name:var(--font-outfit)] text-xl font-semibold text-[#F4F0E8]">
+              Prefer a live conversation?
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#C2BEB6]">
+              Pick an open 15-minute slot directly on my Proton Calendar for
+              intro calls, interviews, or speaking &amp; workshop inquiries.
+            </p>
+            <a
+              href={PROFILE.links.booking}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-5 flex w-full items-center justify-between rounded-2xl bg-[#E2D8C7] px-4 py-3.5 font-[family-name:var(--font-outfit)] text-sm font-semibold text-[#222836] shadow-[0_12px_28px_rgba(226,216,199,0.2)] transition-all hover:bg-[#F4F0E8]"
+            >
+              <span>Book a 15-min call</span>
+              <span className="inline-flex items-center gap-2 font-mono text-xs font-medium text-[#222836]/80">
+                <span>Proton Calendar</span>
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                >
+                  ↗
+                </span>
+              </span>
+            </a>
+          </GlassCard>
+
           <GlassCard
             blur={5}
             tint={0.58}

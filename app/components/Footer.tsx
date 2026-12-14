@@ -53,17 +53,49 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-            {FOOTER_LINKS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={handleNav(item.href)}
-                className="text-[#C2BEB6] transition-colors hover:text-[#E2D8C7]"
+          <div className="flex flex-col items-start gap-4 md:items-end">
+            <a
+              href={PROFILE.links.booking}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2.5 rounded-full bg-[#E2D8C7] px-5 py-2.5 font-[family-name:var(--font-outfit)] text-sm font-semibold text-[#222836] shadow-[0_10px_28px_rgba(226,216,199,0.2)] transition-all hover:bg-[#F4F0E8] hover:shadow-[0_14px_32px_rgba(226,216,199,0.28)]"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="size-4"
               >
-                {item.label}
-              </Link>
-            ))}
+                <rect width="18" height="18" x="3" y="4" rx="2" />
+                <line x1="16" x2="16" y1="2" y2="6" />
+                <line x1="8" x2="8" y1="2" y2="6" />
+                <line x1="3" x2="21" y1="10" y2="10" />
+              </svg>
+              <span>Book a 15-min call</span>
+              <span
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              >
+                ↗
+              </span>
+            </a>
+
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+              {FOOTER_LINKS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={handleNav(item.href)}
+                  className="text-[#C2BEB6] transition-colors hover:text-[#E2D8C7]"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
 
