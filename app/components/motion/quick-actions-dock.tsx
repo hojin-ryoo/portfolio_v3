@@ -1,27 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { PROFILE } from "@/lib/profile";
-import { IconSwap, NotificationBadge, Tooltip } from "./primitives";
+import { IconSwap, Tooltip } from "./primitives";
 import { useToast } from "./toast-provider";
 import { useRouteTransition } from "./page-transition";
 
 export function QuickActionsDock() {
-  const pathname = usePathname();
   const { navigate } = useRouteTransition();
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [badgeReady, setBadgeReady] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const { showToast } = useToast();
-
-  // Pop the notification badge in shortly after mount so visitors see the diagonal spring pop
-  useEffect(() => {
-    const timer = window.setTimeout(() => setBadgeReady(true), 650);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   // Close panel on outside click or Escape
   useEffect(() => {
@@ -94,9 +85,6 @@ export function QuickActionsDock() {
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#A19E99]">
             Quick Actions
           </span>
-          <span className="font-mono text-[10px] text-[#E2D8C7]/80">
-            6 Streams
-          </span>
         </div>
 
         <div className="flex flex-col gap-1 text-xs">
@@ -110,21 +98,6 @@ export function QuickActionsDock() {
             <span>Book a 15-min call</span>
             <span className="font-mono text-[11px]">↗</span>
           </a>
-
-          <Link
-            href="/transitions"
-            onClick={handleDockNav("/transitions")}
-            className={`flex items-center justify-between rounded-2xl px-3 py-2.5 transition-colors ${
-              pathname === "/transitions"
-                ? "border border-[#E2D8C7]/25 bg-[#E2D8C7]/14 text-[#F4F0E8]"
-                : "text-[#E2D8C7] hover:bg-white/6 hover:text-white"
-            }`}
-          >
-            <span className="font-medium">Transitions Workshop</span>
-            <span className="rounded-full border border-[#E2D8C7]/25 bg-[#E2D8C7]/12 px-2 py-0.5 font-mono text-[10px] text-[#E2D8C7]">
-              Lab
-            </span>
-          </Link>
 
           <Link
             href="/press"
@@ -170,9 +143,9 @@ export function QuickActionsDock() {
         </div>
       </div>
 
-      {/* Stream 02: plus-menu-morph trigger + Stream 04: notification-badge */}
+      {/* Stream 02: plus-menu-morph trigger */}
       <Tooltip
-        content={open ? "Close quick actions" : "Quick actions & motion lab"}
+        content={open ? "Close quick actions" : "Quick actions"}
         placement="top-end"
       >
         <button
@@ -199,11 +172,6 @@ export function QuickActionsDock() {
               <line x1="5" y1="12" x2="19" y2="12" />
             </svg>
           </span>
-
-          <NotificationBadge
-            open={badgeReady && !open && pathname !== "/transitions"}
-            label="6"
-          />
         </button>
       </Tooltip>
     </div>
