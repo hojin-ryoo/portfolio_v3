@@ -13,11 +13,11 @@ import { PROFILE } from "@/lib/profile";
 import { Tooltip } from "./motion/primitives";
 import { useRouteTransition } from "./motion/page-transition";
 
-type NavRoute = "/" | "/press" | "/projects" | "/blog" | "/contact";
+type NavRoute = "/" | "/about" | "/projects" | "/blog" | "/contact";
 
 const NAV_OPTIONS: { value: NavRoute; label: string }[] = [
   { value: "/", label: "Hub" },
-  { value: "/press", label: "Press Kit" },
+  { value: "/about", label: "About" },
   { value: "/projects", label: "Projects" },
   { value: "/blog", label: "Writing" },
   { value: "/contact", label: "Contact" },
@@ -25,7 +25,7 @@ const NAV_OPTIONS: { value: NavRoute; label: string }[] = [
 
 function resolveActiveRoute(pathname: string): NavRoute {
   if (pathname === "/") return "/";
-  if (pathname.startsWith("/press") || pathname.startsWith("/about")) return "/press";
+  if (pathname.startsWith("/about")) return "/about";
   if (pathname.startsWith("/projects")) return "/projects";
   if (pathname.startsWith("/blog")) return "/blog";
   if (pathname.startsWith("/contact")) return "/contact";

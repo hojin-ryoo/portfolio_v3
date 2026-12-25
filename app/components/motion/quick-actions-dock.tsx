@@ -3,14 +3,13 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { PROFILE } from "@/lib/profile";
-import { IconSwap, Tooltip } from "./primitives";
+import { Tooltip } from "./primitives";
 import { useToast } from "./toast-provider";
 import { useRouteTransition } from "./page-transition";
 
 export function QuickActionsDock() {
   const { navigate } = useRouteTransition();
   const [open, setOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const { showToast } = useToast();
 
@@ -37,18 +36,6 @@ export function QuickActionsDock() {
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [open]);
-
-  const handleCopyBio = async () => {
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      await navigator.clipboard.writeText(PROFILE.bios.short);
-    }
-    setCopied(true);
-    showToast({
-      title: "Short bio copied",
-      description: "Ready to paste into recruiter or speaker briefs",
-    });
-    window.setTimeout(() => setCopied(false), 2000);
-  };
 
   const handleResumeDownload = () => {
     showToast({
@@ -100,36 +87,13 @@ export function QuickActionsDock() {
           </a>
 
           <Link
-            href="/press"
-            onClick={handleDockNav("/press")}
+            href="/about"
+            onClick={handleDockNav("/about")}
             className="flex items-center justify-between rounded-2xl px-3 py-2.5 text-[#D2CEC6] transition-colors hover:bg-white/6 hover:text-[#F4F0E8]"
           >
-            <span>Open Press Kit</span>
-            <span className="font-mono text-[11px] text-[#A19E99]">/press</span>
+            <span>About &amp; Experience</span>
+            <span className="font-mono text-[11px] text-[#A19E99]">/about</span>
           </Link>
-
-          <button
-            type="button"
-            onClick={handleCopyBio}
-            className="flex items-center justify-between rounded-2xl px-3 py-2.5 text-left text-[#D2CEC6] transition-colors hover:bg-white/6 hover:text-[#F4F0E8]"
-          >
-            <span>{copied ? "Bio Copied" : "Copy Short Bio"}</span>
-            <IconSwap
-              state={copied ? "b" : "a"}
-              className="size-3.5 text-[#E2D8C7]"
-              iconA={
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-3.5">
-                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-                </svg>
-              }
-              iconB={
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" className="size-3.5">
-                  <path d="M5 12.5L9.8 17.3L19 7.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              }
-            />
-          </button>
 
           <a
             href={PROFILE.assets.resumePdf}

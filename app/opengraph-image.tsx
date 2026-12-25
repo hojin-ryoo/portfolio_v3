@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import { ImageResponse } from "next/og";
 
-export const alt = "Hojin Ryoo — Personal Hub & Press Kit | Lead AI Engineer";
+export const alt = "Hojin Ryoo — Personal Hub | Lead AI Engineer";
 export const size = {
   width: 1200,
   height: 630,
@@ -17,7 +17,7 @@ function getHeadshotDataUri(): string | null {
       process.cwd(),
       "public",
       "assets",
-      "press",
+      "profile",
       "hojin-ryoo-headshot.jpg"
     );
     const buffer = fs.readFileSync(filePath);
@@ -79,7 +79,7 @@ export default function OpenGraphImage() {
                 backgroundColor: "#E2D8C7",
               }}
             />
-            Personal Hub &amp; Press Kit
+            Personal Hub
           </div>
 
           <div

@@ -32,7 +32,7 @@ const SWAP_FAILSAFE_MS = 1200;
 
 const PREFETCH_ROUTES = [
   "/",
-  "/press",
+  "/about",
   "/projects",
   "/blog",
   "/contact",
@@ -42,7 +42,7 @@ const PREFETCH_ROUTES = [
 export function getRouteOrder(pathname: string): number {
   const clean = pathname.split("#")[0]?.split("?")[0] || "/";
   if (clean === "/") return 0;
-  if (clean.startsWith("/press") || clean.startsWith("/about")) return 1;
+  if (clean.startsWith("/about")) return 1;
   if (clean.startsWith("/projects")) return 2;
   if (clean.startsWith("/blog")) return 3;
   if (clean.startsWith("/contact")) return 4;

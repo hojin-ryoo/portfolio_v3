@@ -60,10 +60,10 @@ const MINI_PAGES = [
     body: "Direction-aware slide moves right-to-left when advancing through top tabs and reverses cleanly when stepping back.",
   },
   {
-    id: "press",
-    label: "Press Kit",
-    title: "Press Kit & Bios",
-    body: "Pairs spatial route continuity with smooth ResizeObserver bio height morphing and instant toast confirmations.",
+    id: "about",
+    label: "About",
+    title: "Background & Experience",
+    body: "Pairs spatial route continuity with full career history, education, and technical stack overview.",
   },
   {
     id: "projects",
@@ -97,7 +97,7 @@ const RESIZE_COPY: Record<"compact" | "short" | "full", string[]> = {
 const WORKSHOP_THINKING_STATES = [
   "Evaluating agentic graph topology…",
   "Calibrating Moon Haze motion curves…",
-  "Streaming dossier context to clipboard…",
+  "Streaming profile context to clipboard…",
   "Verifying reduced-motion guards…",
 ];
 
@@ -114,7 +114,7 @@ const INTEGRATION_MAP = [
   {
     stream: "01 · Editorial Entry & Metric Pop-In",
     recipes: "texts-reveal, number-pop-in, shimmer-text",
-    where: "Hero & section headings across all pages, 4 Hub Impact KPI cards, Press Kit word count, Contact sending state",
+    where: "Hero & section headings across all pages, 4 Hub Impact KPI cards, Contact sending state",
     href: "/",
     linkLabel: "Inspect on Hub",
   },
@@ -128,16 +128,16 @@ const INTEGRATION_MAP = [
   {
     stream: "03 · Tactile Cards & Adaptive Surfaces",
     recipes: "card-tilt, card-resize, learn-more-hover",
-    where: "ProjectCard, BlogCard, Workshop event cards, Affiliations strip, Enterprise AI cards, Press Kit bio card height resize, all editorial CTAs",
-    href: "/press#bios",
-    linkLabel: "Test bio resize",
+    where: "ProjectCard, BlogCard, Workshop event cards, Affiliations strip, all editorial CTAs",
+    href: "/projects",
+    linkLabel: "Test on Projects",
   },
   {
     stream: "04 · Live State Swaps, Toasts & Feedback",
     recipes: "text-states-swap, icon-swap, success-check, toast, notification-badge",
-    where: "Global Moon Haze toast on every Copy/Download/Submit action, Press Kit bio label swaps, Quick Actions copy icon swap & pop badge",
-    href: "/press",
-    linkLabel: "Test on Press Kit",
+    where: "Global Moon Haze toast on every Download/Submit action, workshop state swaps & pop badge",
+    href: "/about",
+    linkLabel: "Inspect on About",
   },
   {
     stream: "05 · Form Ergonomics & Validation Physics",
@@ -149,9 +149,9 @@ const INTEGRATION_MAP = [
   {
     stream: "06 · AI-Native Builder Signatures",
     recipes: "matrix-loader, thinking-states, reasoning-stream",
-    where: "Nav Motion Lab badge, Hero Candidate Snapshot live status strip, Press Kit Enterprise AI System Signals ticker",
-    href: "/press#enterprise",
-    linkLabel: "View System Signals",
+    where: "Hero Candidate Snapshot live status strip and workshop streaming demos",
+    href: "/",
+    linkLabel: "View on Hub",
   },
 ];
 
@@ -377,7 +377,7 @@ export default function TransitionsWorkshopClient() {
                 shimmer-text
               </p>
               <p className="font-mono text-sm uppercase tracking-[0.18em]">
-                <ShimmerText text="01 / Personal Hub & Press Kit" />
+                <ShimmerText text="01 / Personal Hub" />
               </p>
               <p className="text-xs leading-relaxed text-[#C2BEB6]">
                 Two-layer CSS gradient text mask calibrated for dark Moon Haze contrast (#A19E99 → #F7F3EC).
@@ -436,7 +436,7 @@ export default function TransitionsWorkshopClient() {
                   title: `Navbar transition: ${
                     NAV_STYLE_OPTIONS.find((o) => o.value === next)?.label
                   }`,
-                  description: "Click Hub, Press Kit, Projects, Writing, or Contact to test live",
+                  description: "Click Hub, About, Projects, Writing, or Contact to test live",
                 });
               }}
               options={NAV_STYLE_OPTIONS.map((o) => ({
@@ -454,7 +454,7 @@ export default function TransitionsWorkshopClient() {
             </span>
             {[
               { href: "/", label: "Hub" },
-              { href: "/press", label: "Press Kit" },
+              { href: "/about", label: "About" },
               { href: "/projects", label: "Projects" },
               { href: "/blog", label: "Writing" },
               { href: "/contact", label: "Contact" },
@@ -592,8 +592,8 @@ export default function TransitionsWorkshopClient() {
               Tactile Cards &amp; Adaptive Surfaces
             </h2>
           </div>
-          <Link href="/press#bios" className="t-learn text-xs font-medium text-[#E2D8C7] hover:text-white">
-            <span>Test on Press Kit bios</span>
+          <Link href="/projects" className="t-learn text-xs font-medium text-[#E2D8C7] hover:text-white">
+            <span>Inspect on Projects</span>
             <LearnMoreChevron />
           </Link>
         </div>
@@ -664,8 +664,8 @@ export default function TransitionsWorkshopClient() {
               Live State Swaps, Toasts &amp; Confirmation Feedback
             </h2>
           </div>
-          <Link href="/press" className="t-learn text-xs font-medium text-[#E2D8C7] hover:text-white">
-            <span>Trigger on Press Kit</span>
+          <Link href="/about" className="t-learn text-xs font-medium text-[#E2D8C7] hover:text-white">
+            <span>Trigger on About</span>
             <LearnMoreChevron />
           </Link>
         </div>
@@ -748,7 +748,7 @@ export default function TransitionsWorkshopClient() {
               </p>
               <div className="flex items-center gap-4 pt-1">
                 <div className="relative inline-flex rounded-2xl border border-[#E2D8C7]/22 bg-[#1C212D]/80 px-4 py-2.5 font-mono text-xs text-[#F4F0E8]">
-                  <span>Press Packet</span>
+                  <span>Resume PDF</span>
                   <NotificationBadge open={badgeOpen} label="NEW" />
                 </div>
               </div>
@@ -847,8 +847,8 @@ export default function TransitionsWorkshopClient() {
               AI-Native Builder Signatures
             </h2>
           </div>
-          <Link href="/press#enterprise" className="t-learn text-xs font-medium text-[#E2D8C7] hover:text-white">
-            <span>See live System Signals</span>
+          <Link href="/" className="t-learn text-xs font-medium text-[#E2D8C7] hover:text-white">
+            <span>See live status on Hub</span>
             <LearnMoreChevron />
           </Link>
         </div>

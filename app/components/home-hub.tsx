@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import {
-  GlassActionButton,
   GlassBadge,
   GlassButton,
   GlassCard,
@@ -33,23 +32,6 @@ const SNAPSHOT_SIGNALS = [
 interface HomeHubProps {
   featuredProjects: Project[];
   recentPosts: BlogPost[];
-}
-
-function CopyIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-    </svg>
-  );
 }
 
 function ArrowUpRightIcon() {
@@ -110,16 +92,6 @@ function DownloadIcon() {
 export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps) {
   const { showToast } = useToast();
 
-  const copyShortBio = async () => {
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      await navigator.clipboard.writeText(PROFILE.bios.short);
-    }
-    showToast({
-      title: "Short bio copied",
-      description: "Ready for recruiter intros & panel briefs",
-    });
-  };
-
   const notifyDownload = (title: string, description: string) => {
     showToast({ title, description });
   };
@@ -131,7 +103,7 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
         <div className="space-y-6 lg:col-span-7">
           <div className="flex flex-wrap items-center gap-3">
             <span className="font-mono text-xs uppercase tracking-[0.2em]">
-              <ShimmerText text="01 / Personal Hub & Press Kit" />
+              <ShimmerText text="01 / Personal Hub" />
             </span>
             <GlassBadge
               speed={0.32}
@@ -178,7 +150,7 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
               icon={<ArrowUpRightIcon />}
               className="bg-[#E2D8C7] text-[#222836] shadow-[0_12px_32px_rgba(226,216,199,0.2)]"
             >
-              <TransitionLink href="/press">Open Press Kit</TransitionLink>
+              <TransitionLink href="/projects">View Projects</TransitionLink>
             </GlassButton>
 
             <GlassButton
@@ -199,21 +171,6 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
                 Resume PDF
               </a>
             </GlassButton>
-
-            <GlassActionButton
-              aria-label="Copy short bio"
-              material="clear"
-              size="lg"
-              tint={0.45}
-              icon={<CopyIcon />}
-              pendingLabel="Copying"
-              successLabel="Bio Copied"
-              resetAfter={2400}
-              onAction={copyShortBio}
-              className="border border-[#E2D8C7]/20 bg-[#222836]/50 text-[#E2D8C7]"
-            >
-              Copy Bio
-            </GlassActionButton>
           </div>
         </div>
 
@@ -300,22 +257,18 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
 
             <div className="mt-5 flex items-center justify-between border-t border-[#E2D8C7]/15 pt-3.5 text-xs">
               <TransitionLink
-                href="/press#enterprise"
+                href="/about"
                 className="t-learn font-medium text-[#E2D8C7] transition-colors hover:text-white"
               >
-                <span>Enterprise AI Highlights</span>
+                <span>Background &amp; Experience</span>
                 <LearnMoreChevron />
               </TransitionLink>
-              <a
-                href={PROFILE.assets.pressKitZip}
-                download="hojin-ryoo-press-kit.zip"
-                onClick={() =>
-                  notifyDownload("Downloading Press Kit", "hojin-ryoo-press-kit.zip")
-                }
+              <TransitionLink
+                href="/contact"
                 className="font-mono text-[#A19E99] transition-colors hover:text-[#E2D8C7]"
               >
-                Press Kit .zip ↓
-              </a>
+                Get in touch →
+              </TransitionLink>
             </div>
           </GlassCard>
 
@@ -339,10 +292,10 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
               Affiliations &amp; Pedigree
             </p>
             <TransitionLink
-              href="/press#timeline"
+              href="/about#experience"
               className="t-learn font-mono text-[11px] text-[#E2D8C7]/80 transition-colors hover:text-white"
             >
-              <span>Career Dossier</span>
+              <span>Experience</span>
               <LearnMoreChevron />
             </TransitionLink>
           </div>
@@ -350,7 +303,7 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
             {PROFILE.affiliations.map((org) => (
               <TiltSurface key={org.name} maxTilt={5.5} className="h-full">
                 <Link
-                  href="/press#timeline"
+                  href="/about#experience"
                   className="group flex h-full flex-col justify-between gap-3 rounded-2xl border border-[#E2D8C7]/10 bg-[#222836]/45 px-4 py-4 transition-all hover:border-[#E2D8C7]/30 hover:bg-[#3A404E]/45"
                 >
                   <div className="flex h-10 items-center">
@@ -397,7 +350,7 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
             ]}
           />
           <TransitionLink
-            href="/press#timeline"
+            href="/about#experience"
             className="t-learn text-sm font-medium text-[#E2D8C7] transition-colors hover:text-white"
           >
             <span>View full experience</span>
@@ -449,10 +402,10 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
             ]}
           />
           <TransitionLink
-            href="/press#speaking"
+            href="/blog"
             className="t-learn text-sm font-medium text-[#E2D8C7] transition-colors hover:text-white"
           >
-            <span>Speaking topics &amp; press assets</span>
+            <span>All event recaps</span>
             <LearnMoreChevron />
           </TransitionLink>
         </div>
@@ -572,61 +525,6 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
           </div>
         </section>
       )}
-
-      {/* 06 / PRESS KIT & INTERVIEW PACKET BANNER */}
-      <section>
-        <GlassCard
-          blur={6}
-          tint={0.58}
-          optics={MOON_CARD_OPTICS}
-          className="rounded-[32px] p-7 sm:p-10"
-        >
-          <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
-            <div className="max-w-2xl space-y-2">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#E2D8C7]/85">
-                06 / Interview &amp; Media Ready
-              </p>
-              <h2 className="font-[family-name:var(--font-outfit)] text-2xl font-semibold tracking-tight text-[#F4F0E8] sm:text-3xl">
-                Need a bio, career dossier, or full press kit?
-              </h2>
-              <p className="text-sm leading-relaxed text-[#C2BEB6] sm:text-base">
-                The Press Kit page collects first- and third-person bios,
-                enterprise AI highlights, speaking topics, and downloadable
-                resume/headshot assets in one place.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <GlassButton
-                asChild
-                material="tinted"
-                size="lg"
-                icon={<ArrowUpRightIcon />}
-                className="bg-[#E2D8C7] text-[#222836]"
-              >
-                <TransitionLink href="/press">Open Press Kit</TransitionLink>
-              </GlassButton>
-              <GlassButton
-                asChild
-                material="clear"
-                size="lg"
-                tint={0.45}
-                icon={<DownloadIcon />}
-                className="border border-[#E2D8C7]/25 bg-[#222836]/55 text-[#F4F0E8]"
-              >
-                <a
-                  href={PROFILE.assets.pressKitZip}
-                  download="hojin-ryoo-press-kit.zip"
-                  onClick={() =>
-                    notifyDownload("Downloading Press Kit", "hojin-ryoo-press-kit.zip")
-                  }
-                >
-                  Download .zip
-                </a>
-              </GlassButton>
-            </div>
-          </div>
-        </GlassCard>
-      </section>
     </div>
   );
 }

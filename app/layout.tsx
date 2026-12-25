@@ -21,21 +21,21 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hojin-ryoo.dev"),
-  title: "Hojin Ryoo — Personal Hub & Press Kit | Lead AI Engineer",
+  title: "Hojin Ryoo — Personal Hub | Lead AI Engineer",
   description:
-    "Personal hub, career dossier, and press kit for Hojin Ryoo — Lead AI Engineer at PwC building production AI systems, agentic workflows, and workshops.",
+    "Personal hub and portfolio for Hojin Ryoo — Lead AI Engineer at PwC building production AI systems, agentic workflows, and workshops.",
   openGraph: {
-    title: "Hojin Ryoo — Personal Hub & Press Kit",
+    title: "Hojin Ryoo — Personal Hub",
     description:
-      "Lead AI Engineer at PwC. Explore selected AI projects, quantified engineering impact, speaking & facilitation highlights, and copy-ready bios.",
+      "Lead AI Engineer at PwC. Explore selected AI projects, quantified engineering impact, and speaking & facilitation highlights.",
     type: "website",
     url: "https://hojin-ryoo.dev",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hojin Ryoo — Personal Hub & Press Kit",
+    title: "Hojin Ryoo — Personal Hub",
     description:
-      "Lead AI Engineer at PwC. Career dossier, speaking highlights, projects, and downloadable press assets.",
+      "Lead AI Engineer at PwC. Selected AI projects, engineering impact, and speaking highlights.",
   },
 };
 

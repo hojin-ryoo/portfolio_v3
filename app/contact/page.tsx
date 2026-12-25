@@ -1,8 +1,7 @@
-import Link from "next/link";
 import ContactForm from "../components/contact-form";
 import { GlassCard } from "@/components/liquid-glass";
 import { MOON_CARD_OPTICS, PROFILE } from "@/lib/profile";
-import { LearnMoreChevron, RevealText } from "../components/motion/primitives";
+import { RevealText } from "../components/motion/primitives";
 
 export const metadata = {
   title: "Contact | Hojin Ryoo",
@@ -149,16 +148,6 @@ export default function Contact() {
                 </div>
                 <span className="text-[#E2D8C7]">↗</span>
               </a>
-            </div>
-
-            <div className="mt-6 border-t border-[#E2D8C7]/14 pt-4">
-              <Link
-                href="/press"
-                className="t-learn text-xs font-medium text-[#E2D8C7] transition-colors hover:text-white"
-              >
-                <span>Need bios or press assets? Open Press Kit</span>
-                <LearnMoreChevron />
-              </Link>
             </div>
           </GlassCard>
         </div>

@@ -12,7 +12,7 @@ export default function GlobalNotFound() {
           This page doesn&apos;t exist
         </h1>
         <p className="mt-3 text-sm text-[#C2BEB6] sm:text-base">
-          Return to the Personal Hub or jump directly into the Press Kit &amp; Dossier.
+          Return to the Personal Hub or browse selected projects.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <GlassButton
@@ -30,7 +30,7 @@ export default function GlobalNotFound() {
             tint={0.45}
             className="border border-[#E2D8C7]/25 bg-[#222836]/55 text-[#F4F0E8]"
           >
-            <Link href="/press">Open Press Kit</Link>
+            <Link href="/projects">View Projects</Link>
           </GlassButton>
         </div>
       </div>

@@ -16,10 +16,9 @@ const MOON_SWATCHES = [
 
 const FOOTER_LINKS = [
   { href: "/", label: "Hub" },
-  { href: "/press", label: "Press Kit" },
+  { href: "/about", label: "About" },
   { href: "/projects", label: "Projects" },
   { href: "/blog", label: "Writing" },
-  { href: "/about", label: "Dossier" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -49,7 +48,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-xs text-[#8F94A0]">
-              © {currentYear} {PROFILE.name}. Personal Hub &amp; Press Kit.
+              © {currentYear} {PROFILE.name}. Personal Hub.
             </p>
           </div>
 
