@@ -196,6 +196,9 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
     /** The selected highlight, faded out while the glass is apart from it. */
     let fade: Animation | null = null
     let color: Rgb = [0, 0, 0]
+    let border: Rgb | undefined
+    let borderAlpha = 0
+    let borderWidth = 0
     let surface: Rgb = [1, 1, 1]
     let selectedColor = 'white'
     /** The track the options sit on, as the clear lens shows it. */
@@ -390,6 +393,7 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
           color,
           surface,
           edgeClear: 0,
+          ...(border && borderAlpha > 0 && borderWidth > 0 ? { border, borderWidth, borderAlpha: borderAlpha * frost } : {}),
           refraction: {
             paint: (back, front) => {
               back.translate(padX, padTop)
@@ -448,12 +452,24 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
       const a = root.getBoundingClientRect()
       const b = el.getBoundingClientRect()
       if (b.width < 2 || b.height < 2) return null
-      const c = engine.resolveColor(getComputedStyle(hl).backgroundColor)
-      color = [c[0], c[1], c[2]]
+      const hlStyle = getComputedStyle(hl)
       const s = engine.resolveColor(surfaceColorOf(root.parentElement))
       surface = [s[0], s[1], s[2]]
       const t = engine.resolveColor(getComputedStyle(root).backgroundColor)
       track = [lerp(s[0], t[0], t[3]), lerp(s[1], t[1], t[3]), lerp(s[2], t[2], t[3])]
+      const c = engine.resolveColor(hlStyle.backgroundColor)
+      color = [lerp(track[0], c[0], c[3]), lerp(track[1], c[1], c[3]), lerp(track[2], c[2], c[3])]
+      const bw = parseFloat(hlStyle.borderTopWidth) || 0
+      if (bw > 0 && hlStyle.borderTopStyle !== 'none') {
+        const bc = engine.resolveColor(hlStyle.borderTopColor)
+        border = [bc[0], bc[1], bc[2]]
+        borderAlpha = bc[3]
+        borderWidth = bw
+      } else {
+        border = undefined
+        borderAlpha = 0
+        borderWidth = 0
+      }
       const st = getComputedStyle(el)
       if (!active) selectedColor = st.color
       // The corners the highlight shows: its own, or its option's when the option clips it.
