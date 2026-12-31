@@ -13,21 +13,13 @@ import ProjectCard from "./ProjectCard";
 import BlogCard from "./BlogCard";
 import {
   LearnMoreChevron,
-  MatrixLoader,
   PopNumber,
   RevealText,
   ShimmerText,
-  ThinkingStates,
   TiltSurface,
 } from "./motion/primitives";
 import { useToast } from "./motion/toast-provider";
 import { TransitionLink } from "./motion/page-transition";
-
-const SNAPSHOT_SIGNALS = [
-  "Architecting multi-agent systems",
-  "Shipping voice agents with memory",
-  "Leading 3 AI-native delivery squads",
-];
 
 interface HomeHubProps {
   featuredProjects: Project[];
@@ -175,7 +167,7 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
         </div>
 
         {/* Right Hero Focal Lens — Prominent Portrait + Candidate Snapshot GlassCard */}
-        <div className="space-y-3 lg:col-span-5">
+        <div className="lg:col-span-5">
           <GlassCard
             blur={5}
             tint={0.54}
@@ -271,16 +263,6 @@ export default function HomeHub({ featuredProjects, recentPosts }: HomeHubProps)
               </TransitionLink>
             </div>
           </GlassCard>
-
-          {/* Live AI status strip placed outside GlassCard so ThinkingStates DOM swaps never wake GlassCard's MutationObserver */}
-          <div className="moon-surface flex items-center gap-2.5 rounded-2xl px-4 py-2.5">
-            <MatrixLoader variant="orbit" rounded />
-            <ThinkingStates
-              states={SNAPSHOT_SIGNALS}
-              holdMs={2600}
-              className="font-mono text-[11px]"
-            />
-          </div>
         </div>
       </section>
 
