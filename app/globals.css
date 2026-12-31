@@ -56,7 +56,7 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -121,7 +121,7 @@ body {
 }
 
 /* Code blocks inside MDX / Markdown */
-pre {
+pre:not(.article-code-pre) {
   border-radius: 0.875rem;
   padding: 1.15rem 1.25rem;
   overflow-x: auto;
@@ -264,6 +264,134 @@ pre code {
   font-weight: 600;
   color: #F4F0E8;
   background: rgba(58, 64, 78, 0.45);
+}
+
+/* Interactive Article Reader: TOC Grid Accordion, Prose Refinements & Moon Haze Syntax Tokens */
+.article-toc-subs {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease;
+}
+
+.article-toc-subs[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.article-toc-subs > div {
+  overflow: hidden;
+}
+
+.article-prose {
+  font-size: 1.035rem;
+  line-height: 1.82;
+}
+
+.article-prose > :first-child {
+  margin-top: 0;
+}
+
+.article-prose > :last-child {
+  margin-bottom: 0;
+}
+
+.article-prose a.article-heading-anchor {
+  text-decoration: none;
+}
+
+.article-prose table {
+  margin: 0;
+}
+
+.article-prose th {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #E2D8C7;
+  background: rgba(58, 64, 78, 0.45);
+}
+
+.article-prose th,
+.article-prose td {
+  border-color: rgba(226, 216, 199, 0.12);
+}
+
+/* Highlight.js token palette calibrated to Moon Haze dark code surfaces (#181D28) */
+.hljs {
+  display: block;
+  background: transparent;
+  color: #E8E3D9;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: #7D8494;
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-meta .hljs-keyword {
+  color: #E2D8C7;
+  font-weight: 500;
+}
+
+.hljs-string,
+.hljs-doctag,
+.hljs-template-variable,
+.hljs-addition {
+  color: #B8CEB6;
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-symbol,
+.hljs-bullet {
+  color: #D9B78A;
+}
+
+.hljs-title,
+.hljs-section,
+.hljs-function,
+.hljs-title.function_ {
+  color: #A8C5E8;
+}
+
+.hljs-built_in,
+.hljs-type,
+.hljs-title.class_,
+.hljs-class .hljs-title {
+  color: #C9B8E6;
+}
+
+.hljs-attr,
+.hljs-attribute,
+.hljs-variable,
+.hljs-params,
+.hljs-property {
+  color: #D6D0C4;
+}
+
+.hljs-meta,
+.hljs-punctuation,
+.hljs-operator {
+  color: #9DA3B0;
+}
+
+.hljs-deletion {
+  color: #E39C9C;
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: 600;
 }
 
 /* Custom subtle scrollbar */
