@@ -387,12 +387,12 @@ export default function ArticleRail({
       {/* Desktop sticky left rail */}
       <aside
         aria-label="Article outline and actions"
-        className="hidden lg:sticky lg:top-24 lg:flex lg:min-h-[calc(100dvh-7.5rem)] lg:flex-col lg:pr-4"
+        className="hidden lg:sticky lg:top-24 lg:flex lg:max-h-[calc(100dvh-7.5rem)] lg:min-h-[calc(100dvh-7.5rem)] lg:flex-col lg:pr-4"
       >
         {/* Dynamic Sticky Title (appears smoothly after scrolling past hero) */}
         <div
           aria-hidden={!scrollState.showRailTitle}
-          className={`overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`shrink-0 overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             scrollState.showRailTitle
               ? "mb-6 max-h-28 translate-y-0 opacity-100"
               : "pointer-events-none mb-0 max-h-0 -translate-y-1 opacity-0"
@@ -415,7 +415,10 @@ export default function ArticleRail({
 
         {/* TREE Interactive Table of Contents */}
         {sections.length > 0 && (
-          <nav aria-label="Table of contents" className="mb-8">
+          <nav
+            aria-label="Table of contents"
+            className="mb-6 min-h-0 shrink overflow-y-auto pr-1"
+          >
             <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#8F94A0]">
               TREE
             </p>
@@ -496,7 +499,7 @@ export default function ArticleRail({
 
         {/* 28-Character ASCII Reading Progress Bar + Read Time */}
         <div
-          className="border-t border-[#E2D8C7]/12 pt-5 font-mono"
+          className="shrink-0 border-t border-[#E2D8C7]/12 pt-5 font-mono"
           aria-label={`Reading progress ${percent} percent`}
         >
           <div
@@ -513,7 +516,7 @@ export default function ArticleRail({
         </div>
 
         {/* Bottom-Anchored SHARE Actions */}
-        <div className="mt-auto pt-8">
+        <div className="mt-auto shrink-0 pt-6">
           <div className="border-t border-[#E2D8C7]/12 pt-5">
             <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#8F94A0]">
               SHARE
