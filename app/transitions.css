@@ -587,8 +587,22 @@
   transform: translate(0, var(--tt-distance)) scale(var(--tt-scale));
 }
 
-.t-tt-wrap:hover .t-tt,
-.t-tt-wrap:focus-within .t-tt,
+@media (hover: hover) {
+  .t-tt-wrap:hover .t-tt {
+    transform: translate(-50%, 0) scale(1);
+    opacity: 1;
+    transition:
+      transform var(--tt-in-dur) var(--tt-in-ease) var(--tt-delay),
+      opacity var(--tt-in-dur) var(--tt-in-ease) var(--tt-delay);
+  }
+
+  .t-tt-wrap:hover .t-tt[data-placement="top-end"],
+  .t-tt-wrap:hover .t-tt[data-placement="bottom-start"] {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+.t-tt-wrap:has(:focus-visible) .t-tt,
 .t-tt-wrap[data-open="true"] .t-tt {
   transform: translate(-50%, 0) scale(1);
   opacity: 1;
@@ -597,11 +611,9 @@
     opacity var(--tt-in-dur) var(--tt-in-ease) var(--tt-delay);
 }
 
-.t-tt-wrap:hover .t-tt[data-placement="top-end"],
-.t-tt-wrap:focus-within .t-tt[data-placement="top-end"],
+.t-tt-wrap:has(:focus-visible) .t-tt[data-placement="top-end"],
 .t-tt-wrap[data-open="true"] .t-tt[data-placement="top-end"],
-.t-tt-wrap:hover .t-tt[data-placement="bottom-start"],
-.t-tt-wrap:focus-within .t-tt[data-placement="bottom-start"],
+.t-tt-wrap:has(:focus-visible) .t-tt[data-placement="bottom-start"],
 .t-tt-wrap[data-open="true"] .t-tt[data-placement="bottom-start"] {
   transform: translate(0, 0) scale(1);
 }
