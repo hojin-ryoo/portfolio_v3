@@ -19,8 +19,14 @@ function extractNodeText(node: ReactNode): string {
   if (Array.isArray(node)) {
     return node.map(extractNodeText).join("");
   }
-  if (isValidElement<{ children?: ReactNode }>(node)) {
-    return extractNodeText(node.props.children);
+  if (isValidElement<{ children?: ReactNode; alt?: string }>(node)) {
+    const childText = extractNodeText(node.props.children);
+    if (childText) {
+      return childText;
+    }
+    if (typeof node.props.alt === "string") {
+      return node.props.alt;
+    }
   }
   return "";
 }
