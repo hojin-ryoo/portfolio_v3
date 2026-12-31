@@ -15,6 +15,18 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [
+      {
+        source: "/blog/:slug.md",
+        destination: "/api/markdown/blog/:slug",
+      },
+      {
+        source: "/projects/:slug.md",
+        destination: "/api/markdown/projects/:slug",
+      },
+    ];
+  },
 };
 
 export default nextConfig;
