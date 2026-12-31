@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Outfit } from "next/font/google";
 import "./globals.css";
 import LayoutClient from "./components/layout-client";
+import { getFinderEntries } from "@/lib/article";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -44,12 +45,14 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const finderEntries = getFinderEntries();
+
   return (
     <html lang="en" className="dark" data-motion="force" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${outfit.variable} antialiased bg-[#222836] text-[#F4F0E8]`}
       >
-        <LayoutClient>{children}</LayoutClient>
+        <LayoutClient finderEntries={finderEntries}>{children}</LayoutClient>
       </body>
     </html>
   );

@@ -1,8 +1,10 @@
 "use client";
 
+import type { FinderEntry } from "@/lib/article";
 import Navigation from "./Navigation";
 import Footer from "./Footer";
 import MoonHazeBackdrop from "./moon-haze-backdrop";
+import FinderPalette from "./article/FinderPalette";
 import { ToastProvider } from "./motion/toast-provider";
 import {
   PageSlideTransition,
@@ -12,8 +14,10 @@ import { QuickActionsDock } from "./motion/quick-actions-dock";
 
 export default function LayoutClient({
   children,
+  finderEntries,
 }: Readonly<{
   children: React.ReactNode;
+  finderEntries: FinderEntry[];
 }>) {
   return (
     <ToastProvider>
@@ -26,6 +30,7 @@ export default function LayoutClient({
           </main>
           <Footer />
           <QuickActionsDock />
+          <FinderPalette entries={finderEntries} />
         </div>
       </RouteTransitionProvider>
     </ToastProvider>

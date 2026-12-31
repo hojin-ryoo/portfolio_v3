@@ -56,6 +56,24 @@ function XIcon() {
   );
 }
 
+function SearchIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="size-3.5"
+    >
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </svg>
+  );
+}
+
 export default function Navigation() {
   const pathname = usePathname();
   const { navigate, pendingPath } = useRouteTransition();
@@ -74,6 +92,11 @@ export default function Navigation() {
     e.preventDefault();
     if (closeDrawer) setIsMenuOpen(false);
     navigate(href);
+  };
+
+  const openFinder = () => {
+    setIsMenuOpen(false);
+    window.dispatchEvent(new CustomEvent("open-finder-palette"));
   };
 
   return (
@@ -110,8 +133,18 @@ export default function Navigation() {
           />
         </nav>
 
-        {/* Right External Channels — Liquid Glass Unified Button Group */}
+        {/* Right External Channels — Finder Trigger + Liquid Glass Unified Button Group */}
         <div className="hidden items-center gap-2.5 md:flex">
+          <button
+            type="button"
+            onClick={openFinder}
+            aria-label="Open Finder search (Command K)"
+            className="inline-flex items-center gap-2 rounded-full border border-[#E2D8C7]/16 bg-[#222836]/65 px-3 py-2 font-mono text-[11px] text-[#C2BEB6] shadow-[0_12px_36px_rgba(10,13,20,0.45)] backdrop-blur-xl transition-colors hover:border-[#E2D8C7]/35 hover:text-[#F4F0E8] cursor-pointer"
+          >
+            <SearchIcon />
+            <kbd className="text-[10px] tracking-wider text-[#E2D8C7]">⌘K</kbd>
+          </button>
+
           <GlassButtonGroup
             aria-label="Social channels"
             material="clear"
@@ -163,8 +196,17 @@ export default function Navigation() {
           </GlassButtonGroup>
         </div>
 
-        {/* Mobile Menu Trigger (Stream 02: plus-menu-morph) */}
+        {/* Mobile Finder + Menu Trigger (Stream 02: plus-menu-morph) */}
         <div className="flex items-center gap-2 md:hidden">
+          <button
+            type="button"
+            onClick={openFinder}
+            aria-label="Open Finder search"
+            className="inline-flex items-center justify-center rounded-full border border-[#E2D8C7]/20 bg-[#1B202C]/85 px-3 py-2 font-mono text-xs text-[#E2D8C7] shadow-[0_10px_28px_rgba(8,10,16,0.45)] backdrop-blur-xl transition-colors hover:border-[#E2D8C7]/45 hover:text-white cursor-pointer"
+          >
+            <SearchIcon />
+          </button>
+
           <button
             type="button"
             onClick={() => setIsMenuOpen((prev) => !prev)}
