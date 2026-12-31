@@ -112,7 +112,7 @@ export default function Navigation() {
             href="/"
             onClick={handleLinkClick("/")}
             aria-label={`${PROFILE.name} — Home`}
-            className="group inline-flex size-11 items-center justify-center rounded-full border border-[#E2D8C7]/20 bg-[#181D28]/85 shadow-[0_12px_36px_rgba(10,13,20,0.48),inset_0_1px_0_rgba(226,216,199,0.12)] backdrop-blur-xl transition-all duration-200 hover:border-[#E2D8C7]/45 hover:shadow-[0_0_24px_rgba(226,216,199,0.16),0_12px_36px_rgba(10,13,20,0.55)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E2D8C7]/60"
+            className="group inline-flex size-11 items-center justify-center rounded-full border border-[#E2D8C7]/35 bg-[#0E131D]/95 shadow-[0_12px_36px_rgba(6,8,14,0.68),0_0_20px_rgba(226,216,199,0.1),inset_0_1px_0_rgba(247,243,236,0.18)] backdrop-blur-xl transition-all duration-200 hover:border-[#E2D8C7]/70 hover:shadow-[0_0_28px_rgba(226,216,199,0.24),0_12px_36px_rgba(6,8,14,0.75)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E2D8C7]/75"
           >
             <HalftoneMoonIcon size={38} />
           </Link>

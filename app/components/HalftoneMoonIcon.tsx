@@ -194,7 +194,7 @@ export default function HalftoneMoonIcon({
         width={size}
         height={size}
         aria-hidden="true"
-        style={{ width: size, height: size }}
+        style={{ width: size, height: size, imageRendering: "pixelated" }}
         className="relative z-10 block"
       />
     </span>
