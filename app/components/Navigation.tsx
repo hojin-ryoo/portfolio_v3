@@ -12,6 +12,7 @@ import {
 import { PROFILE } from "@/lib/profile";
 import { Tooltip } from "./motion/primitives";
 import { useRouteTransition } from "./motion/page-transition";
+import HalftoneMoonIcon from "./HalftoneMoonIcon";
 
 type NavRoute = "/" | "/about" | "/projects" | "/blog" | "/contact";
 
@@ -105,20 +106,17 @@ export default function Navigation() {
       className="t-site-header sticky top-0 z-50 px-4 pt-4 sm:px-6 lg:px-8"
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
-        {/* Identity Wordmark */}
-        <Link
-          href="/"
-          onClick={handleLinkClick("/")}
-          className="group inline-flex items-center gap-2.5 rounded-full border border-[#E2D8C7]/15 bg-[#222836]/65 px-4 py-2 backdrop-blur-xl transition-colors hover:border-[#E2D8C7]/35"
-        >
-          <span className="size-2 rounded-full bg-[#E2D8C7] shadow-[0_0_12px_rgba(226,216,199,0.75)]" />
-          <span className="font-[family-name:var(--font-outfit)] text-sm font-semibold tracking-tight text-[#F4F0E8]">
-            {PROFILE.name}
-          </span>
-          <span className="hidden font-mono text-[11px] uppercase tracking-widest text-[#A19E99] sm:inline">
-            AI · Hub
-          </span>
-        </Link>
+        {/* Procedural Halftone Moon Brand Mark */}
+        <Tooltip content={`${PROFILE.name} · Home`} placement="bottom-start">
+          <Link
+            href="/"
+            onClick={handleLinkClick("/")}
+            aria-label={`${PROFILE.name} — Home`}
+            className="group inline-flex size-11 items-center justify-center rounded-full border border-[#E2D8C7]/20 bg-[#181D28]/85 shadow-[0_12px_36px_rgba(10,13,20,0.48),inset_0_1px_0_rgba(226,216,199,0.12)] backdrop-blur-xl transition-all duration-200 hover:border-[#E2D8C7]/45 hover:shadow-[0_0_24px_rgba(226,216,199,0.16),0_12px_36px_rgba(10,13,20,0.55)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E2D8C7]/60"
+          >
+            <HalftoneMoonIcon size={38} />
+          </Link>
+        </Tooltip>
 
         {/* Center Desktop Navigation — Liquid Glass Traveling Lens Tabs */}
         <nav aria-label="Primary" className="hidden md:block">

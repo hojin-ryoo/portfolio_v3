@@ -223,7 +223,7 @@ export function ShimmerText({ text, className = "" }: ShimmerTextProps) {
 interface TooltipProps {
   content: string;
   children: ReactNode;
-  placement?: "top" | "bottom" | "top-end";
+  placement?: "top" | "bottom" | "top-end" | "bottom-start";
   className?: string;
 }
 

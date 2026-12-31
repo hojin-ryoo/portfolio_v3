@@ -574,6 +574,13 @@
   transform: translate(-50%, calc(var(--tt-distance) * -1)) scale(var(--tt-scale));
 }
 
+.t-tt[data-placement="bottom-start"] {
+  bottom: auto;
+  top: calc(100% + 10px);
+  left: 0;
+  transform: translate(0, calc(var(--tt-distance) * -1)) scale(var(--tt-scale));
+}
+
 .t-tt[data-placement="top-end"] {
   left: auto;
   right: 0;
@@ -592,7 +599,10 @@
 
 .t-tt-wrap:hover .t-tt[data-placement="top-end"],
 .t-tt-wrap:focus-within .t-tt[data-placement="top-end"],
-.t-tt-wrap[data-open="true"] .t-tt[data-placement="top-end"] {
+.t-tt-wrap[data-open="true"] .t-tt[data-placement="top-end"],
+.t-tt-wrap:hover .t-tt[data-placement="bottom-start"],
+.t-tt-wrap:focus-within .t-tt[data-placement="bottom-start"],
+.t-tt-wrap[data-open="true"] .t-tt[data-placement="bottom-start"] {
   transform: translate(0, 0) scale(1);
 }
 
