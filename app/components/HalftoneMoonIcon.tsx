@@ -2,6 +2,7 @@
 
 import {
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type PointerEvent as ReactPointerEvent,
@@ -25,6 +26,9 @@ interface LightAnimationState {
   targetHover: number;
 }
 
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
 function prefersReducedMotion(): boolean {
   if (typeof window === "undefined") {
     return false;
@@ -38,7 +42,7 @@ export default function HalftoneMoonIcon({
 }: HalftoneMoonIconProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const rafRef = useRef<number>(0);
-  const [ready, setReady] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
 
   const stateRef = useRef<LightAnimationState>({
     azimuth: RESTING_MOON_LIGHT.azimuth,
@@ -51,7 +55,7 @@ export default function HalftoneMoonIcon({
 
   const drawCurrentFrame = useRef<() => void>(() => {});
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) {
       return;
@@ -83,8 +87,8 @@ export default function HalftoneMoonIcon({
     syncBackingStore();
     draw();
 
-    const frameReady = window.requestAnimationFrame(() => {
-      setReady(true);
+    const markHydrated = window.requestAnimationFrame(() => {
+      setHydrated(true);
     });
 
     const handleResize = () => {
@@ -94,7 +98,7 @@ export default function HalftoneMoonIcon({
 
     window.addEventListener("resize", handleResize, { passive: true });
     return () => {
-      window.cancelAnimationFrame(frameReady);
+      window.cancelAnimationFrame(markHydrated);
       window.cancelAnimationFrame(rafRef.current);
       rafRef.current = 0;
       window.removeEventListener("resize", handleResize);
@@ -170,12 +174,12 @@ export default function HalftoneMoonIcon({
       style={{ width: size, height: size }}
       className={`relative inline-flex shrink-0 items-center justify-center ${className}`}
     >
-      {/* Static vector fallback for instant SSR first paint */}
-      {!ready && (
+      {/* Static vector fallback shown only prior to canvas hydration */}
+      {!hydrated && (
         <svg
           viewBox="0 0 38 38"
           aria-hidden="true"
-          className="absolute inset-0 size-full"
+          className="pointer-events-none absolute inset-0 size-full"
         >
           <circle cx="19" cy="19" r="14.5" fill="#181D28" stroke="#E2D8C7" strokeOpacity="0.22" />
           <path
@@ -191,9 +195,7 @@ export default function HalftoneMoonIcon({
         height={size}
         aria-hidden="true"
         style={{ width: size, height: size }}
-        className={`block transition-opacity duration-200 ${
-          ready ? "opacity-100" : "opacity-0"
-        }`}
+        className="relative z-10 block"
       />
     </span>
   );
