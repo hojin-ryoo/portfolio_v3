@@ -4,7 +4,6 @@ import ArticleProse from "./ArticleProse";
 import ArticleRail, {
   ArticleMobileShare,
   ArticleMobileTree,
-  FinderHintButton,
 } from "./ArticleRail";
 
 export interface ArticleReaderProps {
@@ -144,8 +143,6 @@ export default function ArticleReader({ document }: ArticleReaderProps) {
           <span aria-hidden="true">←</span>
           <span>{document.backLabel}</span>
         </TransitionLink>
-
-        <FinderHintButton />
       </div>
 
       {/* 12-column editorial hero */}

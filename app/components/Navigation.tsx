@@ -131,17 +131,18 @@ export default function Navigation() {
           />
         </nav>
 
-        {/* Right External Channels — Finder Trigger + Liquid Glass Unified Button Group */}
+        {/* Right External Channels — Search Trigger + Liquid Glass Unified Button Group */}
         <div className="hidden items-center gap-2.5 md:flex">
-          <button
-            type="button"
-            onClick={openFinder}
-            aria-label="Open Finder search (Command K)"
-            className="inline-flex items-center gap-2 rounded-full border border-[#E2D8C7]/16 bg-[#222836]/65 px-3 py-2 font-mono text-[11px] text-[#C2BEB6] shadow-[0_12px_36px_rgba(10,13,20,0.45)] backdrop-blur-xl transition-colors hover:border-[#E2D8C7]/35 hover:text-[#F4F0E8] cursor-pointer"
-          >
-            <SearchIcon />
-            <kbd className="text-[10px] tracking-wider text-[#E2D8C7]">⌘K</kbd>
-          </button>
+          <Tooltip content="Search" placement="bottom">
+            <button
+              type="button"
+              onClick={openFinder}
+              aria-label="Search"
+              className="inline-flex size-9 items-center justify-center rounded-full border border-[#E2D8C7]/16 bg-[#222836]/65 text-[#E2D8C7]/85 shadow-[0_12px_36px_rgba(10,13,20,0.45)] backdrop-blur-xl transition-colors hover:border-[#E2D8C7]/35 hover:text-white cursor-pointer"
+            >
+              <SearchIcon />
+            </button>
+          </Tooltip>
 
           <GlassButtonGroup
             aria-label="Social channels"

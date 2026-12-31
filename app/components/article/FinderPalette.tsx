@@ -414,7 +414,7 @@ export default function FinderPalette({ entries }: FinderPaletteProps) {
             </span>
             <span aria-hidden="true">·</span>
             <span>
-              <kbd className="font-mono text-[11px] text-[#C2BEB6]">⌘K</kbd> toggles
+              <kbd className="font-mono text-[11px] text-[#C2BEB6]">Esc</kbd> closes
             </span>
           </span>
           <span className="font-mono text-[11px] tabular-nums text-[#A19E99]">

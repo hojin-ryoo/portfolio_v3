@@ -62,30 +62,6 @@ function scrollToHeading(id: string) {
   window.history.replaceState(null, "", `#${id}`);
 }
 
-export function FinderHintButton() {
-  const handleClick = () => {
-    window.dispatchEvent(new CustomEvent("open-finder-palette"));
-  };
-
-  return (
-    <button
-      type="button"
-      onClick={handleClick}
-      className="inline-flex items-center gap-2 rounded-full border border-[#E2D8C7]/15 bg-[#181D28]/70 px-3.5 py-1.5 text-xs text-[#C2BEB6] backdrop-blur-md transition-colors hover:border-[#E2D8C7]/35 hover:text-[#F4F0E8] cursor-pointer"
-    >
-      <span className="hidden sm:inline">Press</span>
-      <kbd className="rounded border border-[#E2D8C7]/20 bg-[#222836] px-1.5 py-0.5 font-mono text-[10px] text-[#E2D8C7]">
-        ⌘K
-      </kbd>
-      <span className="hidden sm:inline">or</span>
-      <kbd className="hidden rounded border border-[#E2D8C7]/20 bg-[#222836] px-1.5 py-0.5 font-mono text-[10px] text-[#E2D8C7] sm:inline">
-        /
-      </kbd>
-      <span>to search</span>
-    </button>
-  );
-}
-
 export function ArticleMobileTree({
   sections,
 }: {
