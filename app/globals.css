@@ -286,8 +286,8 @@ pre code {
 }
 
 .article-prose {
-  font-size: 1.035rem;
-  line-height: 1.82;
+  font-size: 1.025rem;
+  line-height: 1.8;
 }
 
 .article-prose > :first-child {
@@ -307,11 +307,8 @@ pre code {
 }
 
 .article-prose th {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #E2D8C7;
+  font-weight: 600;
+  color: #F4F0E8;
   background: rgba(58, 64, 78, 0.45);
 }
 

@@ -71,14 +71,14 @@ export function FinderHintButton() {
     <button
       type="button"
       onClick={handleClick}
-      className="inline-flex items-center gap-2 rounded-full border border-[#E2D8C7]/15 bg-[#181D28]/70 px-3.5 py-1.5 font-mono text-[11px] text-[#A19E99] backdrop-blur-md transition-colors hover:border-[#E2D8C7]/35 hover:text-[#F4F0E8] cursor-pointer"
+      className="inline-flex items-center gap-2 rounded-full border border-[#E2D8C7]/15 bg-[#181D28]/70 px-3.5 py-1.5 text-xs text-[#C2BEB6] backdrop-blur-md transition-colors hover:border-[#E2D8C7]/35 hover:text-[#F4F0E8] cursor-pointer"
     >
       <span className="hidden sm:inline">Press</span>
-      <kbd className="rounded border border-[#E2D8C7]/20 bg-[#222836] px-1.5 py-0.5 text-[10px] text-[#E2D8C7]">
+      <kbd className="rounded border border-[#E2D8C7]/20 bg-[#222836] px-1.5 py-0.5 font-mono text-[10px] text-[#E2D8C7]">
         ⌘K
       </kbd>
       <span className="hidden sm:inline">or</span>
-      <kbd className="hidden rounded border border-[#E2D8C7]/20 bg-[#222836] px-1.5 py-0.5 text-[10px] text-[#E2D8C7] sm:inline">
+      <kbd className="hidden rounded border border-[#E2D8C7]/20 bg-[#222836] px-1.5 py-0.5 font-mono text-[10px] text-[#E2D8C7] sm:inline">
         /
       </kbd>
       <span>to search</span>
@@ -109,11 +109,13 @@ export function ArticleMobileTree({
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
-        className="flex w-full items-center justify-between px-4 py-3 font-mono text-xs uppercase tracking-[0.18em] text-[#E2D8C7] cursor-pointer"
+        className="flex w-full items-center justify-between px-4 py-3 text-xs text-[#E2D8C7] cursor-pointer"
       >
         <span className="flex items-center gap-2">
-          <span className="text-[#8F94A0]">TREE</span>
-          <span className="text-[11px] normal-case tracking-normal text-[#A19E99]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A19E99]">
+            TREE
+          </span>
+          <span className="text-xs text-[#C2BEB6]">
             ({sections.length} {sections.length === 1 ? "section" : "sections"})
           </span>
         </span>
@@ -133,15 +135,15 @@ export function ArticleMobileTree({
             aria-label="Article table of contents"
             className="border-t border-[#E2D8C7]/12 px-4 py-3"
           >
-            <ul className="space-y-2 font-mono text-xs">
+            <ul className="space-y-2 text-[13px] leading-snug">
               {sections.map((section) => (
                 <li key={section.id}>
                   <a
                     href={`#${section.id}`}
                     onClick={handleJump(section.id)}
-                    className="flex items-start gap-1.5 text-[#C2BEB6] transition-colors hover:text-[#F4F0E8]"
+                    className="flex items-start gap-2 text-[#D2CEC6] transition-colors hover:text-[#F4F0E8]"
                   >
-                    <span aria-hidden="true" className="text-[#747883]">
+                    <span aria-hidden="true" className="font-mono text-xs text-[#747883]">
                       └
                     </span>
                     <span>{section.text}</span>
@@ -153,7 +155,7 @@ export function ArticleMobileTree({
                           <a
                             href={`#${sub.id}`}
                             onClick={handleJump(sub.id)}
-                            className="block text-[11px] text-[#8F94A0] transition-colors hover:text-[#E2D8C7]"
+                            className="block text-xs text-[#A19E99] transition-colors hover:text-[#E2D8C7]"
                           >
                             {sub.text}
                           </a>
@@ -187,17 +189,17 @@ export function ArticleMobileShare({
       aria-label="Share article"
       className="mt-12 border-t border-[#E2D8C7]/14 pt-6 lg:hidden"
     >
-      <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#8F94A0]">
+      <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#A19E99]">
         SHARE
       </p>
-      <div className="flex flex-wrap gap-x-5 gap-y-2.5 font-mono text-xs text-[#A19E99]">
+      <div className="flex flex-wrap gap-x-5 gap-y-2.5 text-[13px] text-[#C2BEB6]">
         <a
           href={xUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 transition-colors hover:text-[#F4F0E8]"
         >
-          <span aria-hidden="true" className="text-[#747883]">
+          <span aria-hidden="true" className="font-mono text-xs text-[#747883]">
             └
           </span>
           <span>X.com</span>
@@ -208,7 +210,7 @@ export function ArticleMobileShare({
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 transition-colors hover:text-[#F4F0E8]"
         >
-          <span aria-hidden="true" className="text-[#747883]">
+          <span aria-hidden="true" className="font-mono text-xs text-[#747883]">
             └
           </span>
           <span>LinkedIn</span>
@@ -217,7 +219,7 @@ export function ArticleMobileShare({
           href={emailUrl}
           className="inline-flex items-center gap-1.5 transition-colors hover:text-[#F4F0E8]"
         >
-          <span aria-hidden="true" className="text-[#747883]">
+          <span aria-hidden="true" className="font-mono text-xs text-[#747883]">
             └
           </span>
           <span>Email</span>
@@ -227,7 +229,7 @@ export function ArticleMobileShare({
           idleLabel="Copy URL"
           copiedLabel="Copied"
           prefix="└"
-          className="text-[#A19E99] transition-colors hover:text-[#F4F0E8]"
+          className="text-[#C2BEB6] transition-colors hover:text-[#F4F0E8]"
         />
         <CopySwapButton
           text={rawMarkdown}
@@ -235,7 +237,7 @@ export function ArticleMobileShare({
           idleLabel="Copy markdown"
           copiedLabel="Copied"
           prefix="└"
-          className="text-[#A19E99] transition-colors hover:text-[#F4F0E8]"
+          className="text-[#C2BEB6] transition-colors hover:text-[#F4F0E8]"
         />
       </div>
     </section>
@@ -419,10 +421,10 @@ export default function ArticleRail({
             aria-label="Table of contents"
             className="mb-6 min-h-0 shrink overflow-y-auto pr-1"
           >
-            <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#8F94A0]">
+            <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#A19E99]">
               TREE
             </p>
-            <ul className="space-y-1.5 font-mono text-xs leading-relaxed">
+            <ul className="space-y-1.5 text-[13px] leading-snug">
               {sections.map((section) => {
                 const isActiveSection = scrollState.activeSectionId === section.id;
                 const hasChildren = section.children.length > 0;
@@ -438,15 +440,15 @@ export default function ArticleRail({
                           ? "location"
                           : undefined
                       }
-                      className={`group flex items-start gap-1.5 py-0.5 transition-colors ${
+                      className={`group flex items-start gap-2 py-0.5 transition-colors ${
                         isActiveSection
-                          ? "text-[#F4F0E8]"
-                          : "text-[#A19E99] hover:text-[#F4F0E8]"
+                          ? "font-medium text-[#F4F0E8]"
+                          : "text-[#B6B2AA] hover:text-[#F4F0E8]"
                       }`}
                     >
                       <span
                         aria-hidden="true"
-                        className={`select-none transition-colors ${
+                        className={`select-none font-mono text-xs transition-colors ${
                           isActiveSection
                             ? "text-[#E2D8C7]"
                             : "text-[#5E6472] group-hover:text-[#A19E99]"
@@ -475,9 +477,9 @@ export default function ArticleRail({
                                     onClick={handleHeadingClick(sub.id)}
                                     tabIndex={isActiveSection ? 0 : -1}
                                     aria-current={isActiveSub ? "location" : undefined}
-                                    className={`block py-0.5 text-[11px] leading-snug transition-colors ${
+                                    className={`block py-0.5 text-xs leading-snug transition-colors ${
                                       isActiveSub
-                                        ? "text-[#E2D8C7]"
+                                        ? "font-medium text-[#E2D8C7]"
                                         : "text-[#8F94A0] hover:text-[#F4F0E8]"
                                     }`}
                                   >
@@ -518,20 +520,20 @@ export default function ArticleRail({
         {/* Bottom-Anchored SHARE Actions */}
         <div className="mt-auto shrink-0 pt-6">
           <div className="border-t border-[#E2D8C7]/12 pt-5">
-            <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#8F94A0]">
+            <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#A19E99]">
               SHARE
             </p>
-            <ul className="space-y-1.5 font-mono text-xs text-[#A19E99]">
+            <ul className="space-y-1.5 text-[13px] text-[#B6B2AA]">
               <li>
                 <a
                   href={xUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-1.5 transition-colors hover:text-[#F4F0E8]"
+                  className="group inline-flex items-center gap-2 transition-colors hover:text-[#F4F0E8]"
                 >
                   <span
                     aria-hidden="true"
-                    className="text-[#747883] transition-colors group-hover:text-[#E2D8C7]/80"
+                    className="font-mono text-xs text-[#747883] transition-colors group-hover:text-[#E2D8C7]/80"
                   >
                     └
                   </span>
@@ -543,11 +545,11 @@ export default function ArticleRail({
                   href={linkedInUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-1.5 transition-colors hover:text-[#F4F0E8]"
+                  className="group inline-flex items-center gap-2 transition-colors hover:text-[#F4F0E8]"
                 >
                   <span
                     aria-hidden="true"
-                    className="text-[#747883] transition-colors group-hover:text-[#E2D8C7]/80"
+                    className="font-mono text-xs text-[#747883] transition-colors group-hover:text-[#E2D8C7]/80"
                   >
                     └
                   </span>
@@ -557,11 +559,11 @@ export default function ArticleRail({
               <li>
                 <a
                   href={emailUrl}
-                  className="group inline-flex items-center gap-1.5 transition-colors hover:text-[#F4F0E8]"
+                  className="group inline-flex items-center gap-2 transition-colors hover:text-[#F4F0E8]"
                 >
                   <span
                     aria-hidden="true"
-                    className="text-[#747883] transition-colors group-hover:text-[#E2D8C7]/80"
+                    className="font-mono text-xs text-[#747883] transition-colors group-hover:text-[#E2D8C7]/80"
                   >
                     └
                   </span>
@@ -574,7 +576,7 @@ export default function ArticleRail({
                   idleLabel="Copy URL"
                   copiedLabel="Copied"
                   prefix="└"
-                  className="text-[#A19E99] transition-colors hover:text-[#F4F0E8]"
+                  className="text-[#B6B2AA] transition-colors hover:text-[#F4F0E8]"
                 />
               </li>
               <li>
@@ -584,7 +586,7 @@ export default function ArticleRail({
                   idleLabel="Copy markdown"
                   copiedLabel="Copied"
                   prefix="└"
-                  className="text-[#A19E99] transition-colors hover:text-[#F4F0E8]"
+                  className="text-[#B6B2AA] transition-colors hover:text-[#F4F0E8]"
                 />
               </li>
             </ul>

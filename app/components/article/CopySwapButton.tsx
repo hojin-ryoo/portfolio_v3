@@ -111,7 +111,7 @@ export default function CopySwapButton({
       {prefix && (
         <span
           aria-hidden="true"
-          className={`select-none transition-colors duration-200 ${
+          className={`select-none font-mono text-xs transition-colors duration-200 ${
             isActive ? "text-[#E2D8C7]" : "text-[#747883] group-hover:text-[#E2D8C7]/80"
           }`}
         >
@@ -147,7 +147,7 @@ export default function CopySwapButton({
         onClick={handleAnchorClick}
         aria-label={ariaLabel ?? idleLabel}
         data-copy-state={state}
-        className={`group inline-flex items-center gap-1.5 cursor-pointer ${className}`}
+        className={`group inline-flex items-center gap-2 cursor-pointer ${className}`}
       >
         {content}
       </a>
@@ -160,7 +160,7 @@ export default function CopySwapButton({
       onClick={() => void triggerCopy()}
       aria-label={ariaLabel ?? idleLabel}
       data-copy-state={state}
-      className={`group inline-flex items-center gap-1.5 cursor-pointer ${className}`}
+      className={`group inline-flex items-center gap-2 cursor-pointer ${className}`}
     >
       {content}
     </button>

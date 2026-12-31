@@ -93,7 +93,7 @@ function ArticleKindMeta({ document }: { document: ArticleDocument }) {
           )}
 
           {(document.githubUrl || document.liveUrl) && (
-            <div className="mt-6 flex flex-wrap items-center gap-4 font-mono text-xs">
+            <div className="mt-6 flex flex-wrap items-center gap-3 text-xs font-medium">
               {document.githubUrl && (
                 <a
                   href={document.githubUrl}
@@ -102,7 +102,9 @@ function ArticleKindMeta({ document }: { document: ArticleDocument }) {
                   className="inline-flex items-center gap-1.5 rounded-full border border-[#E2D8C7]/25 bg-[#181D28]/75 px-3.5 py-1.5 text-[#E2D8C7] transition-colors hover:border-[#E2D8C7]/50 hover:text-white"
                 >
                   <span>GitHub Repository</span>
-                  <span aria-hidden="true">↗</span>
+                  <span aria-hidden="true" className="font-mono text-[11px]">
+                    ↗
+                  </span>
                 </a>
               )}
               {document.liveUrl && (
@@ -113,7 +115,9 @@ function ArticleKindMeta({ document }: { document: ArticleDocument }) {
                   className="inline-flex items-center gap-1.5 rounded-full border border-[#E2D8C7]/25 bg-[#E2D8C7]/12 px-3.5 py-1.5 text-[#F4F0E8] transition-colors hover:border-[#E2D8C7]/50 hover:bg-[#E2D8C7]/20"
                 >
                   <span>Live Demo</span>
-                  <span aria-hidden="true">↗</span>
+                  <span aria-hidden="true" className="font-mono text-[11px]">
+                    ↗
+                  </span>
                 </a>
               )}
             </div>
@@ -167,11 +171,11 @@ export default function ArticleReader({ document }: ArticleReaderProps) {
           {/* Structured metadata grid */}
           <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-[#E2D8C7]/12 pt-6 sm:grid-cols-4">
             <div>
-              <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8F94A0]">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#A19E99]">
                 AUTHOR
               </dt>
-              <dd className="mt-1.5 flex items-baseline gap-1.5 font-mono text-xs text-[#F4F0E8]">
-                <span aria-hidden="true" className="text-[#E2D8C7]/70">
+              <dd className="mt-1.5 flex items-baseline gap-1.5 text-sm font-medium text-[#F4F0E8]">
+                <span aria-hidden="true" className="font-mono text-xs text-[#E2D8C7]/70">
                   └
                 </span>
                 <span>{document.author}</span>
@@ -179,11 +183,11 @@ export default function ArticleReader({ document }: ArticleReaderProps) {
             </div>
 
             <div>
-              <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8F94A0]">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#A19E99]">
                 CATEGORY
               </dt>
-              <dd className="mt-1.5 flex items-baseline gap-1.5 font-mono text-xs text-[#F4F0E8]">
-                <span aria-hidden="true" className="text-[#E2D8C7]/70">
+              <dd className="mt-1.5 flex items-baseline gap-1.5 text-sm font-medium text-[#F4F0E8]">
+                <span aria-hidden="true" className="font-mono text-xs text-[#E2D8C7]/70">
                   └
                 </span>
                 <span>{document.category}</span>
@@ -191,11 +195,11 @@ export default function ArticleReader({ document }: ArticleReaderProps) {
             </div>
 
             <div>
-              <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8F94A0]">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#A19E99]">
                 PUBLISHED
               </dt>
-              <dd className="mt-1.5 flex items-baseline gap-1.5 font-mono text-xs text-[#F4F0E8]">
-                <span aria-hidden="true" className="text-[#E2D8C7]/70">
+              <dd className="mt-1.5 flex items-baseline gap-1.5 text-sm font-medium text-[#F4F0E8]">
+                <span aria-hidden="true" className="font-mono text-xs text-[#E2D8C7]/70">
                   └
                 </span>
                 {document.formattedDate ? (
@@ -207,11 +211,11 @@ export default function ArticleReader({ document }: ArticleReaderProps) {
             </div>
 
             <div>
-              <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8F94A0]">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#A19E99]">
                 READING TIME
               </dt>
-              <dd className="mt-1.5 flex items-baseline gap-1.5 font-mono text-xs text-[#F4F0E8]">
-                <span aria-hidden="true" className="text-[#E2D8C7]/70">
+              <dd className="mt-1.5 flex items-baseline gap-1.5 text-sm font-medium text-[#F4F0E8]">
+                <span aria-hidden="true" className="font-mono text-xs text-[#E2D8C7]/70">
                   └
                 </span>
                 <span>{document.readingTimeMinutes} min read</span>

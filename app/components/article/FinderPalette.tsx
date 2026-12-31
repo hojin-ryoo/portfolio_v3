@@ -235,8 +235,8 @@ export default function FinderPalette({ entries }: FinderPaletteProps) {
     >
       <div className="w-full max-w-2xl overflow-hidden rounded-2xl border border-[#E2D8C7]/24 bg-[#181D28]/95 shadow-[0_32px_90px_-16px_rgba(4,6,12,0.9),inset_0_1px_0_rgba(226,216,199,0.14)]">
         {/* Top bar */}
-        <div className="flex items-center justify-between border-b border-[#E2D8C7]/12 bg-[#222836]/75 px-4 py-3 font-mono text-[11px]">
-          <div className="flex items-center gap-2 uppercase tracking-[0.2em] text-[#E2D8C7]">
+        <div className="flex items-center justify-between border-b border-[#E2D8C7]/12 bg-[#222836]/75 px-4 py-3">
+          <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#E2D8C7]">
             <span
               aria-hidden="true"
               className="size-1.5 rounded-full bg-[#E2D8C7]"
@@ -247,20 +247,28 @@ export default function FinderPalette({ entries }: FinderPaletteProps) {
           <button
             type="button"
             onClick={closePalette}
-            className="rounded-md border border-[#E2D8C7]/15 bg-[#181D28]/70 px-2.5 py-1 text-[11px] text-[#A19E99] transition-colors hover:border-[#E2D8C7]/35 hover:text-[#F4F0E8] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#E2D8C7]/15 bg-[#181D28]/70 px-2.5 py-1 text-xs text-[#C2BEB6] transition-colors hover:border-[#E2D8C7]/35 hover:text-[#F4F0E8] cursor-pointer"
           >
-            Close (Esc)
+            <span>Close</span>
+            <kbd className="font-mono text-[10px] text-[#A19E99]">Esc</kbd>
           </button>
         </div>
 
-        {/* Terminal prompt input */}
-        <div className="flex items-center gap-2.5 border-b border-[#E2D8C7]/12 px-4 py-3.5 font-mono text-sm">
-          <span
+        {/* Search input */}
+        <div className="flex items-center gap-3 border-b border-[#E2D8C7]/12 px-4 py-3.5 text-sm">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
             aria-hidden="true"
-            className="shrink-0 select-none text-xs text-[#E2D8C7]/85"
+            className="size-4 shrink-0 text-[#E2D8C7]/75"
           >
-            hojin@hojin-ryoo.dev ·/&gt;
-          </span>
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
           <input
             ref={inputRef}
             type="text"
@@ -274,7 +282,7 @@ export default function FinderPalette({ entries }: FinderPaletteProps) {
             aria-label="Search posts, projects, and pages"
             autoComplete="off"
             spellCheck={false}
-            className="w-full min-w-0 bg-transparent text-sm text-[#F4F0E8] placeholder:text-[#747883] focus:outline-none"
+            className="w-full min-w-0 bg-transparent text-sm text-[#F4F0E8] placeholder:text-[#8F94A0] focus:outline-none"
           />
         </div>
 
@@ -282,10 +290,18 @@ export default function FinderPalette({ entries }: FinderPaletteProps) {
         <div
           role="tablist"
           aria-label="Filter by category"
-          className="flex flex-wrap items-center gap-1.5 border-b border-[#E2D8C7]/10 bg-[#1B202C]/70 px-4 py-2.5 font-mono text-[11px]"
+          className="flex flex-wrap items-center gap-1.5 border-b border-[#E2D8C7]/10 bg-[#1B202C]/70 px-4 py-2.5 text-xs"
         >
           {CATEGORIES.map((category) => {
             const isSelected = activeCategory === category;
+            const label =
+              category === "ALL"
+                ? "All"
+                : category === "PAGES"
+                  ? "Pages"
+                  : category === "WRITING"
+                    ? "Writing"
+                    : "Projects";
             return (
               <button
                 key={category}
@@ -297,13 +313,13 @@ export default function FinderPalette({ entries }: FinderPaletteProps) {
                   setSelectedIndex(0);
                   inputRef.current?.focus();
                 }}
-                className={`rounded-md border px-2.5 py-1 tracking-[0.14em] transition-colors cursor-pointer ${
+                className={`rounded-full border px-3 py-1 font-medium transition-colors cursor-pointer ${
                   isSelected
                     ? "border-[#E2D8C7]/35 bg-[#E2D8C7]/16 text-[#F4F0E8]"
-                    : "border-transparent text-[#8F94A0] hover:border-[#E2D8C7]/14 hover:text-[#E2D8C7]"
+                    : "border-transparent text-[#A19E99] hover:border-[#E2D8C7]/14 hover:text-[#E2D8C7]"
                 }`}
               >
-                {category}
+                {label}
               </button>
             );
           })}
@@ -312,7 +328,7 @@ export default function FinderPalette({ entries }: FinderPaletteProps) {
         {/* Scrollable numbered results */}
         <div className="max-h-[min(52vh,420px)] overflow-y-auto p-2">
           {filteredEntries.length === 0 ? (
-            <div className="px-4 py-10 text-center font-mono text-xs text-[#8F94A0]">
+            <div className="px-4 py-10 text-center text-sm text-[#A19E99]">
               <p>No matches for &ldquo;{query}&rdquo;.</p>
               <button
                 type="button"
@@ -322,7 +338,7 @@ export default function FinderPalette({ entries }: FinderPaletteProps) {
                   setSelectedIndex(0);
                   inputRef.current?.focus();
                 }}
-                className="mt-3 rounded-md border border-[#E2D8C7]/20 px-3 py-1.5 text-[#E2D8C7] transition-colors hover:border-[#E2D8C7]/45 hover:text-white cursor-pointer"
+                className="mt-3 rounded-full border border-[#E2D8C7]/20 px-3.5 py-1.5 text-xs font-medium text-[#E2D8C7] transition-colors hover:border-[#E2D8C7]/45 hover:text-white cursor-pointer"
               >
                 Clear search
               </button>
@@ -387,9 +403,21 @@ export default function FinderPalette({ entries }: FinderPaletteProps) {
         </div>
 
         {/* Footer hints */}
-        <div className="flex items-center justify-between border-t border-[#E2D8C7]/12 bg-[#222836]/65 px-4 py-2.5 font-mono text-[11px] text-[#8F94A0]">
-          <span>↑↓ navigate · ↵ open · ⌘K toggles</span>
-          <span className="tabular-nums text-[#A19E99]">
+        <div className="flex items-center justify-between border-t border-[#E2D8C7]/12 bg-[#222836]/65 px-4 py-2.5 text-xs text-[#8F94A0]">
+          <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <span>
+              <kbd className="font-mono text-[11px] text-[#C2BEB6]">↑↓</kbd> navigate
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>
+              <kbd className="font-mono text-[11px] text-[#C2BEB6]">↵</kbd> open
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>
+              <kbd className="font-mono text-[11px] text-[#C2BEB6]">⌘K</kbd> toggles
+            </span>
+          </span>
+          <span className="font-mono text-[11px] tabular-nums text-[#A19E99]">
             {filteredEntries.length}{" "}
             {filteredEntries.length === 1 ? "item" : "items"}
           </span>
